@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I'm stuck: quick fixes for your Raspberry Pi — Dee's Builds</title>
+<meta name="description" content="No lights, no picture, can't find it, or the internet stopped after Pi-hole? Pick your problem and try the steps in order.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="/feed.xml">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/stuck.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="I&#x27;m stuck: quick fixes for your Raspberry Pi">
+<meta property="og:description" content="No lights, no picture, can&#x27;t find it, or the internet stopped after Pi-hole? Pick your problem and try the steps in order.">
+<meta property="og:url" content="https://deesbuilds.com/stuck.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="index.html">Projects</a>
+      <a href="guides.html" aria-current="page">How I did it</a>
+      <a href="about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<style>
+.st-list { display: grid; gap: 10px; max-width: 820px; }
+.st-list details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 20px; }
+.st-list details[open] { border-color: var(--line-2); }
+.st-list summary { cursor: pointer; padding: 16px 0; font-family: var(--head); font-weight: 700; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.st-list summary::-webkit-details-marker { display: none; }
+.st-list summary::after { content: "+"; font-family: var(--mono); color: var(--teal-text); }
+.st-list details[open] summary::after { content: "−"; }
+.st-list ol, .st-list p { color: var(--text-2); }
+.st-list ol { padding-left: 1.3em; display: grid; gap: 6px; margin: 0 0 16px; }
+.st-list p { margin: 0 0 14px; }
+.st-calm { max-width: 760px; }
+.st-list details { scroll-margin-top: 90px; }
+</style>
+
+<section class="wrap page-head">
+  <div class="guide-top">
+    <h1>I'm stuck.<br><span class="grad">Try these first.</span></h1>
+    <p class="updated">Updated 26 Nov 2026</p>
+  </div>
+  <p class="guide-facts">Pick your problem, then try the steps in order · Works for any Raspberry Pi</p>
+  <p class="st-calm">Take a breath: almost every Pi problem is one of these, and none of them mean it's broken. Tap the one that sounds like yours. Try the steps in order, and stop when it works.</p>
+</section>
+
+<section class="wrap">
+  <div class="st-list">
+    <details id="no-lights"><summary>No lights at all</summary>
+      <ol><li>Check the plug is switched on at the wall, and the power cable is pushed all the way in.</li><li>Try the official Pi power supply for your model. A phone charger often isn't strong enough. (Pi 3: micro-USB, 5V 2.5A. Pi 4: USB-C, 15W. Pi 5: USB-C, 27W.)</li><li>Still nothing? Try a different cable. Cheap cables are the most common cause.</li></ol>
+    </details>
+    <details id="red-only"><summary>A red light, but it never seems to start</summary>
+      <ol><li>A steady red light means power is fine. The Pi just can't start from the memory card.</li><li>Take the card out and push it back in until it clicks (on a Pi 3 the slot is underneath, on the edge opposite the USB sockets).</li><li>Write the card again with the free <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a> on another computer. Pick your Pi model first, so it gets the right system.</li><li>Still stuck? Try another card. Cards do fail.</li></ol>
+    </details>
+    <details id="no-picture"><summary>Lights, but no picture on the screen</summary>
+      <ol><li>Turn the Pi off, plug the screen in first, then plug in the power. The Pi checks for a screen when it starts.</li><li>On the TV, press Input or Source until you find the right HDMI socket.</li><li>Pi 4 or 5: use the small HDMI socket closest to the power plug. A Pi 3 has one normal HDMI socket.</li><li>If you set it up with no screen in mind (a server), it may not show a desktop at all. That's normal: you use it from another computer instead.</li></ol>
+    </details>
+    <details id="restarts"><summary>It keeps restarting or freezing, or a lightning bolt shows</summary>
+      <ol><li>That's almost always power. Switch to the official Pi power supply for your model.</li><li>Unplug anything hungry from the USB sockets, like a hard drive with no plug of its own. Try again.</li><li>If it's still freezing, the card may be worn out. Copy what you need, and write a fresh card.</li></ol>
+    </details>
+    <details id="find"><summary>I can't find the Pi on my network</summary>
+      <ol><li>Wait a full 3 to 5 minutes after plugging it in. The first start takes the longest.</li><li>Open your router's page: type <code>192.168.0.1</code> or <code>192.168.1.1</code> into a web browser. The sticker on the router has the right address and password. Look for "connected devices" or "DHCP clients".</li><li>Using a cable? Check it's clicked in at both ends and the lights next to the socket are blinking.</li><li>Using Wi-Fi? The Wi-Fi name, password and country you typed into the Imager must be exactly right. A Pi 3 Model B (not the B+) can only join 2.4 GHz Wi-Fi, so use that network if your router has two. If in doubt, write the card again, or use a cable.</li><li>Turn the power off and on again, wait 5 minutes, and look once more.</li></ol>
+    </details>
+    <details id="sign-in"><summary>I found it, but it won't let me in</summary>
+      <p>What the message says tells you what's wrong:</p>
+      <ol><li><b>"Can't be reached" or "not found":</b> the address is wrong, or the Pi is still starting. Check the address in your router's list, and wait 5 minutes.</li><li><b>"Connection refused":</b> the Pi is there, but that door is shut. For SSH (typing commands from another computer), tick <b>Enable SSH</b> in the Raspberry Pi Imager's settings and write the card again.</li><li><b>"Password wrong" or "access denied":</b> use the username and password <em>you</em> chose in the Imager. Old guides say the username is "pi" with the password "raspberry". That stopped being the default years ago.</li></ol>
+    </details>
+    <details id="dns"><summary>Websites stopped loading after I set up Pi-hole</summary>
+      <p>The internet itself is almost certainly fine. Your devices just can't ask the Pi where websites are.</p>
+      <ol><li>Is the Pi on? Look for its lights. If it was off or unplugged, turn it on and wait 5 minutes.</li><li>Still no websites? Undo the change: open your router's page, set DNS back to <strong>automatic</strong> (or delete the Pi's address), and save.</li><li>Turn Wi-Fi off and on again on your phone or laptop. Websites should load straight away.</li><li>Tempted to add a second, public DNS in the router as a backup? It's not a reliable fix: devices can use the backup whenever they like, so ads slip past Pi-hole, and it doesn't always kick in when the Pi is off. Better to keep the Pi on a cable and know how to undo it.</li><li>Once things are calm, check the Pi has a reserved address in the router (its address may have changed), then point the router at it again. See <a href="posts/pi-hole.html">the Pi-hole guide</a>.</li></ol>
+    </details>
+    <details id="site-broke"><summary>One website or app won't work with Pi-hole on</summary>
+      <ol><li>Open Pi-hole's page and press <strong>Disable blocking</strong> for 5 minutes. If the site works now, Pi-hole was blocking a part it needs.</li><li>Look at the <strong>Query Log</strong> for the blocked addresses from that site, and allow the one it needs. It's in Pi-hole's own help if you get stuck.</li><li>Blocking switches back on by itself when the 5 minutes are up.</li></ol>
+    </details>
+    <details id="password"><summary>I forgot the password</summary>
+      <ol><li>Look in your notes first, and in your password manager.</li><li>For the Pi itself, the honest answer: the simplest fix is to write the card again with the Imager and set a new one. You'll lose what was on the card, which is why photos and music belong on a USB drive.</li><li>For an app's web page (like Pi-hole), its own guide explains how to set a new password from the Pi.</li></ol>
+    </details>
+    <details id="yesterday"><summary>It worked yesterday, now it doesn't</summary>
+      <ol><li>Was there a power cut, or was it unplugged? Shut it down properly and start it again.</li><li>Did its address change? Check the router's list. If it's different, reserve the address so it stops moving.</li><li>Did something update overnight? Restart it once. Updates often finish on a restart.</li><li>Still stuck? Write down exactly what you see (the words on the screen, or which lights are on), then ask for help.</li></ol>
+    </details>
+  </div>
+</section>
+
+<script>
+(function () {
+  function openFromHash() {
+    var d = location.hash && document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); }
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+})();
+</script>
+
+<section class="wrap" style="margin-top:36px">
+  <h2 style="font-family:var(--head)">Still stuck?</h2>
+  <p class="st-calm">Ask the people who make it. The <a href="https://forums.raspberrypi.com/">Raspberry Pi forums</a> and the <a href="https://discourse.pi-hole.net/">Pi-hole forum</a> are friendly to beginners. Say which Pi you have, what you were doing, and exactly what you see. Everyone there was new once.</p>
+  <p class="st-calm">Want to dodge these next time? Read <a href="nobody-tells-you.html">things nobody tells you about your first Pi</a>.</p>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="search.html">Search</a><a href="privacy.html">Privacy</a><a href="feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="assets/site.js?v=202612201723"></script>
+</body>
+</html>

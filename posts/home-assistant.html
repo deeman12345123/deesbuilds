@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Assistant: a smart home without the cloud — Dee's Builds</title>
+<meta name="description" content="Set up Home Assistant on its own Raspberry Pi, make your first login, add a device and build a first automation, all running at home.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="../feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="../assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/posts/home-assistant.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="Home Assistant: a smart home without the cloud">
+<meta property="og:description" content="Set up Home Assistant on its own Raspberry Pi, make your first login, add a device and build a first automation, all running at home.">
+<meta property="og:url" content="https://deesbuilds.com/posts/home-assistant.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Home Assistant: a smart home without the cloud", "description": "Set up Home Assistant on its own Raspberry Pi, make your first login, add a device and build a first automation, all running at home.", "image": ["https://deesbuilds.com/assets/share.jpg"], "datePublished": "2026-10-26T09:00:00+10:00", "dateModified": "2026-10-26T09:00:00+10:00", "author": {"@type": "Person", "name": "Dee", "url": "https://deesbuilds.com/about.html"}, "publisher": {"@type": "Organization", "name": "Dee's Builds", "url": "https://deesbuilds.com/"}, "mainEntityOfPage": "https://deesbuilds.com/posts/home-assistant.html"}</script>
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../index.html">Projects</a>
+      <a href="../guides.html" aria-current="page">How I did it</a>
+      <a href="../about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<article class="wrap"><div class="post-full">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../guides.html">Guides</a><span aria-hidden="true">›</span><a href="../guides/pi.html">Raspberry Pi &amp; home servers</a></nav>
+  <div class="guide-top">
+    <h1>Home Assistant: a smart home without the cloud</h1>
+    <p class="updated">Published 26 Oct 2026</p>
+    <div class="site-pic page-pic" data-art="home-assistant" role="img" aria-label="Line drawing of a house with a light bulb inside"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M28 62 L100 22 L172 62"/><path d="M42 54 V104 H158 V54"/><circle cx="100" cy="70" r="11"/><rect x="95" y="81" width="10" height="7" rx="1.5" class="s"/><path d="M76 70 H82 M118 70 H124 M84 54 L88 58 M116 54 L112 58" class="thin"/></g></svg></div>
+  </div>
+  <p class="guide-facts"><span class="tag tag-next">Next level</span> · 6-minute read · You need: a Raspberry Pi 4 or 5 (2GB or more), a microSD card, a power supply, a network cable and a computer · Tested on: by me, at home (checked Oct 2026) <span class="gf-start">New to this? Start with <a href="../pi-beginners.html">Raspberry Pi for beginners</a> first.</span></p>
+    <!-- series:start -->
+    <details class="series-line">
+      <summary><span class="series-h">Your own server: step 7 of 8</span><span class="series-more">See all 8 steps</span></summary>
+      <ol><li><a href="home-server-basics.html">What a home server is</a></li><li><a href="home-server-setup.html">Set up your home server</a></li><li><a href="pi-hole.html">Pi-hole: block ads for the whole house</a></li><li><a href="navidrome.html">Navidrome: your own music server</a></li><li><a href="jellyfin.html">Jellyfin: your own movies and shows</a></li><li><a href="immich.html">Immich: your own photo backup</a></li><li><span aria-current="page">Home Assistant: a smart home without the cloud</span> <span class="series-here">you are here</span></li><li><a href="home-backups.html">Back up your home server</a></li></ol>
+    </details>
+    <!-- series:end -->
+  <div class="post-body">
+    <div class="short">
+      <h2>The short version</h2>
+      <ol>
+        <li>Put Home Assistant on a memory card with Raspberry Pi Imager.</li>
+        <li>Start the Pi and open Home Assistant in your browser.</li>
+        <li>Make your login, then add a device.</li>
+        <li>Make a first automation: when something happens, do something.</li>
+      </ol>
+      <p>It needs a Raspberry Pi of its own, not the one running your home server.</p>
+    </div>
+    <p>By the end of this guide you'll have Home Assistant running in your house, with your own login, and a first rule that works.</p>
+    <p>This one is a step up from the others. The setup is easy, but there's more to learn afterwards. It takes about an hour.</p>
+    <h2>What Home Assistant does</h2>
+    <p><strong>Home Assistant</strong> is an <a href="../glossary.html#open-source">open source</a> program that brings your smart gadgets together in one place. Lights, plugs, sensors, speakers: you can see them all on one screen, and make them work together. It runs at home, on a small computer of your own.</p>
+    <p>Its own page describes an automation as a set of steps that run by themselves when something changes in your home. "When it gets dark, turn on the lamp" is one.</p>
+    <p>I run Home Assistant at home.</p>
+    <h2>Which way to install it</h2>
+    <p>Home Assistant has more than one way to be installed. Here are the two that matter for a Raspberry Pi.</p>
+    <ul><li><strong>Home Assistant OS.</strong> This is a small system made just for Home Assistant. You write it to a memory card and the Pi does nothing else. Home Assistant's own page calls it "the recommended installation type for most people". It supports apps, which are extras you add from inside Home Assistant. (Its page calls them apps. They used to be called add-ons.)</li><li><strong>Container.</strong> This is Docker, like the other apps in this series. It could sit on your OMV server. But Home Assistant's page says this way doesn't include the apps store. You also handle updates yourself.</li></ul>
+    <p>This guide follows the first one, because it's what Home Assistant recommends. It does mean Home Assistant needs a Raspberry Pi of its own, not the one running OpenMediaVault.</p>
+    <p>If you'd rather use Docker on your OMV server, Home Assistant's <a href="https://www.home-assistant.io/installation/">installation page</a> has the steps.</p>
+    <h2>What you need</h2>
+    <ul><li><strong>A Raspberry Pi 5 or Raspberry Pi 4</strong> with at least 2GB of memory. Not sure which to get? See <a href="../raspberry-pi.html">Which Raspberry Pi?</a></li><li><strong>A microSD card of 32GB or more.</strong> Home Assistant says the A2 label is best.</li><li><strong>A good power supply.</strong> Home Assistant's page says phone chargers may not work, and neither will a computer's USB port.</li><li><strong>A network cable.</strong> The install needs one. You can add Wi-Fi later.</li><li><strong>A computer</strong> to write the memory card.</li><li>Some smart gadgets are nice to have, but not a must for this guide.</li></ul>
+    <h2 class="parts-head">Step by step</h2>
+    <details class="part" id="part-1"><summary><b>1. Put Home Assistant on the memory card</b><span>Pick Home Assistant from Imager's list.</span></summary><div class="part-in">
+    <ol><li>On your computer, install <strong>Raspberry Pi Imager</strong> from <a href="https://www.raspberrypi.com/software/">raspberrypi.com/software</a>.</li><li>Put the microSD card in your computer.</li><li>Open Imager and choose <strong>OS</strong>.</li><li>Go to <strong>Other specific-purpose OS</strong>, then <strong>Home automation</strong>, then <strong>Home Assistant</strong>.</li><li>Pick the one that matches your board: <strong>RPi 5</strong> or <strong>RPi 4</strong>.</li><li>Choose your memory card under <strong>Storage</strong>. Everything on it gets erased.</li><li>Click <strong>Next</strong>, then <strong>Write</strong>. Wait for it to finish, then click <strong>Finish</strong> and take the card out.</li></ol></div></details>
+    <details class="part" id="part-2"><summary><b>2. Start the Pi</b><span>Give it a few minutes the first time.</span></summary><div class="part-in">
+    <ol><li>Put the card in the Pi.</li><li>Plug the network cable into the Pi and your router.</li><li>Plug in the power.</li><li>Wait a few minutes. Home Assistant's page says it should be ready within a minute or so, and to allow up to a few minutes.</li><li>On your computer, open <code>http://homeassistant.local:8123</code> in a browser. If that doesn't work, find the Pi in your router's list of connected devices and use <code>http://YOUR-PI-IP:8123</code>.</li></ol></div></details>
+    <details class="part" id="part-3"><summary><b>3. Make your login</b><span>This is the boss account.</span></summary><div class="part-in">
+    <p>The first time, Home Assistant walks you through a few steps.</p>
+    <ol><li>Click <strong>Create my smart home</strong>.</li><li>Type your name, a username and a password, and the password again. Use lowercase letters and no spaces in the username. This is the boss account, and Home Assistant says its details can't be recovered. Write them down somewhere safe.</li><li><strong>Your home's location.</strong> You can type your address in <strong>Search address</strong>, or click <strong>Detect</strong>. Detect makes a one-off request to an outside service to find where you are. If you'd rather not, search for your address instead. Either way, this sets your time zone, units and currency.</li><li><strong>Help us help you.</strong> This asks if you want to share information with the Home Assistant team. It's off to start with. Choose what you like.</li><li><strong>Devices it found.</strong> If Home Assistant spots gadgets on your network, it lists them here. Click <strong>Finish</strong> to get to your home screen.</li></ol></div></details>
+    <details class="part" id="part-4"><summary><b>4. Add a device</b><span>Found gadgets show up by themselves.</span></summary><div class="part-in">
+    <ol><li>Go to <strong>Settings &gt; Devices &amp; services</strong>.</li><li>If Home Assistant found gadgets on your network, you'll see them under <strong>Discovered</strong>. Click <strong>Add</strong> on one and follow the steps.</li><li>For anything else, click <strong>Add integration</strong> in the bottom-right corner, type the brand or name, and pick it from the list.</li><li>At the end it asks which room it's in. Pick an area, then click <strong>Finish</strong>.</li></ol>
+    <p>Home Assistant works with a huge range of gadgets, but not all of them. Look up yours on the <a href="https://www.home-assistant.io/integrations/">integrations list</a> before you buy anything.</p></div></details>
+    <details class="part" id="part-5"><summary><b>5. Your first automation</b><span>One that needs no gadgets, to see how it works.</span></summary><div class="part-in">
+    <p>An automation has three parts. <strong>When</strong> something happens, <strong>and if</strong> a rule is true (you can skip this one), <strong>then do</strong> something. Let's make a simple one that needs no gadgets.</p>
+    <ol><li>Go to <strong>Settings &gt; Automations &amp; scenes</strong>.</li><li>Click <strong>Create automation</strong>, then <strong>Create new automation</strong>.</li><li>Under <strong>When</strong>, add a trigger. Search for <strong>Time</strong> and pick a time two minutes from now.</li><li>Under <strong>Then do</strong>, add an action. Search for <strong>notification</strong> and choose the one that creates a persistent notification. Type a message, like "Hello from my house".</li><li>Click <strong>Save</strong> and give it a name.</li><li>Wait for the time to come. The message shows up in Home Assistant. A persistent notification stays there until you dismiss it.</li></ol>
+    <p>That's an automation. You told the house to do something by itself.</p>
+    <p>Now make it real. Make a new one: when it's a certain time, then turn on a light or a plug you've added. Home Assistant's <a href="https://www.home-assistant.io/docs/automation/basics/">automation guide</a> has more ideas.</p>
+    <p>To turn your test off, open the three-dot menu on its row and click <strong>Disable</strong>.</p>
+    <h2>Keep it safe</h2>
+    <p>Home Assistant has its own backup, at <strong>Settings &gt; System &gt; Backups</strong>. Its page says to keep backups somewhere other than the Pi that runs it, so download one to another computer now and then. The <a href="home-backups.html">backups guide</a> has more.</p></div></details>
+    <aside class="trouble" aria-labelledby="troubleHead"><h2 id="troubleHead">Didn't work? Try this</h2><ul class="trouble-list"><li><span class="tr-p">I can't open homeassistant.local</span><span class="tr-f">Give it a few minutes after you plug the Pi in. If it still won't open, try the Pi's address from your router: <code>http://YOUR-PI-IP:8123</code>.</span></li><li><span class="tr-p">Nothing after 5 minutes</span><span class="tr-f">The system may not have been written to the card properly. Write it again, or try a different card. If you can, plug the Pi into a TV with an HDMI cable to see what it says.</span></li><li><span class="tr-p">The Pi keeps restarting or acts strangely</span><span class="tr-f">Check the power supply. A phone charger or a computer's USB port may not give enough power. Use the official power supply for your Pi.</span></li><li><span class="tr-p">It can't get online while I set it up</span><span class="tr-f">The setup needs a network cable, not Wi-Fi. You can add Wi-Fi once it's running, but a cable is more reliable.</span></li><li><span class="tr-p">My device wasn't found</span><span class="tr-f">Go to <strong>Settings &gt; Devices &amp; services</strong>, click <strong>Add integration</strong> and search for the brand or the name of the device.</span></li></ul></aside>
+    <h2>Where to next</h2>
+    <p>Now keep it all safe with <a href="home-backups.html">Back up your home server</a>.</p>
+    <h2>The official guides</h2>
+    <ul><li><a href="https://www.home-assistant.io/installation/">Home Assistant: installation</a></li><li><a href="https://www.home-assistant.io/installation/raspberrypi/">Home Assistant: Raspberry Pi</a></li><li><a href="https://www.home-assistant.io/getting-started/onboarding/">Home Assistant: your first login</a></li><li><a href="https://www.home-assistant.io/getting-started/integration/">Home Assistant: adding devices</a></li><li><a href="https://www.home-assistant.io/docs/automation/editor/">Home Assistant: automations</a></li></ul>
+    <p>Checked 26 Oct 2026.</p>
+    <!-- next:start -->
+    <p class="guide-next"><a href="../posts/home-backups.html">Next step: <span>Back up your home server</span></a></p>
+    <!-- next:end -->
+  </div>
+</div></article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="../search.html">Search</a><a href="../privacy.html">Privacy</a><a href="../feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/site.js?v=202612201723"></script>
+<script src="../assets/words.js?v=202612201723" defer></script>
+</body>
+</html>

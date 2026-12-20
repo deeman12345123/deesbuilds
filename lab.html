@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lab: my home server setup — Dee's Builds</title>
+<meta name="description" content="The small home server behind Dee's Builds: a Raspberry Pi 5 running free apps for music, movies, photos, TV channels and ad blocking.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="/feed.xml">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/lab.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="The Lab: my home server setup">
+<meta property="og:description" content="The small home server behind Dee&#x27;s Builds: a Raspberry Pi 5 running free apps for music, movies, photos, TV channels and ad blocking.">
+<meta property="og:url" content="https://deesbuilds.com/lab.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="index.html" aria-current="page">Projects</a>
+      <a href="guides.html">How I did it</a>
+      <a href="about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<section class="wrap page-head">
+  <h1>What runs <span class="grad">at my place</span></h1>
+  <p>No rented computers and no subscriptions. Just one Raspberry Pi (a small, cheap computer), two hard drives and a handful of free apps. It all stays inside my home on purpose. If a word is new, the <a href="glossary.html">glossary</a> explains it.</p>
+</section>
+
+<section class="wrap">
+  <div class="rack">
+    <div class="layer">
+      <span class="layer-tag">01 · Screens</span>
+      <div class="chips"><span>TV</span><span>Phone</span><span>Laptop</span><span>Desktop</span></div>
+    </div>
+    <div class="link-line" aria-hidden="true"></div>
+    <div class="layer">
+      <span class="layer-tag">02 · Network</span>
+      <p><b>Pi-hole</b> blocks ads on every device, and gives my apps easy names like <code>music.home</code> instead of a string of numbers.</p>
+    </div>
+    <div class="link-line" aria-hidden="true"></div>
+    <div class="layer layer-main">
+      <span class="layer-tag">03 · Server</span>
+      <p><b>Raspberry Pi 5, 8GB</b> (<a href="raspberry-pi.html" class="inline">which Pi?</a>). It runs <b>OpenMediaVault</b>, which looks after the drives and shares them around the house, and <a href="glossary.html#docker" class="inline"><b>Docker</b></a>, which keeps each app in its own sealed box. I control both from OpenMediaVault's web page.</p>
+      <div class="chips"><span>Navidrome</span><span>Jellyfin</span><span>Immich</span><span>ErsatzTV</span><span>Pi-hole</span></div>
+    </div>
+    <div class="link-line" aria-hidden="true"></div>
+    <div class="layer layer-hw">
+      <span class="layer-tag">04 · Storage</span>
+      <p><b>Two USB hard drives.</b> A shared folder called HomeNAS holds my Music and Videos, plus a Backup folder.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="appsHead">
+  <div class="sec-head">
+    <div><p class="eyebrow">The apps</p><h2 id="appsHead">Apps I run at home</h2></div>
+    <a class="sec-link" href="compose.html">Get the setup files</a>
+  </div>
+  <div class="apps">
+      <article class="app">
+        <span class="el" aria-hidden="true"><span class="n"><span class="port">:4533</span></span><span class="sym">Nd</span></span>
+        <div><h3>Navidrome <span class="st">running</span></h3><p class="role">Music streaming</p><p>My own Spotify, for the music I own.</p></div>
+      </article>
+      <article class="app">
+        <span class="el" aria-hidden="true"><span class="n"><span class="port">:8096</span></span><span class="sym">Jf</span></span>
+        <div><h3>Jellyfin <span class="st">running</span></h3><p class="role">Movies &amp; TV</p><p>Films and shows from my collection, on any screen.</p></div>
+      </article>
+      <article class="app">
+        <span class="el" aria-hidden="true"><span class="n"><span class="port">:2283</span></span><span class="sym">Im</span></span>
+        <div><h3>Immich <span class="st">running</span></h3><p class="role">Photo backup</p><p>Photos and videos, uploaded by hand every couple of weeks.</p></div>
+      </article>
+      <article class="app">
+        <span class="el" aria-hidden="true"><span class="n"><span class="port">:8409</span></span><span class="sym">Et</span></span>
+        <div><h3>ErsatzTV <span class="st">running</span></h3><p class="role">TV channels</p><p>Cartoons, MTV and Yo! MTV Raps, playing on a schedule like old cable.</p></div>
+      </article>
+      <article class="app">
+        <span class="el " aria-hidden="true"><span class="n">·</span><span class="sym">Ph</span></span>
+        <div><h3>Pi-hole <span class="st">running</span></h3><p class="role">Ad blocking</p><p>Blocks ads on every device, and gives apps easy names like music.home.</p></div>
+      </article>
+      <article class="app">
+        <span class="el" aria-hidden="true"><span class="n">·</span><span class="sym">Pt</span></span>
+        <div><h3>Portainer <span class="st idle">installed</span></h3><p class="role">Docker control panel</p><p>Installed, barely used. OpenMediaVault already does the job.</p></div>
+      </article>
+  </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="rulesHead">
+  <div class="sec-head"><div><p class="eyebrow">Ground rules</p><h2 id="rulesHead">How I run it</h2></div></div>
+  <div class="tool-cards">
+    <div class="tool-card"><h3>Home only</h3><p>Nothing is open to the internet. That means fewer things to go wrong, and I'm not ready to put it online yet.</p></div>
+    <div class="tool-card"><h3>Point and click</h3><p>Every app goes in the same way: paste a small setup file into OpenMediaVault and press Up. No fiddling with settings I don't understand.</p></div>
+    <div class="tool-card"><h3>I'm a light user</h3><p>It's about having my own music, movies and photos ready to go, not running a giant computer room.</p></div>
+  </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="deskHead">
+  <div class="sec-head"><div><p class="eyebrow">Everyday gear</p><h2 id="deskHead">Desktop and phone</h2></div></div>
+  <div class="tool-cards">
+    <div class="tool-card"><h3>Ubuntu MATE</h3><p>The version of Linux I use every day. Simple, light, no surprises. <a href="tools/which-linux.html" class="inline">Which Linux suits you?</a></p></div>
+    <div class="tool-card"><h3>FreeTube and mpv</h3><p>FreeTube lets me watch YouTube without an account or the tracking. The videos play in mpv, a free video player.</p></div>
+    <div class="tool-card"><h3>GrapheneOS</h3><p>A version of Android built for privacy, on my phone. Apps come from Aurora Store. Website over app, always.</p></div>
+  </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="nextHead">
+  <div class="sec-head"><div><p class="eyebrow">Planned</p><h2 id="nextHead">Apps I want to add</h2></div></div>
+  <div class="apps">
+      <article class="app next"><span class="el side" aria-hidden="true"><span class="n">soon</span><span class="sym">Uk</span></span><div><h3>Uptime Kuma</h3><p class="role">Status page</p><p>Shows at a glance if any of my apps have stopped working.</p></div></article>
+      <article class="app next"><span class="el side" aria-hidden="true"><span class="n">soon</span><span class="sym">Hp</span></span><div><h3>Homepage</h3><p class="role">Dashboard</p><p>One page with a link to every app.</p></div></article>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="search.html">Search</a><a href="privacy.html">Privacy</a><a href="feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="assets/site.js?v=202612201723"></script>
+<script src="assets/words.js?v=202612201723" defer></script>
+</body>
+</html>

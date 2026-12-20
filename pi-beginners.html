@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raspberry Pi for beginners: start here — Dee's Builds</title>
+<meta name="description" content="New to Raspberry Pi? What it is, what you can build, and the two easy ways to start, in plain English.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="/feed.xml">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/pi-beginners.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="Raspberry Pi for beginners: start here">
+<meta property="og:description" content="New to Raspberry Pi? What it is, what you can build, and the two easy ways to start, in plain English.">
+<meta property="og:url" content="https://deesbuilds.com/pi-beginners.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="index.html">Projects</a>
+      <a href="guides.html" aria-current="page">How I did it</a>
+      <a href="about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<section class="wrap page-head">
+  <div class="guide-top">
+    <h1>New to Raspberry Pi?<br><span class="grad">Start here.</span></h1>
+    <p class="updated">Updated 26 Oct 2026</p>
+    <div class="site-pic page-pic hw" data-art="pi-beginners" role="img" aria-label="Line drawing of a Raspberry Pi board and a microSD card"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="40" width="100" height="66" rx="5"/><circle cx="31" cy="47" r="2.2"/><circle cx="117" cy="47" r="2.2"/><circle cx="31" cy="99" r="2.2"/><circle cx="117" cy="99" r="2.2"/><rect x="40" y="44" width="66" height="9" rx="1.5" class="s"/><path d="M45 48.5 H101" class="dots" stroke-dasharray="0.01 5"/><rect x="52" y="62" width="22" height="22" rx="2"/><rect x="57" y="67" width="12" height="12" rx="1.5" class="thin"/><rect x="86" y="64" width="26" height="20" rx="2" class="s"/><path d="M142 28 H164 a4 4 0 0 1 4 4 V68 a4 4 0 0 1 -4 4 H142 a4 4 0 0 1 -4 -4 V38 Z"/><path d="M144 34 V42 M150 34 V42 M156 34 V42" class="s"/><text x="153" y="88" text-anchor="middle" class="lbl">microSD</text></g></svg></div>
+  </div>
+  <p class="guide-facts">4-minute read · You need: nothing to read it. To set one up: a Raspberry Pi, a power supply, a memory card, and a screen, keyboard and mouse</p>
+  <p>What it is, what you can build with one, and what to do in your first hour. Plain words, and no 400-item catalogue. Rather see it? <a href="what-a-pi-can-do.html">The Pi in pictures</a>. Ready to buy? See <a href="pi-gear.html">what to buy</a>. Already know the basics? Jump to <a href="raspberry-pi.html">every Pi model and add-on</a>.</p>
+</section>
+
+<section class="wrap" aria-labelledby="olderHead">
+  <blockquote class="callout"><p><strong id="olderHead">Already got an older Pi, like a Pi 3 or Pi 4?</strong> Good news: you don't need to buy a new one to start. This page shows the Pi 5, and a few plugs are different on older boards:</p>
+  <ul><li><b>Pi 3:</b> power goes in a small <b>micro-USB</b> plug (use a 5V, 2.5A Pi power supply), and the screen uses a <b>normal HDMI</b> cable, the same as a set-top box.</li><li><b>Pi 4:</b> power is <b>USB-C</b> (the 15W Pi supply), and the screen uses a <b>micro-HDMI</b> cable.</li></ul>
+  <p>A Pi 3 is great for blocking ads, a shared photo folder, music and old games. See <a href="what-a-pi-can-do.html">what a Pi can do</a> (it marks what runs on a Pi 3), then read <a href="nobody-tells-you.html">things nobody tells you about your first Pi</a>.</p></blockquote>
+</section>
+
+<section class="wrap" aria-labelledby="basicsHead">
+  <div class="sec-head"><div><h2 id="basicsHead">Three quick questions</h2></div></div>
+  <div class="acc-grid">
+    <article class="acc"><h3>What is it?</h3><ul><li>A <b>Raspberry Pi</b> is a whole computer on a board about the size of a credit card.</li><li>Plug it into a TV, add a keyboard and mouse, and it runs <a href="glossary.html#linux"><b>Linux</b></a>, a free alternative to Windows.</li><li>It’s cheap, quiet and uses about as much power as a phone charger.</li></ul></article>
+    <article class="acc"><h3>Why would I want one?</h3><ul><li>To <b>learn</b>: coding, electronics, how computers really work.</li><li>To <b>replace subscriptions</b>: run your own music, movie and photo apps at home.</li><li>To <b>build gadgets</b>: cameras, screens, sensors, little robots.</li></ul></article>
+    <article class="acc"><h3>What can I build?</h3><ul><li>An <b>ad blocker</b> for every device in the house.</li><li>A <b>smart home hub</b>, a <b>retro games console</b>, a <b>bird cam</b>.</li><li>See what mine runs in <a href="lab.html">The Lab</a>. Once you’re ready, my <a href="compose.html">setup files</a> show how.</li></ul></article>
+  </div>
+  <p class="callout-line"><b>Pi or Pico? They’re not the same thing.</b> A <b>Pi</b> is a full computer with a desktop. A <b>Pico</b> is a tiny chip board that runs one small program, for lights, buttons and sensors. Both are great; they just do different jobs.</p>
+  <figure class="how-fig hw" data-diagram="home-server"><div class="how-pic" role="img" aria-label="Diagram of a home server. A Raspberry Pi with two drives on top is joined to a router. The router is joined to a TV, a phone and a laptop."><svg class="how-art" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><text x="53" y="14" text-anchor="middle" class="lbl">drives</text><rect x="20" y="22" width="28" height="38" rx="3"/><rect x="58" y="22" width="28" height="38" rx="3"/><circle cx="34" cy="50" r="2.4"/><circle cx="72" cy="50" r="2.4"/><path d="M26 30 H42 M64 30 H80" class="thin"/><path d="M34 60 V64 M72 60 V64" class="s"/><rect x="10" y="64" width="86" height="40" rx="4"/><rect x="22" y="72" width="22" height="22" rx="2" class="thin"/><rect x="54" y="74" width="34" height="8" rx="1.5" class="s"/><text x="53" y="122" text-anchor="middle" class="lbl">your Pi</text><path d="M96 84 H132"/><rect x="132" y="72" width="56" height="24" rx="4"/><path d="M144 72 V54 M176 72 V54"/><circle cx="146" cy="84" r="2"/><circle cx="156" cy="84" r="2"/><text x="160" y="114" text-anchor="middle" class="lbl">router</text><path d="M188 84 H198"/><path d="M198 25 V127"/><path d="M198 25 H208"/><path d="M198 82 H220"/><path d="M198 127 H208"/><rect x="208" y="10" width="46" height="30" rx="4"/><path d="M222 40 V46 M240 40 V46"/><text x="266" y="29" class="lbl">TV</text><rect x="220" y="62" width="22" height="40" rx="4"/><path d="M227 68 H235" class="thin"/><text x="266" y="86" class="lbl">phone</text><rect x="208" y="112" width="46" height="26" rx="3"/><path d="M202 142 H260"/><text x="266" y="130" class="lbl">laptop</text></g></svg></div><figcaption>Everything stays in your house.</figcaption></figure>
+</section>
+
+<section class="wrap sec" aria-labelledby="pathHead">
+  <div class="sec-head"><div><h2 id="pathHead">Two easy ways to start</h2></div></div>
+  <ul class="start-ways">
+    <li><a href="pi-gear.html#shop-kit"><b>A. "I want a little computer."</b></a> For servers, smart home, games and learning Linux. Get the <b>Pi 5 4GB Starter Kit</b>: about $284, plus a TV, keyboard and mouse you already own.</li>
+    <li><a href="pi-gear.html#shop-pico2wh"><b>B. "I want to learn coding and electronics."</b></a> For blinking lights, sensors and gadgets. Great with kids. Get the <b>Pico 2 WH</b> and the <b>PiicoDev Starter Kit</b>: about $101 together, plus any computer to code on.</li>
+  </ul>
+</section>
+
+<section class="wrap sec" aria-labelledby="shopHead">
+  <div class="sec-head"><div><h2 id="shopHead">What to buy</h2></div></div>
+  <p class="shop-note" id="shop-kit">Start with the Pi 5 4GB Starter Kit, about $284. <a href="pi-gear.html">See the full shopping list</a>, with the extras for later.</p>
+</section>
+
+<section class="wrap sec" aria-labelledby="firstHead">
+  <div class="sec-head"><div><h2 id="firstHead">Your first hour</h2></div></div>
+  <div class="post-full" style="margin:0;max-width:none">
+    <div class="post-body">
+      <figure class="how-fig hw" data-diagram="pi-ports"><div class="how-pic" role="img" aria-label="Diagram of the Raspberry Pi 5 board seen from above, with its ports labelled. The row of pins (GPIO) runs along the top edge. On the right edge are four USB ports and the network (Ethernet) port. Along the bottom edge are the power port (USB-C) and two micro-HDMI ports for screens. The memory card slot is on the underside at the left end."><svg class="how-art" viewBox="0 0 360 175" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="110" y="40" width="140" height="92" rx="8"/><circle cx="116" cy="46" r="2.6"/><circle cx="244" cy="46" r="2.6"/><circle cx="116" cy="126" r="2.6"/><circle cx="244" cy="126" r="2.6"/><rect x="123" y="44" width="86" height="12" rx="2" class="s"/><path d="M126 47.5 H205" class="dots" stroke-dasharray="0.01 4.2"/><path d="M126 52.5 H205" class="dots" stroke-dasharray="0.01 4.2"/><rect x="145" y="74" width="26" height="26" rx="3"/><rect x="150" y="79" width="16" height="16" rx="1.5" class="thin"/><rect x="182" y="80" width="20" height="14" rx="2" class="s"/><rect x="232" y="44" width="24" height="24" rx="2" class="s"/><rect x="232" y="70" width="24" height="24" rx="2" class="s"/><path d="M232 56 H256 M232 82 H256" class="thin"/><rect x="228" y="98" width="28" height="30" rx="2"/><rect x="234" y="104" width="16" height="14" rx="1.5" class="thin"/><rect x="124" y="126" width="16" height="10" rx="2" class="s"/><rect x="150" y="126" width="13" height="10" rx="2" class="s"/><rect x="170" y="126" width="13" height="10" rx="2" class="s"/><rect x="98" y="64" width="20" height="26" rx="2" class="thin" stroke-dasharray="3 3"/><text x="166" y="22" text-anchor="middle" class="lbl">row of pins (GPIO)</text><path d="M166 27 V44" class="thin"/><path d="M98 77 H92" class="thin"/><text x="88" y="72" text-anchor="end" class="lbl">memory card</text><text x="88" y="84" text-anchor="end" class="lbl">slot</text><text x="88" y="96" text-anchor="end" class="lbl">(underneath)</text><path d="M260 46 H264 V92 H260 M264 69 H270" class="thin"/><text x="274" y="66" class="lbl">4 USB</text><text x="274" y="78" class="lbl">ports</text><path d="M256 113 H266" class="thin"/><text x="270" y="110" class="lbl">network</text><text x="270" y="122" class="lbl">(Ethernet)</text><path d="M132 136 V150" class="thin"/><text x="136" y="164" text-anchor="end" class="lbl">power (USB-C)</text><path d="M156 136 V142 H176 V136 M166 142 V150" class="thin"/><text x="150" y="164" class="lbl">2 micro-HDMI (screens)</text></g></svg></div><figcaption>The Pi 5 from above: where everything plugs in.</figcaption></figure>
+      <ol>
+        <li><strong>Put it in the case</strong> (and stick on the heatsinks or cooler first).</li>
+        <li><strong>Push in the memory card.</strong> The starter kit’s card already has the system on it. If yours is blank, use the free <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a> on another computer to set it up.</li>
+        <li><strong>Plug in</strong> the screen (use the HDMI socket closest to the power socket), keyboard and mouse. <strong>Power goes in last.</strong></li>
+        <li><strong>Follow the setup screens</strong>: pick your country, make a username and password, join your Wi-Fi.</li>
+        <li><strong>Let it update.</strong> It’ll ask. Say yes, and make a cuppa.</li>
+        <li><strong>Open the Bookshelf app</strong> and start the free Beginner’s Guide. You’re away.</li>
+      </ol>
+      <p>Stuck on a word? Look it up in the <a href="glossary.html">plain-English glossary</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="mistakeHead">
+  <div class="sec-head"><div><h2 id="mistakeHead">Beginner mistakes to skip</h2></div></div>
+  <div class="post-full" style="margin:0;max-width:none">
+    <div class="post-body">
+      <ul>
+        <li><strong>Using a phone charger.</strong> The Pi 5 needs the proper 27W plug, or it crashes at random.</li>
+        <li><strong>No cooling on a Pi 5.</strong> It gets hot and slows down. A $9 cooler fixes it.</li>
+        <li><strong>A cheap no-name memory card.</strong> They die early and take your work with them. Buy a good brand.</li>
+        <li><strong>Pulling the power out.</strong> Shut it down from the menu first, or you can wreck the memory card.</li>
+        <li><strong>Buying the fancy stuff first.</strong> The AI board can wait. Get the basics working, then build up.</li>
+        <li><strong>The wrong screen cable.</strong> The Pi 4 and 5 have tiny micro-HDMI sockets. The kit has the right cables; a normal TV cable won’t fit.</li>
+      </ul>
+      <p class="post-date">Next: <a href="raspberry-pi.html">every Pi model and add-on</a> · <a href="tools/power-cost.html">what a Pi costs to run</a> · <a href="posts/pi5-homelab.html">my Pi 5 home server</a></p>
+    </div>
+  </div>
+</section>
+<section class="wrap sec" aria-label="Troubleshooting">
+  <aside class="trouble" aria-labelledby="troubleHead"><h2 id="troubleHead">Didn't work? Try this</h2><ul class="trouble-list"><li><span class="tr-p">The Pi shows a lightning bolt, or it keeps crashing or restarting.</span><span class="tr-f">Use the official 27W power supply. A phone charger isn't strong enough for a Pi 5.</span></li><li><span class="tr-p">There's no picture on the screen.</span><span class="tr-f">Plug the screen into the micro-HDMI socket closest to the power socket, and plug it in before you switch the Pi on. A normal HDMI cable won't fit, so use a micro-HDMI one.</span></li><li><span class="tr-p">It won't start from the memory card.</span><span class="tr-f">Push the card in firmly. If the card is blank, set it up with the free Raspberry Pi Imager on another computer.</span></li><li><span class="tr-p">It feels very hot, or it slows down.</span><span class="tr-f">Fit a cooler or the heatsinks. A Pi 5 slows itself down when it gets too hot.</span></li></ul></aside>
+</section>
+<section class="wrap sec" aria-label="Next step">
+  <p class="guide-next"><a href="raspberry-pi.html">Next step: <span>Which Raspberry Pi do you actually need?</span></a></p>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="search.html">Search</a><a href="privacy.html">Privacy</a><a href="feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="assets/site.js?v=202612201723"></script>
+<script src="assets/words.js?v=202612201723" defer></script>
+</body>
+</html>

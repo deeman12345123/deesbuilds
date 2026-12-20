@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Things nobody tells you about your first Pi — Dee's Builds</title>
+<meta name="description" content="Twelve small things people only learn the hard way with a Raspberry Pi: power, memory cards, addresses, passwords and Pi-hole, in plain words.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="/feed.xml">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/nobody-tells-you.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="Things nobody tells you about your first Pi">
+<meta property="og:description" content="Twelve small things people only learn the hard way with a Raspberry Pi: power, memory cards, addresses, passwords and Pi-hole, in plain words.">
+<meta property="og:url" content="https://deesbuilds.com/nobody-tells-you.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="index.html">Projects</a>
+      <a href="guides.html" aria-current="page">How I did it</a>
+      <a href="about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<style>
+.nt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: nt; }
+.nt-item { counter-increment: nt; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px 18px 74px; position: relative; }
+.nt-item::before { content: counter(nt); position: absolute; left: 22px; top: 18px; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--teal); color: var(--teal-text); font: 600 .95rem/31px var(--mono); text-align: center; }
+.nt-item h3 { font-family: var(--head); font-size: 1.2rem; margin: 4px 0 10px; }
+.nt-item p { margin: 0 0 8px; color: var(--text-2); }
+.nt-item p:last-child { margin-bottom: 0; }
+.nt-what, .nt-do { display: block; font: 600 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
+.nt-what { color: var(--dim); }
+.nt-do { color: var(--orange); }
+.nt-short { background: var(--panel); border: 1px solid var(--line-2); border-radius: 14px; padding: 18px 22px; max-width: 760px; }
+.nt-short h2 { font-family: var(--head); font-size: 1.3rem; margin: 0 0 10px; }
+.nt-short ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.nt-sec { margin-top: 40px; }
+@media (max-width: 600px) { .nt-item { padding: 64px 18px 18px; } .nt-item::before { left: 18px; top: 18px; } }
+@media print { .nt-item { break-inside: avoid; } }
+</style>
+
+<section class="wrap page-head">
+  <div class="guide-top">
+    <h1>Things nobody tells you<br><span class="grad">about your first Pi.</span></h1>
+    <p class="updated">Updated 26 Nov 2026</p>
+  </div>
+  <p class="guide-facts">6-minute read · You need: nothing to read it. Works for any Raspberry Pi, old or new</p>
+  <p>Most guides show you how to set a Pi up, then stop. These are the small things people only learn the hard way, a week or a month later. None of it is hard. Knowing it up front saves you a lot of head-scratching.</p>
+</section>
+
+<section class="wrap">
+  <div class="nt-short">
+    <h2>The short version</h2>
+    <ul>
+      <li>You can't break it for good. A fresh memory card fixes almost anything.</li>
+      <li>Use a proper power supply, and shut it down before you unplug it.</li>
+      <li>Give it an address that never changes, and write everything down.</li>
+      <li>One job at a time. Keep it private: don't open it up to the internet.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap nt-sec" aria-labelledby="ntHead">
+  <h2 id="ntHead" class="sr-only">The twelve things</h2>
+  <ol class="nt-list">
+    <li class="nt-item">
+      <h3>You can't really break it</h3>
+      <p><span class="nt-what">What nobody says</span>Everything on a Pi (the system, the apps, your settings) lives on the little memory card. If you get it in a muddle, you wipe the card and start again. It takes about 15 minutes.</p>
+      <p><span class="nt-do">What to do</span>Have a go. Click things. Try things. The worst that can happen is starting over, and the second time is always quicker.</p>
+    </li>
+    <li class="nt-item">
+      <h3>A weak power plug causes weird problems</h3>
+      <p><span class="nt-what">What happens</span>A phone charger often isn't strong enough. The Pi restarts at random, freezes, or damages its memory card, and it looks like something else is wrong. If a little lightning bolt shows on the screen, that's the Pi telling you it's short of power.</p>
+      <p><span class="nt-do">What to do</span>Use the official Raspberry Pi power supply for your model. Pi 3: micro-USB, 5V 2.5A. Pi 4: USB-C, 15W. Pi 5: USB-C, 27W. Don't power it from a computer's USB socket.</p>
+    </li>
+    <li class="nt-item">
+      <h3>Pulling the plug can wreck the card</h3>
+      <p><span class="nt-what">What happens</span>A Pi has no off button. If you pull the power while it's writing to the card, the card can get scrambled, and next time it won't start.</p>
+      <p><span class="nt-do">What to do</span>Shut it down first: from the menu on the desktop, or from the app's web page on a server. Wait until the green light stops flashing, then unplug it.</p>
+    </li>
+    <li class="nt-item">
+      <h3>Memory cards wear out</h3>
+      <p><span class="nt-what">What happens</span>A Pi writes to its card all day. Cheap cards can give up after a few months, and they don't warn you first.</p>
+      <p><span class="nt-do">What to do</span>Buy a good-brand card (32 GB is plenty). Keep a spare. Once it all works, make a copy: on the Pi desktop, <b>SD Card Copier</b> (in the Accessories menu) copies it to a USB card reader. Keep your photos and music on a USB drive, not the card. And a backup only counts once you've tried getting one file back from it. Do that once, so you know it works.</p>
+    </li>
+    <li class="nt-item">
+      <h3>A server only works while it's switched on</h3>
+      <p><span class="nt-what">What nobody says</span>A home server is the Pi doing a job for the whole house, all day. If it's off, the job stops: no ad blocking, no music, no shared folder.</p>
+      <p><span class="nt-do">What to do</span>Leave it on. That's normal and safe. A Pi 3 uses about as much power as a phone charger: a few dollars a year. <a href="tools/power-cost.html">Work out your cost</a>.</p>
+    </li>
+    <li class="nt-item">
+      <h3>Finding it on your network is the first hurdle</h3>
+      <p><span class="nt-what">What happens</span>A Pi with no screen is just a box with lights. To use it you need its address, a number like <code>192.168.1.50</code>, and nobody tells you where to look.</p>
+      <p><span class="nt-do">What to do</span>Wait 3 to 5 minutes after you first plug it in. Then open your router's page: type <code>192.168.0.1</code> or <code>192.168.1.1</code> into a web browser (the sticker on the router says which, and the password). Look for the list of connected devices. The Pi is the one with the name you gave it.</p>
+    </li>
+    <li class="nt-item">
+      <h3>Its address can change by itself</h3>
+      <p><span class="nt-what">What happens</span>Your router hands out addresses like house numbers, and it can give the Pi a new one after a power cut. Then bookmarks stop working, and Pi-hole can stop the internet for the whole house.</p>
+      <p><span class="nt-do">What to do</span>In the router's page, find the Pi and press <b>reserve</b> (it may say "address reservation" or "DHCP reservation"). Now it keeps the same number for good.</p>
+    </li>
+    <li class="nt-item">
+      <h3>If Pi-hole stops, websites stop</h3>
+      <p><span class="nt-what">What happens</span>Once your router sends everyone to Pi-hole, every website name is looked up by the Pi. If the Pi is off, websites won't load, even though the internet is fine. The family will notice before you do.</p>
+      <p><span class="nt-do">What to do</span>Try it on your own phone for a few days before switching the whole house. Tell everyone at home what you've done, so a site that won't open doesn't become a mystery. Keep the Pi plugged in, on a cable. If it ever stops, it takes a minute to undo: <a href="stuck.html#dns">here's how</a>.</p>
+    </li>
+    <li class="nt-item">
+      <h3>Write everything down</h3>
+      <p><span class="nt-what">What happens</span>In three months you won't remember the Pi's address, the username, or what you changed. Neither does anyone.</p>
+      <p><span class="nt-do">What to do</span>Keep one page, on paper or in a note: the Pi's name and address, the usernames, and what you installed, with the date. If you ever start again, this page turns hours into minutes. Keep passwords in a <a href="glossary.html#password-manager">password manager</a>, not on that page.</p>
+    </li>
+    <li class="nt-item">
+      <h3>Change the starting passwords</h3>
+      <p><span class="nt-what">What happens</span>Some apps start with a password everyone knows, printed in their own guide. Anyone on your Wi-Fi could sign in.</p>
+      <p><span class="nt-do">What to do</span>Change it the first time you sign in. The Raspberry Pi Imager asks you to make your own username and password, so the Pi itself is already sorted.</p>
+    </li>
+    <li class="nt-item">
+      <h3>One job at a time</h3>
+      <p><span class="nt-what">What happens</span>It's tempting to install five things on day one. Then something breaks and you can't tell which one did it.</p>
+      <p><span class="nt-do">What to do</span>Pick one job. Get it working, use it for a week, then add the next. Pi-hole is a great first one. Practise with things you won't miss: copies of a few photos, never the only copies.</p>
+    </li>
+    <li class="nt-item">
+      <h3>Keep it private: don't open it to the internet</h3>
+      <p><span class="nt-what">What happens</span>Guides online sometimes say to "open a port" or "port forward" so you can reach the Pi from outside. That opens a door from the whole internet straight to your Pi, and people scan for those doors all day.</p>
+      <p><span class="nt-do">What to do</span>Keep it at home only. If you want it while you're out, use a private tunnel app (a <a href="glossary.html#vpn">VPN</a> such as WireGuard). And once a month, run the updates: on the desktop, click the update icon at the top of the screen.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="wrap nt-sec">
+  <p>Stuck on something right now? <a href="stuck.html">I'm stuck: quick fixes</a> has the common problems and what to try. New to all this? See <a href="what-a-pi-can-do.html">what a Pi can do, in pictures</a>.</p>
+  <div class="pw-next" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:14px">
+    <a class="btn btn-teal" href="stuck.html">I'm stuck: quick fixes</a>
+    <a class="btn btn-ghost" href="posts/pi-hole.html">Your first job: Pi-hole</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="search.html">Search</a><a href="privacy.html">Privacy</a><a href="feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="assets/site.js?v=202612201723"></script>
+<script src="assets/words.js?v=202612201723" defer></script>
+</body>
+</html>

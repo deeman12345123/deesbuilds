@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedroom TV home screen — Dee's Builds</title>
+<meta name="description" content="A clean start screen for the telly, with only the apps I use.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="../feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="../assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/projects/bedroom-tv.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="Bedroom TV home screen">
+<meta property="og:description" content="A clean start screen for the telly, with only the apps I use.">
+<meta property="og:url" content="https://deesbuilds.com/projects/bedroom-tv.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../index.html" aria-current="page">Projects</a>
+      <a href="../guides.html">How I did it</a>
+      <a href="../about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<div class="wrap">
+  <a class="pj-back" href="../index.html">All projects</a>
+  <h1 class="pj-h1">Bedroom TV home screen</h1>
+  <p class="pj-sum">A clean start screen for the telly, with only the apps I use.</p>
+  <figure class="pj-hero pj-pic"><img src="../assets/img/projects/bedroom-tv.jpg" width="1280" height="720" alt="A TV start screen with the time and four app buttons: SBS, ABC iview, 9Now and 7plus"><figcaption>The start screen, captured from the TV.</figcaption></figure>
+
+  <div class="pj-cols">
+    <div class="pj-body">
+      <h2>What it is</h2>
+      <p>The bedroom telly is a 32-inch TCL that runs Android TV. I swapped its start screen for a plain one that shows only what I use: SBS, iview, 9Now and 7plus along the bottom, then the Play Store, Settings and Live TV.</p>
+      <p>I didn't write the start screen. It's a free, open-source one called CleanYourTV. It only opens apps. That's all it does.</p>
+      <h2>How it got on the TV</h2>
+      <p>With an AI helper, I built the app on my PC from its public code, checked it, and sent it to the TV over Wi-Fi. The whole job took about 50 minutes.</p>
+      <p>The same night we switched off 21 junk apps that came with the TV. Nothing was uninstalled, so it can all be put back.</p>
+      <h2>Why bother</h2>
+      <p>My Pi-hole showed what the TV gets up to. In one day it asked for 6,225 web addresses and 4,600 of them were blocked. That's about three in every four, mostly ads and tracking inside the catch-up apps.</p>
+      <h2>What went wrong</h2>
+      <ul><li><b>One TCL app switches itself back on</b> every time the TV starts.</li><li><b>The start-up logos are there to stay.</b> They can't be removed without hacking the TV, and I'm not doing that.</li><li><b>It didn't free up any memory.</b> 310 MB free before, 312 MB after. So it's tidier, not faster.</li></ul>
+    </div>
+    <aside>
+      <div class="pj-facts">
+        <div><span>Status</span><b>Set up 2026</b></div>
+        <div><span>TV</span><b>TCL 32-inch, Android TV</b></div>
+        <div><span>Start screen</span><b>CleanYourTV (free, open source)</b></div>
+        <div><span>Time it took</span><b>About 50 minutes</b></div>
+      </div>
+      <div class="pj-how">
+        <h2>How I did it</h2>
+        <a href="../posts/pi-hole.html">Pi-hole: block ads for the whole house</a>
+      </div>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="../search.html">Search</a><a href="../privacy.html">Privacy</a><a href="../feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+</body>
+</html>

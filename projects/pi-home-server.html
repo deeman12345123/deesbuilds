@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pi home server — Dee's Builds</title>
+<meta name="description" content="A Raspberry Pi 5 and two USB drives that serve music, movies, photos and ad blocking to every device in the house.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="../feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="../assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/projects/pi-home-server.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="The Pi home server">
+<meta property="og:description" content="A Raspberry Pi 5 and two USB drives that serve music, movies, photos and ad blocking to every device in the house.">
+<meta property="og:url" content="https://deesbuilds.com/projects/pi-home-server.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../index.html" aria-current="page">Projects</a>
+      <a href="../guides.html">How I did it</a>
+      <a href="../about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<div class="wrap">
+  <a class="pj-back" href="../index.html">All projects</a>
+  <h1 class="pj-h1">The Pi home server</h1>
+  <p class="pj-sum">A Raspberry Pi 5 and two USB drives that serve music, movies, photos and ad blocking to every device in the house.</p>
+  <figure class="pj-hero pj-pic"><img src="../assets/img/projects/pi-home-server.jpg" width="1400" height="1000" alt="A plain black box with air vents, a small screen and the letters NAS on the front"><figcaption>A computer drawing of the case I designed for it. It isn't printed yet.</figcaption></figure>
+
+  <div class="pj-cols">
+    <div class="pj-body">
+      <h2>What it is</h2>
+      <p>One little Raspberry Pi 5 streams my music, movies and photos to any screen in the house, runs a few old-school TV channels, and blocks ads for every device at home. It all stays inside my house on purpose. Nothing is open to the internet, and that suits me for now.</p>
+      <p>I'm a copy-paste tinkerer, not an IT professional. If I got it running, you can too.</p>
+      <h2>What runs on it</h2>
+      <p>OpenMediaVault looks after the two drives and shares them around the house. Docker keeps each app in its own sealed box. I run the lot from one web page.</p>
+      <ul><li><b>Pi-hole</b> blocks ads for the whole house and gives my apps friendly names like music.home.</li><li><b>Navidrome</b> is my own Spotify, playing the music I own.</li><li><b>Jellyfin</b> plays movies and shows from my own collection.</li><li><b>Immich</b> backs up my photos. I upload by hand every couple of weeks, which is all I need.</li><li><b>ErsatzTV</b> builds old-cable-style TV channels from my collection.</li></ul>
+      <h2>What went wrong</h2>
+      <ul><li><b>Immich wouldn't install.</b> It stopped with a "manifest unknown" error. Its setup file was asking for something that doesn't exist, so I swapped in a different database and cache and it worked.</li><li><b>A shared folder didn't show up on my PC.</b> Making a Shared Folder in OpenMediaVault doesn't share it around the house. You have to add it as a share as well.</li><li><b>music.home stopped working with my VPN on.</b> The VPN does its own name lookups and never asks Pi-hole. I use the Pi's address while the VPN is on.</li><li><b>I couldn't delete old app folders.</b> Docker makes them as the admin account, so my normal login got "permission denied". A tiny one-off Docker box that deleted them as admin fixed it.</li><li><b>ErsatzTV couldn't see Jellyfin.</b> Each app has its own private network. For my music video channels I skipped Jellyfin and pointed ErsatzTV straight at the folder instead.</li></ul>
+      <h2>Would I do it again?</h2>
+      <p>Yes. I'm a light user: a few photos a fortnight, the odd movie, music when mates come over. It's less about saving money and more that it's mine. No accounts, no ads, nobody else's servers, and I learned heaps getting here.</p>
+    </div>
+    <aside>
+      <div class="pj-facts">
+        <div><span>Status</span><b>Running since 2026</b></div>
+        <div><span>Main parts</span><b>Raspberry Pi 5 (8GB), two USB hard drives</b></div>
+        <div><span>Runs</span><b>Music, movies, photos, old-school TV channels, ad blocking</b></div>
+        <div><span>Software</span><b>OpenMediaVault and Docker</b></div>
+        <div><span>Open to the internet</span><b>No, home only</b></div>
+      </div>
+      <div class="pj-how">
+        <h2>How I did it</h2>
+        <a href="../posts/pi5-homelab.html">My Pi5 homelab: the apps I run and what broke</a>
+        <a href="../lab.html">My setup, layer by layer</a>
+        <a href="../posts/home-server-basics.html">What a home server is</a>
+        <a href="../posts/home-server-setup.html">Set up your home server</a>
+        <a href="../posts/pi-hole.html">Pi-hole: block ads for the whole house</a>
+        <a href="../posts/navidrome.html">Navidrome: your own music server</a>
+        <a href="../posts/jellyfin.html">Jellyfin: your own movies and shows</a>
+        <a href="../posts/immich.html">Immich: your own photo backup</a>
+        <a href="../posts/home-backups.html">Back up your home server</a>
+        <a href="../compose.html">Setup files for home apps (Docker Compose)</a>
+      </div>
+    </aside>
+  </div>
+  <div class="pj-row">
+    <div class="pj-ph"><!-- PHOTO: pi-home-server photo 1 --></div>
+    <div class="pj-ph"><!-- PHOTO: pi-home-server photo 2 --></div>
+    <div class="pj-ph"><!-- PHOTO: pi-home-server photo 3 --></div>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="../search.html">Search</a><a href="../privacy.html">Privacy</a><a href="../feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+</body>
+</html>

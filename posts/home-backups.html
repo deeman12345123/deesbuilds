@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back up your home server — Dee's Builds</title>
+<meta name="description" content="A plain way to keep a second copy of your home server&#x27;s files on a schedule, plus one copy away from home, and how to check it works.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="../feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="../assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/posts/home-backups.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="Back up your home server">
+<meta property="og:description" content="A plain way to keep a second copy of your home server&#x27;s files on a schedule, plus one copy away from home, and how to check it works.">
+<meta property="og:url" content="https://deesbuilds.com/posts/home-backups.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Back up your home server", "description": "A plain way to keep a second copy of your home server's files on a schedule, plus one copy away from home, and how to check it works.", "image": ["https://deesbuilds.com/assets/share.jpg"], "datePublished": "2026-10-26T09:00:00+10:00", "dateModified": "2026-10-26T09:00:00+10:00", "author": {"@type": "Person", "name": "Dee", "url": "https://deesbuilds.com/about.html"}, "publisher": {"@type": "Organization", "name": "Dee's Builds", "url": "https://deesbuilds.com/"}, "mainEntityOfPage": "https://deesbuilds.com/posts/home-backups.html"}</script>
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../index.html">Projects</a>
+      <a href="../guides.html" aria-current="page">How I did it</a>
+      <a href="../about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<article class="wrap"><div class="post-full">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../guides.html">Guides</a><span aria-hidden="true">›</span><a href="../guides/pi.html">Raspberry Pi &amp; home servers</a></nav>
+  <div class="guide-top">
+    <h1>Back up your home server</h1>
+    <p class="updated">Published 26 Oct 2026</p>
+    <div class="site-pic page-pic" data-art="backups" role="img" aria-label="Line drawing of three drives in a row with arrows between them, marked original, copy and away, with a small roof over the last one"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="40" width="42" height="34" rx="4"/><path d="M19 53 H47" class="thin"/><circle cx="21" cy="65" r="2.4"/><text x="33" y="92" text-anchor="middle" class="lbl">original</text><path d="M60 57 H74"/><path d="M69 52 L74 57 L69 62"/><rect x="80" y="40" width="42" height="34" rx="4"/><path d="M87 53 H115" class="thin"/><circle cx="89" cy="65" r="2.4"/><text x="101" y="92" text-anchor="middle" class="lbl">copy</text><path d="M128 57 H142"/><path d="M137 52 L142 57 L137 62"/><rect x="148" y="40" width="42" height="34" rx="4"/><path d="M155 53 H183" class="thin"/><circle cx="157" cy="65" r="2.4"/><text x="169" y="92" text-anchor="middle" class="lbl">away</text><path d="M148 30 L169 18 L190 30"/></g></svg></div>
+  </div>
+  <p class="guide-facts">6-minute read · You need: your home server from the setup guide, and a second USB hard drive at least as big as the first · Tested on: by me, at home (checked Oct 2026)</p>
+    <!-- series:start -->
+    <details class="series-line">
+      <summary><span class="series-h">Your own server: step 8 of 8</span><span class="series-more">See all 8 steps</span></summary>
+      <ol><li><a href="home-server-basics.html">What a home server is</a></li><li><a href="home-server-setup.html">Set up your home server</a></li><li><a href="pi-hole.html">Pi-hole: block ads for the whole house</a></li><li><a href="navidrome.html">Navidrome: your own music server</a></li><li><a href="jellyfin.html">Jellyfin: your own movies and shows</a></li><li><a href="immich.html">Immich: your own photo backup</a></li><li><a href="home-assistant.html">Home Assistant: a smart home without the cloud</a></li><li><span aria-current="page">Back up your home server</span> <span class="series-here">you are here</span></li></ol>
+    </details>
+    <!-- series:end -->
+  <div class="post-body">
+    <div class="short">
+      <h2>The short version</h2>
+      <ol>
+        <li>Set up a second drive in OMV.</li>
+        <li>Make it copy your files to the second drive every night.</li>
+        <li>Next morning, check the copy is really there.</li>
+        <li>Keep one more copy away from home.</li>
+      </ol>
+      <p>A backup only counts once you've checked you can get a file back out of it.</p>
+    </div>
+    <p>By the end of this guide, your server's important files will be copied to a second drive every night. You'll also know how to keep one more copy away from home, and how to check that the copies work.</p>
+    <p>You can do the main part in about 30 minutes. Backups are one of those jobs that feels dull until the day you need one. A little time now means you can relax later.</p>
+    <h2>The 3-2-1 rule</h2>
+    <p>There's a simple rule for backups. It's called <a href="../glossary.html#backup">3-2-1</a>.</p>
+    <ul><li><strong>3 copies</strong> of anything important. That's the original and two backups.</li><li><strong>2 kinds of storage.</strong> At the very least, two different drives, not two folders on the same drive. The away-from-home copy can be a different kind again.</li><li><strong>1 copy away from home.</strong> So a fire, a flood or a break-in can't take every copy.</li></ul>
+    <p>Immich's guide recommends it too. It's a goal, not a test. Even a second drive is a big step up from one copy.</p>
+    <p>Here's how it looks for a home server:</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Copy and more"><table class="pick-table"><thead><tr><th scope="col">Copy</th><th scope="col">Where</th><th scope="col">What it covers</th></tr></thead><tbody><tr><td>The original</td><td>Your first drive</td><td>Everything, day to day</td></tr><tr><td>Backup 1</td><td>Your second drive, copied every night</td><td>A drive that breaks</td></tr><tr><td>Backup 2</td><td>A drive somewhere else, updated now and then</td><td>Fire, flood or theft</td></tr></tbody></table></div>
+    <h2>What to copy</h2>
+    <p>You need two things.</p>
+    <ul><li><strong>Your own files.</strong> Your music, videos and photos. On the server from this series, that's the <code>Files</code> folder.</li><li><strong>Each app's settings.</strong> These are the logins, playlists and choices you made. That's the <code>Data</code> folder.</li></ul>
+    <p>Immich has one extra detail. It saves a copy of its database every day at 2am, in a folder called <code>backups</code> inside its upload folder. In this series that folder is <code>Files/Immich/backups</code>, so it's copied with your files. Immich's guide says to copy the whole upload folder. It calls the <code>library</code>, <code>upload</code> and <code>profile</code> folders inside it the critical ones. You can skip the <code>thumbs</code> and <code>encoded-video</code> folders if you don't mind Immich making them again.</p>
+    <h2 class="parts-head">Step by step</h2>
+    <details class="part" id="part-1"><summary><b>1. Get your second drive ready</b><span>Skip this if it's already set up.</span></summary><div class="part-in">
+    <p>Skip this if your second drive is already set up in OMV.</p>
+    <ol><li>Plug the second drive into the Pi.</li><li>Go to <strong>Storage &gt; Disks</strong>. Select the new drive and click the <strong>Wipe</strong> icon. Choose <strong>Quick</strong>. This erases the drive, so be sure it's the new one.</li><li>Go to <strong>Storage &gt; File Systems</strong>. Click <strong>Create</strong>, select the drive, keep <strong>EXT4</strong>, and save.</li><li>Mount it when OMV asks, and accept the yellow banner.</li><li>Go to <strong>Storage &gt; Shared Folders</strong> and click <strong>+</strong>. Make one called <code>Backup-Files</code> on the second drive, and another called <code>Backup-Data</code>. Set permissions to <strong>Everyone: read/write</strong>.</li></ol></div></details>
+    <details class="part" id="part-2"><summary><b>2. Copy on a schedule</b><span>OMV's Rsync copies only what changed.</span></summary><div class="part-in">
+    <p>OMV has a built-in copy tool called Rsync. It copies only what's new or changed, so it's quick after the first run. A "local" job copies from one place on your server to another. OMV's own docs give an example of moving data between two disks.</p>
+    <p>Do this once for your files:</p>
+    <ol><li>Go to <strong>Services &gt; Rsync</strong>. Open the jobs tab (it may say <strong>Jobs (client)</strong>) and add a new job.</li><li>Set the type to <strong>Local</strong>.</li><li>For the source, choose the <code>Files</code> shared folder. For the destination, choose <code>Backup-Files</code>.</li><li>Set the time. Pick something quiet, like 4am every day. If you run Immich, that's after its 2am database copy, so you get the fresh one.</li><li>Leave the other options as they come.</li><li>Click <strong>Save</strong>, and accept the yellow banner.</li></ol>
+    <p>Now do it again for your settings: source <code>Data</code>, destination <code>Backup-Data</code>.</p></div></details>
+    <details class="part" id="part-3"><summary><b>3. Check it worked</b><span>Open the backup and look for your files.</span></summary><div class="part-in">
+    <ol><li>The next morning, go to <strong>Storage &gt; File Systems</strong>. The second drive should show more space used than before.</li><li>Share the backup folders so you can look inside. Go to <strong>Services &gt; SMB/CIFS &gt; Shares</strong>, click <strong>Create</strong>, and pick <code>Backup-Files</code>. Do the same for <code>Backup-Data</code>.</li><li>On your computer, open the <code>Backup-Files</code> share. Copy one song or photo to your computer and open it. If it plays or shows, your backup works.</li></ol>
+    <p>That's a small test of getting your files back. A backup you've never tested is just a hope. Once you've seen a file come back, you know.</p>
+    <p>Restoring a whole app is a bigger job. Immich has its own steps on its <a href="https://docs.immich.app/administration/backup-and-restore/">backup and restore page</a>.</p></div></details>
+    <details class="part" id="part-4"><summary><b>4. One copy away from home</b><span>A spare drive at a friend's or at work.</span></summary><div class="part-in">
+    <p>This is the "1" in 3-2-1. Here's an easy way.</p>
+    <ol><li>Get a spare USB hard drive.</li><li>Copy the <code>Backup-Files</code> folder onto it from your computer.</li><li>Keep that drive at a relative's or friend's house, or at work.</li><li>Every few months, swap it over. Bring it home, update the copy, and take it back.</li></ol>
+    <p>Or you can put copies in online storage. If you do, lock your files with your own password first (that's called <a href="../glossary.html#encryption">encryption</a>). That way nobody else can read them.</p></div></details>
+    <details class="part" id="part-5"><summary><b>5. The rest of the set-up</b><span>Home Assistant and the apps' own backups.</span></summary><div class="part-in">
+    <ul><li><strong>Home Assistant.</strong> If you installed it on its own Pi, it isn't covered above. It has its own backup under <strong>Settings &gt; System &gt; Backups</strong>. Home Assistant's page says to keep backups on a different device from the one running it. It also says to keep the "backup emergency kit" with your backup.</li><li><strong>The memory card.</strong> The OMV wiki suggests copying the Pi's memory card once your set-up is finished. Then you can recover fast if the card ever fails.</li></ul></div></details>
+    <aside class="trouble" aria-labelledby="troubleHead"><h2 id="troubleHead">Didn't work? Try this</h2><ul class="trouble-list"><li><span class="tr-p">The second drive stays empty</span><span class="tr-f">Both drives need to be mounted. Go to <strong>Storage &gt; File Systems</strong> and check. The copy job won't run if the drive it copies from isn't mounted.</span></li><li><span class="tr-p">The job ran at the wrong time</span><span class="tr-f">Jobs follow the Pi's clock. Go to <strong>System &gt; Date &amp; Time</strong> and pick your time zone.</span></li><li><span class="tr-p">I can't see the backup folders from my computer</span><span class="tr-f">Make a shared folder for each one, then add it under <strong>Services &gt; SMB/CIFS &gt; Shares</strong>, as you did for the Files folder.</span></li><li><span class="tr-p">The second drive is full</span><span class="tr-f">A copy needs as much room as the original. Use a bigger drive, or choose fewer folders to copy.</span></li><li><span class="tr-p">I'm not sure the copy works</span><span class="tr-f">Test it. Open the copy on your computer and play one song or open one photo from it. If it opens, it works.</span></li></ul></aside>
+    <h2>Where to next</h2>
+    <p>That's the whole series. If you missed one, start from <a href="home-server-basics.html">What a home server is</a>. Or see what a finished setup looks like in <a href="pi5-homelab.html">My Pi5 homelab</a>.</p>
+    <h2>The official guides</h2>
+    <ul><li><a href="https://docs.openmediavault.org/en/stable/administration/services/rsync.html">OpenMediaVault: Rsync</a></li><li><a href="https://docs.immich.app/administration/backup-and-restore/">Immich: backup and restore</a></li><li><a href="https://www.home-assistant.io/common-tasks/os/">Home Assistant: backups</a></li></ul>
+    <p>Checked 26 Oct 2026.</p>
+    <!-- next:start -->
+    <p class="guide-next"><a href="../compose.html">Next step: <span>Setup files for home apps (Docker Compose)</span></a></p>
+    <!-- next:end -->
+  </div>
+</div></article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="../search.html">Search</a><a href="../privacy.html">Privacy</a><a href="../feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/site.js?v=202612201723"></script>
+<script src="../assets/words.js?v=202612201723" defer></script>
+</body>
+</html>

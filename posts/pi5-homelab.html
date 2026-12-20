@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Pi5 homelab: the apps I actually run (and what broke) — Dee's Builds</title>
+<meta name="description" content="A Raspberry Pi 5 and two USB drives now serve music, movies, photos, old-school TV channels and ad blocking to every device in the house. Here&#x27;s what runs on it, how I add apps, and the mistakes along the way.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="../feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="../assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/posts/pi5-homelab.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="My Pi5 homelab: the apps I actually run (and what broke)">
+<meta property="og:description" content="A Raspberry Pi 5 and two USB drives now serve music, movies, photos, old-school TV channels and ad blocking to every device in the house. Here&#x27;s what runs on it, how I add apps, and the mistakes along the way.">
+<meta property="og:url" content="https://deesbuilds.com/posts/pi5-homelab.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "My Pi5 homelab: the apps I actually run (and what broke)", "description": "A Raspberry Pi 5 and two USB drives now serve music, movies, photos, old-school TV channels and ad blocking to every device in the house. Here's what runs on it, how I add apps, and the mistakes along the way.", "image": ["https://deesbuilds.com/assets/share.jpg"], "datePublished": "2026-10-07T09:00:00+10:00", "dateModified": "2026-10-07T09:00:00+10:00", "author": {"@type": "Person", "name": "Dee", "url": "https://deesbuilds.com/about.html"}, "publisher": {"@type": "Organization", "name": "Dee's Builds", "url": "https://deesbuilds.com/"}, "mainEntityOfPage": "https://deesbuilds.com/posts/pi5-homelab.html"}</script>
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../index.html">Projects</a>
+      <a href="../guides.html" aria-current="page">How I did it</a>
+      <a href="../about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<article class="wrap"><div class="post-full">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../guides.html">Guides</a><span aria-hidden="true">›</span><a href="../guides/pi.html">Raspberry Pi &amp; home servers</a></nav>
+  <div class="guide-top">
+    <h1>My Pi5 homelab: the apps I actually run (and what broke)</h1>
+    <p class="updated">Published 7 Oct 2026</p>
+    <div class="site-pic page-pic hw" data-art="home-labs" role="img" aria-label="Line drawing of a shelf holding a small server, a mini PC and a router"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 104 H176"/><path d="M32 104 V112 M168 104 V112"/><rect x="38" y="34" width="34" height="70" rx="3"/><path d="M44 46 H66 M44 54 H66 M44 62 H66" class="thin"/><circle cx="55" cy="90" r="3"/><rect x="82" y="68" width="48" height="36" rx="3"/><path d="M88 80 H124" class="thin"/><circle cx="94" cy="94" r="2.4"/><circle cx="102" cy="94" r="2.4"/><rect x="138" y="86" width="34" height="18" rx="3"/><path d="M146 86 V72 M164 86 V72"/><circle cx="146" cy="95" r="1.8"/><circle cx="154" cy="95" r="1.8"/></g></svg></div>
+  </div>
+  <p class="guide-facts"><span class="tag tag-next">Next level</span> · 5-minute read · You need: nothing to read it. To copy my setup: a Raspberry Pi 5 and two USB hard drives · Tested on: Raspberry Pi 5, 8GB; 2 × USB hard drives; OpenMediaVault + Docker (checked Oct 2026) <span class="gf-start">New to this? Start with <a href="../pi-beginners.html">Raspberry Pi for beginners</a> first.</span></p>
+  <div class="post-body">
+    <p>One little Raspberry Pi 5 now streams my music, movies and photos to any screen in the house, runs a few old-school TV channels, and blocks ads for every device at home. It all stays inside my house on purpose. Nothing's open to the internet, and that's fine by me for now.</p>
+    <p>People call this a <a href="../glossary.html#homelab">homelab</a>: a small computer at home that you run yourself.</p>
+    <p>I'm a copy-paste tinkerer, not an IT professional. If I can get this running, so can you.</p>
+    <p>Want to build your own? Start with <a href="home-server-basics.html">What a home server is</a>. It's the first of eight step-by-step guides.</p>
+    <figure class="how-fig hw" data-diagram="home-server"><div class="how-pic" role="img" aria-label="Diagram of a home server. A Raspberry Pi with two drives on top is joined to a router. The router is joined to a TV, a phone and a laptop."><svg class="how-art" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><text x="53" y="14" text-anchor="middle" class="lbl">drives</text><rect x="20" y="22" width="28" height="38" rx="3"/><rect x="58" y="22" width="28" height="38" rx="3"/><circle cx="34" cy="50" r="2.4"/><circle cx="72" cy="50" r="2.4"/><path d="M26 30 H42 M64 30 H80" class="thin"/><path d="M34 60 V64 M72 60 V64" class="s"/><rect x="10" y="64" width="86" height="40" rx="4"/><rect x="22" y="72" width="22" height="22" rx="2" class="thin"/><rect x="54" y="74" width="34" height="8" rx="1.5" class="s"/><text x="53" y="122" text-anchor="middle" class="lbl">your Pi</text><path d="M96 84 H132"/><rect x="132" y="72" width="56" height="24" rx="4"/><path d="M144 72 V54 M176 72 V54"/><circle cx="146" cy="84" r="2"/><circle cx="156" cy="84" r="2"/><text x="160" y="114" text-anchor="middle" class="lbl">router</text><path d="M188 84 H198"/><path d="M198 25 V127"/><path d="M198 25 H208"/><path d="M198 82 H220"/><path d="M198 127 H208"/><rect x="208" y="10" width="46" height="30" rx="4"/><path d="M222 40 V46 M240 40 V46"/><text x="266" y="29" class="lbl">TV</text><rect x="220" y="62" width="22" height="40" rx="4"/><path d="M227 68 H235" class="thin"/><text x="266" y="86" class="lbl">phone</text><rect x="208" y="112" width="46" height="26" rx="3"/><path d="M202 142 H260"/><text x="266" y="130" class="lbl">laptop</text></g></svg></div><figcaption>Everything stays in your house.</figcaption></figure>
+    <h2>What's in the box</h2>
+    <ul><li><strong>Raspberry Pi 5, 8GB.</strong> The whole <a href="../glossary.html#server">server</a>.</li><li><strong>Two USB hard drives</strong> for the music, movies, photos and backups.</li></ul>
+    <h2>What runs on it</h2>
+    <p><strong>OpenMediaVault (OMV)</strong> is the free program on the Pi that looks after my drives and shares them around the house. My main shared folder is called HomeNAS, with Music and Videos folders inside it. <strong>Docker</strong> keeps each app in its own sealed box, and I control it all from a Compose page inside OMV (Services &gt; Compose), so it's all point-and-click.</p>
+    <p>The apps:</p>
+    <ul><li><strong>Pi-hole:</strong> blocks ads for the whole house, and gives my apps friendly names like <code>music.home</code> instead of a string of numbers.</li><li><strong>Navidrome</strong> (4533): my own Spotify, playing the music I own.</li><li><strong>Jellyfin</strong> (8096): movies and shows from my own collection.</li><li><strong>Immich</strong> (2283): photo backup. I upload by hand every couple of weeks rather than auto-backup, because that's all I need.</li><li><strong>ErsatzTV</strong> (8409): builds old-cable-style TV channels from my collection. I've got a Cartoons channel (80s Hanna-Barbera, in episode order), an MTV channel and a Yo! MTV Raps channel running off my music videos.</li></ul>
+    <p>The number in brackets is the app's <a href="../glossary.html#port">port</a>. To open an app, I type the Pi's address into my browser, then a colon, then that number.</p>
+    <blockquote class="callout">Not sure what Docker, a container or a port is? The <a href="../glossary.html#docker">Start here glossary</a> explains it in plain English.</blockquote>
+    <h2>How I add a new app</h2>
+    <p>Same routine every time:</p>
+    <ol><li>Get a <a href="../glossary.html#docker-compose">Docker Compose</a> file for the app (a small text file that describes it). Mine are all in the <a href="../compose.html">Compose library</a>.</li><li>Check it for stray <code>$</code> signs. They can quietly break things.</li><li>In OMV: <strong>Services &gt; Compose &gt; Files &gt; +</strong>, paste it in, <strong>Save</strong>.</li><li>Select the new app and click <strong>Up</strong> to start it.</li><li>Hard-refresh the browser (Ctrl+Shift+R) so you're not looking at an old cached page.</li></ol>
+    <p>To change an app later, click <strong>Down</strong> to stop it, edit the file, then click <strong>Up</strong> again.</p>
+    <h2>What broke (and the fix)</h2>
+    <h3 class="sub">Immich wouldn't install: "manifest unknown"</h3>
+    <p>The first time I set up Immich it failed with an error saying <code>manifest unknown</code>, and OMV stopped responding for a bit too. That error means the file is asking for something that doesn't exist, because the name or version is wrong. Swapping in <code>pgvector/pgvector:pg14</code> and <code>redis:7-alpine</code> for its database and cache fixed it.</p>
+    <h3 class="sub">A shared folder wouldn't show up on my PC</h3>
+    <p>In OMV, making a Shared Folder doesn't automatically share it around the house. You also have to add it under <strong>Services &gt; SMB/CIFS &gt; Shares</strong>. (SMB/CIFS is the Windows-style way of sharing folders.) Obvious once you know.</p>
+    <h3 class="sub"><code>music.home</code> stopped working with the VPN on</h3>
+    <p>My <a href="../glossary.html#vpn">VPN</a> on the PC takes over the job of looking up names (that's called DNS), so it never asks Pi-hole, and the friendly <code>.home</code> names stop working. Workaround: use the Pi's address (its IP address) while the VPN's on, and the friendly name when it's off.</p>
+    <h3 class="sub">Couldn't delete old app folders: "Permission denied"</h3>
+    <p>Apps in Docker often make folders that belong to the admin account (called root), so my normal login can't delete them. The fix was a tiny one-off Docker box that opened the folder as the admin, deleted it, and then removed itself.</p>
+    <h3 class="sub">ErsatzTV couldn't see Jellyfin</h3>
+    <p>Each app gets its own private network inside Docker, so the two couldn't find each other. Joining ErsatzTV to Jellyfin's network (<code>jellyfin_default</code>) let them talk. For the music video channels I skipped Jellyfin entirely and pointed ErsatzTV straight at the music videos folder on the <a href="../glossary.html#nas">NAS</a> (my shared drives). Much less fuss.</p>
+    <h2>Running costs</h2>
+    <p>Want to know what a setup like this costs to run? Plug your numbers into the <a href="../tools/power-cost.html">home server cost calculator</a> for the yearly cost in AUD.</p>
+    <h2>Would I do it again?</h2>
+    <p>Yes. I'm a light user (a few photos a fortnight, the odd movie, music when mates come over), so it's less about saving money and more that it's mine. No accounts, no ads, nobody else's servers, and I learned heaps getting here.</p>
+    <aside class="trouble" aria-labelledby="troubleHead"><h2 id="troubleHead">Didn't work? Try this</h2><ul class="trouble-list"><li><span class="tr-p">An app's page won't open</span><span class="tr-f">Type the Pi's address, a colon, then the app's number (Navidrome is 4533). Then hard-refresh the page with Ctrl+Shift+R, in case you're looking at an old one.</span></li><li><span class="tr-p">I changed an app's file but nothing happened</span><span class="tr-f">Click <strong>Down</strong> to stop the app, edit the file, then click <strong>Up</strong> again.</span></li><li><span class="tr-p">Immich says <code>manifest unknown</code></span><span class="tr-f">The file is asking for something that doesn't exist. Check the names and versions in it (see "What broke" above).</span></li><li><span class="tr-p">A shared folder doesn't show up on my PC</span><span class="tr-f">Add it under <strong>Services &gt; SMB/CIFS &gt; Shares</strong> as well as making the Shared Folder.</span></li><li><span class="tr-p"><code>music.home</code> stops working when my VPN is on</span><span class="tr-f">Use the Pi's address instead while the VPN is on.</span></li></ul></aside>
+    <h2>What's next</h2>
+    <ul><li><strong>Uptime Kuma</strong>, a status page that shows if anything's stopped working.</li><li><strong>Homepage</strong>, one page with links to every app.</li></ul>
+    <!-- next:start -->
+    <p class="guide-next"><a href="../retro-batocera.html">Next step: <span>Retro games on a Raspberry Pi with Batocera</span></a></p>
+    <!-- next:end -->
+  </div>
+</div></article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="../search.html">Search</a><a href="../privacy.html">Privacy</a><a href="../feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/site.js?v=202612201723"></script>
+<script src="../assets/words.js?v=202612201723" defer></script>
+</body>
+</html>

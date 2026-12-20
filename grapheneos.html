@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrapheneOS: a more private phone, explained simply — Dee's Builds</title>
+<meta name="description" content="What GrapheneOS is, which phones it works on, what still works (banking, maps, Android Auto) and how to install it, in plain English for beginners.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="/feed.xml">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/grapheneos.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="GrapheneOS: a more private phone, explained simply">
+<meta property="og:description" content="What GrapheneOS is, which phones it works on, what still works (banking, maps, Android Auto) and how to install it, in plain English for beginners.">
+<meta property="og:url" content="https://deesbuilds.com/grapheneos.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="index.html">Projects</a>
+      <a href="guides.html" aria-current="page">How I did it</a>
+      <a href="about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<article class="wrap"><div class="post-full">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="guides.html">Guides</a><span aria-hidden="true">›</span><a href="guides/computer.html">Your computer &amp; Linux</a></nav>
+  <div class="guide-top">
+    <h1>GrapheneOS: a more private phone, explained simply</h1>
+    <p class="updated">Updated 26 Oct 2026</p>
+    <div class="site-pic page-pic" data-art="grapheneos" role="img" aria-label="Line drawing of a phone with a shield and a tick on its screen"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="74" y="16" width="52" height="92" rx="9"/><path d="M92 25 H108" class="thin"/><path d="M92 100 H108" class="thin"/><path d="M100 38 L118 45 V60 C118 72 110 80 100 84 C90 80 82 72 82 60 V45 Z"/><path d="M91 60 L98 67 L110 52"/></g></svg></div>
+  </div>
+  <p class="guide-facts"><span class="tag tag-next">Next level</span> · 4-minute read · You need: a Google Pixel phone and a computer · Tested on: my own phone (checked 26 Oct 2026) <span class="gf-start">New to this? Start with <a href="why-linux.html">Why I use Linux</a> first.</span></p>
+  <div class="post-body">
+    <p>Your phone knows more about you than anything else you own: where you go, who you talk to, what you look at. GrapheneOS is a way to keep more of that to yourself. I run it on my own phone, and here's what it is, in plain English.</p>
+
+    <h2>What is it?</h2>
+    <p>Every Android phone runs an <strong>operating system</strong>, the main software that makes it work. On most phones it comes with Google built right in, sharing lots of data in the background.</p>
+    <p><strong>GrapheneOS</strong> is a free replacement for that software. It looks and works like normal Android, but it's built for privacy and security: <strong>no Google built in</strong>, extra protection against hackers, and you decide what each app can see.</p>
+
+    <h2 id="which-phones">Which phones can use it?</h2>
+    <p>Only <strong>Google Pixel</strong> phones, oddly enough. They're the phones with the security parts GrapheneOS needs. Right now that's the <strong>Pixel 6 up to the Pixel 10</strong> range, including the cheaper "a" models.</p>
+    <ul>
+      <li><strong>Newer is better.</strong> Newer Pixels keep getting security updates for longer, so a Pixel 8 or newer is the smart buy.</li>
+      <li><strong>Avoid phones locked to a phone company.</strong> Some Pixels sold by phone companies are locked and can't have GrapheneOS put on them. Buy one outright, from Google or a normal shop.</li>
+    </ul>
+
+    <h2 id="apps-still-work">Will my apps still work?</h2>
+    <p>Mostly, yes. You can add the <strong>Google Play Store</strong> as a normal app if you want it. The difference is that on GrapheneOS it gets no special powers: it's treated like any other app, in its own box. Most apps from the Play Store work fine that way.</p>
+    <ul>
+      <li><strong>Banking apps:</strong> most work once Google Play is added. A few banks block anything that isn't a standard Google phone. Check yours before you switch.</li>
+      <li><strong>Tap to pay with Google Wallet:</strong> doesn't work. Use your card, or your bank's own app if it supports tap to pay.</li>
+      <li><strong>Maps, messaging, music and most everyday apps:</strong> work fine.</li>
+      <li><strong>Android Auto:</strong> works, with a couple of settings switched on.</li>
+    </ul>
+    <blockquote class="callout">Not ready to switch? You can still do a lot on a normal phone.</blockquote>
+
+    <h2>How do you put it on?</h2>
+    <p>No special software needed. GrapheneOS has a <strong>web installer</strong>: a page in your browser with a button for each step. You need:</p>
+    <ul>
+      <li>a supported Pixel</li>
+      <li>a computer with Chrome, Edge or Brave (the installer runs in the browser)</li>
+      <li>a good USB cable</li>
+      <li>about half an hour</li>
+    </ul>
+    <p><strong>It wipes the phone</strong>, so back up your photos and anything else first. Then follow the official steps at <a href="https://grapheneos.org/install/web">grapheneos.org/install/web</a>. Take it slowly and read each step. It's easier than it sounds.</p>
+
+    <h2 id="common-questions">Common questions</h2>
+    <h3 class="sub">I've got a Gmail account with everything in it. Do I keep it, or start fresh?</h3>
+    <p>Either is fine. You've got three choices:</p>
+    <ol>
+      <li><strong>Keep your Google account (easiest).</strong> Sign in to the Play Store with it and your apps and purchases come back. Google still sees what you do in its own apps, like Gmail and Google Photos, but the phone itself no longer reports everything back. That's already a big step up.</li>
+      <li><strong>Make a separate Google account just for the Play Store.</strong> No personal details, only used to download apps. More private, but apps you've paid for won't come across.</li>
+      <li><strong>No Google account at all.</strong> Get free apps from <a href="https://f-droid.org/">F-Droid</a> or <a href="https://accrescent.app/">Accrescent</a> instead. The most private, but lots of popular apps aren't there.</li>
+    </ol>
+    <p><strong>My tip:</strong> start with option 1. Switching is easier when you don't lose everything on day one. You can always tighten things up later.</p>
+
+    <h3 class="sub">What about my email, photos and contacts?</h3>
+    <ul>
+      <li><strong>Email:</strong> you can keep using Gmail. If you want to move to a more private email later, do it slowly. Gmail can forward to the new address while people catch up.</li>
+      <li><strong>Photos:</strong> Google Photos works if you sign in, and it keeps uploading if you let it. If you'd rather keep photos at home, see <a href="posts/pi5-homelab.html">my home server build</a>.</li>
+      <li><strong>Contacts:</strong> if they're in your Google account, they come back when you sign in. You can also save a copy from contacts.google.com before you start.</li>
+    </ul>
+
+    <h3 class="sub">Can I keep Google separate from everything else?</h3>
+    <p>Yes. GrapheneOS lets you make a second <strong>user profile</strong> on the phone, like a separate phone inside your phone. Some people put Google Play and their Google account in that profile, and keep the main one Google-free. Handy once you're comfortable, but you don't need it to start.</p>
+
+    <h2>Is it for you?</h2>
+    <ul>
+      <li><strong>Yes, if</strong> you want a phone that shares as little as possible, you're happy using a Pixel, and you can live without tap to pay with Google Wallet.</li>
+      <li><strong>Maybe not yet, if</strong> your bank's app is a must and you haven't checked it works, or you rely on a work phone setup.</li>
+    </ul>
+
+    <aside class="trouble" aria-labelledby="troubleHead"><h2 id="troubleHead">Didn't work? Try this</h2><ul class="trouble-list"><li><span class="tr-p">The "OEM unlocking" switch is greyed out.</span><span class="tr-f">Connect the phone to Wi-Fi once, so the switch can turn on. If it stays greyed out, the Pixel may be locked to a phone company, and those can't be unlocked.</span></li><li><span class="tr-p">The web installer can't see the phone.</span><span class="tr-f">Use a good USB cable that carries data (the one that came with the phone is best), try another USB port on the computer, and use Chrome, Edge or Brave.</span></li><li><span class="tr-p">My bank's app won't open.</span><span class="tr-f">Add the Google Play Store first, because most banking apps work once it's there. A few banks block anything that isn't a standard Google phone. If yours does, use the bank's website or your card.</span></li><li><span class="tr-p">Tap to pay doesn't work.</span><span class="tr-f">Google Wallet's tap to pay doesn't work on GrapheneOS. Use your card, or your bank's own app if it supports tap to pay.</span></li></ul></aside>
+
+    <h2>The rule</h2>
+    <p>Your phone, your data. If you're keen on privacy, GrapheneOS is the biggest single step you can take.</p>
+    <p>Sources: <a href="https://grapheneos.org/faq">GrapheneOS FAQ</a> (supported phones), <a href="https://grapheneos.org/usage">GrapheneOS usage guide</a> (apps, banking, Android Auto), <a href="https://grapheneos.org/install/web">GrapheneOS web installer</a>.</p>
+    <!-- next:start -->
+    <p class="guide-next"><a href="tools.html">Next step: <span>Tools</span></a></p>
+    <!-- next:end -->
+  </div>
+</div></article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="search.html">Search</a><a href="privacy.html">Privacy</a><a href="feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="assets/site.js?v=202612201723"></script>
+</body>
+</html>

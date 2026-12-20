@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can a Raspberry Pi do? — Dee's Builds</title>
+<meta name="description" content="A picture guide to the Raspberry Pi: what each part does, how it fits in your home, Pi-hole in plain words, and how to keep your photos and music at home instead of with Google.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="/feed.xml">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/what-a-pi-can-do.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="What can a Raspberry Pi do?">
+<meta property="og:description" content="A picture guide to the Raspberry Pi: what each part does, how it fits in your home, Pi-hole in plain words, and how to keep your photos and music at home instead of with Google.">
+<meta property="og:url" content="https://deesbuilds.com/what-a-pi-can-do.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="index.html">Projects</a>
+      <a href="guides.html" aria-current="page">How I did it</a>
+      <a href="about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<style>
+/* What a Raspberry Pi can do: page-only styles (pw-) */
+.pw-sec { margin-top: 56px; }
+.pw-lead { font-size: 1.08rem; max-width: 62ch; color: var(--text-2); }
+.pw-note { color: var(--dim); font-size: 0.92rem; }
+.pw-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+
+/* 1. The board */
+.pw-board { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.pw-board svg { width: 100%; height: auto; display: block; }
+.pw-pcb { fill: rgba(var(--teal-rgb), 0.07); stroke: var(--teal); stroke-width: 2; }
+.pw-hole { fill: var(--bg); stroke: var(--line-2); stroke-width: 1.5; }
+.pw-part { cursor: pointer; outline: none; }
+.pw-part .pw-shape { fill: var(--panel-solid); stroke: var(--dim); stroke-width: 1.6; transition: fill .15s, stroke .15s; }
+.pw-part .pw-shape.back { fill: none; stroke-dasharray: 5 4; }
+.pw-part .pw-detail { fill: none; stroke: var(--dimmer); stroke-width: 1.2; pointer-events: none; }
+.pw-part:hover .pw-shape, .pw-part:focus-visible .pw-shape { stroke: var(--teal); }
+.pw-part.on .pw-shape { fill: rgba(var(--orange-rgb), 0.18); stroke: var(--orange); stroke-width: 2.4; }
+.pw-part.on .pw-detail { stroke: var(--orange); }
+.pw-part:focus-visible .pw-shape { stroke-width: 3; }
+.pw-tagnum { font-family: var(--mono); font-size: 13px; font-weight: 600; fill: var(--text); pointer-events: none; }
+.pw-part.on .pw-tagnum { fill: var(--orange); }
+.pw-caption { font-family: var(--mono); font-size: 11px; fill: var(--dim); }
+.pw-info h3 { font-family: var(--head); font-size: 1.5rem; margin: 2px 0 8px; }
+.pw-info .pw-like { margin: 12px 0 0; padding-left: 12px; border-left: 3px solid var(--orange); color: var(--text-2); }
+.pw-info .pw-spec { font-family: var(--mono); font-size: 0.8rem; color: var(--dim); margin-top: 14px; }
+.pw-kicker { font-family: var(--mono); font-size: 0.74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-text); }
+.pw-parts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.pw-parts button, .pw-tabs button, .pw-filter button {
+  font: 600 0.82rem var(--mono); color: var(--text); background: transparent; border: 1.5px solid var(--line-2);
+  border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer; }
+.pw-parts button:hover, .pw-tabs button:hover, .pw-filter button:hover { border-color: var(--teal); }
+.pw-parts button[aria-pressed="true"], .pw-tabs button[aria-selected="true"], .pw-filter button[aria-pressed="true"] {
+  border-color: var(--orange); color: var(--orange); background: var(--orange-soft); }
+
+/* 2. Layers */
+.pw-stack { display: grid; gap: 8px; max-width: 760px; }
+.pw-layer { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: center; padding: 14px 18px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--panel); }
+.pw-layer b { font-family: var(--head); font-size: 1.08rem; }
+.pw-layer span { color: var(--text-2); }
+.pw-layer:nth-child(1) { border-left: 4px solid var(--orange); }
+.pw-layer:nth-child(2) { border-left: 4px solid var(--teal); }
+.pw-layer:nth-child(3) { border-left: 4px solid var(--blue); }
+.pw-layer:nth-child(4) { border-left: 4px solid var(--dim); }
+.pw-arrow { text-align: center; color: var(--dim); font-family: var(--mono); font-size: .8rem; max-width: 760px; }
+
+/* 3. The house */
+.pw-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.pw-house { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.pw-house svg { width: 100%; height: auto; display: block; }
+.pw-wire { stroke: var(--line-2); stroke-width: 2.5; fill: none; }
+.pw-wire.wifi { stroke-dasharray: 3 7; stroke-linecap: round; }
+.pw-wire.lit { stroke: var(--teal); }
+.pw-node .pw-box { fill: var(--panel-solid); stroke: var(--line-2); stroke-width: 1.6; }
+.pw-node.lit .pw-box { stroke: var(--teal); }
+.pw-node.pi .pw-box { stroke: var(--orange); stroke-width: 2.4; }
+.pw-node .pw-ico { fill: none; stroke: var(--text-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pw-node.pi .pw-ico { stroke: var(--orange); }
+.pw-node text { font: 600 16px var(--mono); fill: var(--text); text-anchor: middle; }
+.pw-wlabel { font: 500 14px var(--mono); fill: var(--dim); }
+.pw-dot { fill: var(--orange); }
+.pw-badge rect { fill: var(--orange); }
+.pw-badge text { font: 600 15px var(--mono); fill: var(--on-orange); text-anchor: middle; }
+.pw-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+.pw-steps li { counter-increment: s; position: relative; padding: 10px 12px 10px 46px; border-radius: 10px; border: 1px solid var(--line); color: var(--dim); transition: color .2s, border-color .2s; }
+.pw-steps li::before { content: counter(s); position: absolute; left: 12px; top: 9px; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid currentColor; font: 600 .78rem/21px var(--mono); text-align: center; }
+.pw-steps li.now { color: var(--text); border-color: var(--orange); }
+.pw-steps li.now::before { color: var(--orange); }
+.pw-why { margin-top: 14px; color: var(--text-2); }
+.pw-replay { margin-top: 12px; }
+
+/* 4. Projects */
+.pw-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.pw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.pw-proj { display: flex; flex-direction: column; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.pw-proj[hidden] { display: none; }
+.pw-proj h3 { font-family: var(--head); font-size: 1.12rem; margin: 0; display: flex; gap: 10px; align-items: center; }
+.pw-proj h3 svg { width: 28px; height: 28px; flex-shrink: 0; fill: none; stroke: var(--teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pw-proj p { margin: 0; color: var(--text-2); }
+.pw-proj .pw-eg { color: var(--dim); font-size: .9rem; }
+.pw-proj a { margin-top: auto; font-family: var(--mono); font-size: .82rem; }
+.pw-fit { font: 600 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; align-self: flex-start; padding: 2px 9px; border-radius: 999px; border: 1px solid; }
+.pw-fit.great { color: var(--green); }
+.pw-fit.ok { color: var(--teal-text); }
+.pw-fit.big { color: var(--dim); }
+
+/* Pi-hole + swap */
+.pw-two { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 26px; align-items: start; margin-bottom: 18px; }
+.pw-two svg { width: 100%; height: auto; display: block; }
+.pw-ticks { padding-left: 1.2em; color: var(--text-2); display: grid; gap: 6px; }
+.pw-pb-page { fill: var(--panel-2); stroke: var(--line-2); stroke-width: 1.5; }
+.pw-pb-h { font: 700 17px var(--head); fill: var(--text); }
+.pw-pb-rule { stroke: var(--line-2); }
+.pw-pb-t { font: 500 14px var(--mono); fill: var(--text); }
+.pw-pb-x { fill: var(--dim); }
+.pw-pb-ok { font: 600 13px var(--mono); fill: var(--green); }
+.pw-pb-no { font: 600 13px var(--mono); fill: var(--rose); }
+.pw-pb-strike { stroke: var(--rose); stroke-width: 2; }
+.pw-pb-s { font: 500 11px var(--mono); fill: var(--dim); }
+.pw-swap { border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; }
+.pw-swap-row { display: grid; grid-template-columns: 1fr 1.8fr 0.9fr; gap: 16px; padding: 14px 18px; border-top: 1px solid var(--line); background: var(--panel); }
+.pw-swap-row:first-child { border-top: 0; }
+.pw-swap-head { background: var(--panel-2); font: 600 .74rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.pw-swap-row span:last-child { color: var(--dim); font-size: .92rem; }
+@media (max-width: 860px) {
+  .pw-two { grid-template-columns: 1fr; }
+  .pw-swap-row { grid-template-columns: 1fr; gap: 4px; }
+  .pw-swap-head { display: none; }
+}
+.pw-next { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+
+@media (max-width: 860px) {
+  .pw-board, .pw-house { grid-template-columns: 1fr; }
+  .pw-layer { grid-template-columns: 1fr; gap: 4px; }
+}
+@media print { .pw-parts, .pw-tabs, .pw-filter, .pw-replay { display: none; } }
+</style>
+
+<section class="wrap page-head">
+  <div class="guide-top">
+    <h1>What can a Raspberry Pi do?<br><span class="grad">Here's how it works.</span></h1>
+    <p class="updated">Updated 26 Nov 2026</p>
+  </div>
+  <p class="guide-facts">5-minute read · You need: nothing, just look and click. Drawn from a Raspberry Pi 3 Model B, but every Pi works the same way</p>
+  <p class="pw-lead">A Raspberry Pi is a small, cheap computer with no screen and no case. Most people don't use it like a normal computer. They tuck it next to the internet box and let it do one or two jobs for the whole house, all day, quietly. This page shows you what's on the board, how it fits in your home, and what you can do with it.</p>
+</section>
+
+<!-- 1. The board -->
+<section class="wrap pw-sec" aria-labelledby="boardHead">
+  <div class="sec-head"><div><h2 id="boardHead">What's on the board</h2></div></div>
+  <p class="pw-lead">Click any part (or the buttons under the picture) to see what it does.</p>
+  <div class="pw-board">
+    <div class="pw-card">
+      <svg viewBox="0 0 600 410" role="group" aria-label="Drawing of a Raspberry Pi 3 Model B seen from above, with its parts numbered">
+        <!-- the board -->
+        <rect class="pw-pcb" x="40" y="40" width="480" height="316" rx="18"/>
+        <circle class="pw-hole" cx="60" cy="60" r="9"/><circle class="pw-hole" cx="387" cy="60" r="9"/>
+        <circle class="pw-hole" cx="60" cy="336" r="9"/><circle class="pw-hole" cx="387" cy="336" r="9"/>
+
+        <!-- 10 memory card (on the back, left edge) -->
+        <g class="pw-part" data-part="card" tabindex="0" role="button" aria-label="Memory card slot">
+          <rect class="pw-shape back" x="14" y="160" width="62" height="78" rx="5"/>
+          <text class="pw-tagnum" x="28" y="204">3</text>
+        </g>
+        <!-- pins -->
+        <g class="pw-part" data-part="pins" tabindex="0" role="button" aria-label="GPIO pins">
+          <rect class="pw-shape" x="80" y="46" width="288" height="30" rx="3"/>
+          <path class="pw-detail" d="M90 55 H360 M90 67 H360" stroke-dasharray="1 6.2" stroke-linecap="round" stroke-width="3.4"/>
+          <text class="pw-tagnum" x="376" y="66">9</text>
+        </g>
+        <!-- wifi -->
+        <g class="pw-part" data-part="wifi" tabindex="0" role="button" aria-label="Wi-Fi and Bluetooth">
+          <rect class="pw-shape" x="86" y="96" width="44" height="34" rx="3"/>
+          <path class="pw-detail" d="M98 118 q10 -10 20 0 M102 123 q6 -5 12 0"/>
+          <text class="pw-tagnum" x="138" y="118">8</text>
+        </g>
+        <!-- display connector -->
+        <g class="pw-part" data-part="screen" tabindex="0" role="button" aria-label="Small screen connector">
+          <rect class="pw-shape" x="90" y="160" width="16" height="76" rx="2"/>
+          <text class="pw-tagnum" x="112" y="204">11</text>
+        </g>
+        <!-- brain -->
+        <g class="pw-part on" data-part="brain" tabindex="0" role="button" aria-label="The brain (processor)">
+          <rect class="pw-shape" x="166" y="168" width="82" height="82" rx="4"/>
+          <rect class="pw-detail" x="182" y="184" width="50" height="50" rx="3"/>
+          <text class="pw-tagnum" x="201" y="214">1</text>
+        </g>
+        <!-- memory (back) -->
+        <g class="pw-part" data-part="ram" tabindex="0" role="button" aria-label="Memory (on the back)">
+          <rect class="pw-shape back" x="156" y="158" width="102" height="102" rx="6"/>
+          <text class="pw-tagnum" x="236" y="178">2</text>
+        </g>
+        <!-- lan chip / usb+ethernet -->
+        <g class="pw-part" data-part="usb" tabindex="0" role="button" aria-label="USB sockets">
+          <rect class="pw-shape" x="452" y="52" width="92" height="82" rx="4"/>
+          <rect class="pw-shape" x="452" y="150" width="92" height="82" rx="4"/>
+          <path class="pw-detail" d="M470 78 H530 M470 108 H530 M470 176 H530 M470 206 H530"/>
+          <text class="pw-tagnum" x="430" y="146">5</text>
+        </g>
+        <g class="pw-part" data-part="lan" tabindex="0" role="button" aria-label="Network socket (Ethernet)">
+          <rect class="pw-shape" x="448" y="250" width="96" height="90" rx="4"/>
+          <path class="pw-detail" d="M474 280 h44 v30 h-10 v8 h-24 v-8 h-10 z"/>
+          <text class="pw-tagnum" x="426" y="300">6</text>
+        </g>
+        <!-- camera -->
+        <g class="pw-part" data-part="camera" tabindex="0" role="button" aria-label="Camera connector">
+          <rect class="pw-shape" x="290" y="250" width="16" height="74" rx="2"/>
+          <text class="pw-tagnum" x="312" y="292">10</text>
+        </g>
+        <!-- power -->
+        <g class="pw-part" data-part="power" tabindex="0" role="button" aria-label="Power socket">
+          <rect class="pw-shape" x="78" y="330" width="46" height="34" rx="4"/>
+          <text class="pw-tagnum" x="96" y="322">4</text>
+        </g>
+        <!-- hdmi -->
+        <g class="pw-part" data-part="hdmi" tabindex="0" role="button" aria-label="HDMI socket for a TV">
+          <rect class="pw-shape" x="176" y="324" width="88" height="42" rx="4"/>
+          <path class="pw-detail" d="M192 338 h56 l-6 12 h-44 z"/>
+          <text class="pw-tagnum" x="214" y="316">7</text>
+        </g>
+        <!-- audio -->
+        <g class="pw-part" data-part="audio" tabindex="0" role="button" aria-label="Headphone socket">
+          <rect class="pw-shape" x="324" y="318" width="40" height="46" rx="4"/>
+          <circle class="pw-detail" cx="344" cy="356" r="7"/>
+          <text class="pw-tagnum" x="338" y="312">12</text>
+        </g>
+        <text class="pw-caption" x="40" y="396">Dashed lines: on the back of the board. Real size: about a credit card.</text>
+      </svg>
+      <div class="pw-parts" id="pwParts" role="group" aria-label="Pick a part"></div>
+    </div>
+    <div class="pw-card pw-info" id="pwInfo" aria-live="polite">
+      <p class="pw-kicker" id="pwNum">Part 1 of 12</p>
+      <h3 id="pwName">The brain</h3>
+      <p id="pwWhat">The chip that does all the thinking. Every app, every game, every file copy runs through here.</p>
+      <p class="pw-like" id="pwLike">Like the engine in a car.</p>
+      <p class="pw-spec" id="pwSpec">Pi 3B: 4 cores at 1.2 GHz</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Layers -->
+<section class="wrap pw-sec" aria-labelledby="layersHead">
+  <div class="sec-head"><div><h2 id="layersHead">How it all fits together</h2></div></div>
+  <p class="pw-lead">A Pi works like any computer: four layers, one on top of the other. You only ever deal with the top one.</p>
+  <div class="pw-stack">
+    <div class="pw-layer"><b>You</b><span>Your phone, laptop or TV. You open an app or a web page and use it.</span></div>
+    <div class="pw-layer"><b>The apps</b><span>The jobs you give it: an ad blocker, a shared photo folder, old games, music. Free to download, and you can run several at once.</span></div>
+    <div class="pw-layer"><b>The system</b><span><a href="glossary.html#linux">Linux</a> (on a Pi it's called Raspberry Pi OS). Free, and it lives on the memory card. It's the Pi's version of Windows.</span></div>
+    <div class="pw-layer"><b>The board</b><span>The bits in the picture above. It does the real work, using about as much power as a phone charger.</span></div>
+  </div>
+  <p class="pw-note">Swap the memory card and you swap the whole computer. Keep a second card for trying things out, so you can never break the one that works.</p>
+</section>
+
+<!-- 3. The house -->
+<section class="wrap pw-sec" aria-labelledby="houseHead">
+  <div class="sec-head"><div><h2 id="houseHead">Where it lives in your house</h2></div></div>
+  <p class="pw-lead">The Pi plugs into your internet box (the router) with a cable, then sits there doing its job. Every phone, laptop and TV in the house can reach it. Pick a job to watch it happen.</p>
+  <div class="pw-tabs" role="tablist" aria-label="Pick a job" id="pwTabs"></div>
+  <div class="pw-house">
+    <div class="pw-card">
+      <svg viewBox="0 0 720 420" id="pwNet" role="img" aria-labelledby="pwNetTitle">
+        <title id="pwNetTitle">Your home network: the internet comes into the router. The Raspberry Pi is plugged into the router with a cable. The phone, laptop and TV join the router over Wi-Fi.</title>
+        <g id="pwWires"></g>
+        <g id="pwNodes"></g>
+        <g id="pwDots"></g>
+        <g id="pwBadge" class="pw-badge" style="display:none"><rect x="0" y="0" width="10" height="26" rx="13"/><text x="0" y="17"></text></g>
+      </svg>
+    </div>
+    <div>
+      <ol class="pw-steps" id="pwSteps"></ol>
+      <p class="pw-why" id="pwWhy"></p>
+      <button class="btn btn-ghost pw-replay" type="button" id="pwReplay">Play it again</button>
+    </div>
+  </div>
+</section>
+
+<!-- Pi-hole in plain words -->
+<section class="wrap pw-sec" aria-labelledby="holeHead">
+  <div class="sec-head"><div><h2 id="holeHead">Pi-hole, in plain words</h2></div></div>
+  <div class="pw-two">
+    <div>
+      <p class="pw-lead">Every website is really lots of little pieces: the words, the pictures, and the ads, which come from ad companies. Before your phone can load any piece, it has to look up where that piece lives, a bit like looking up a number in a phone book.</p>
+      <p class="pw-lead"><b>Pi-hole is a phone book with the ad companies torn out.</b> Your phone asks the Pi for each address. Real ones get answered. Ad and tracker ones get "no such number", so they never load.</p>
+      <ul class="pw-ticks">
+        <li>Works on every device in the house at once: phones, laptops, tablets, even the smart TV.</li>
+        <li>Nothing to install on any of them. You change one setting on the internet box.</li>
+        <li>If something stops working, one switch turns Pi-hole off.</li>
+        <li>Fine on a Pi 3. It barely notices the work.</li>
+      </ul>
+    </div>
+    <div class="pw-card">
+      <svg viewBox="0 0 360 290" role="img" aria-label="A phone asks Pi-hole for three addresses. The news site and the photos get through. The ad company is crossed out.">
+        <g class="pw-pb">
+          <rect x="20" y="20" width="320" height="250" rx="14" class="pw-pb-page"/>
+          <text x="40" y="54" class="pw-pb-h">Pi-hole's phone book</text>
+          <line x1="40" y1="70" x2="320" y2="70" class="pw-pb-rule"/>
+          <text x="40" y="104" class="pw-pb-t">news-site.com.au</text><text x="320" y="104" class="pw-pb-ok" text-anchor="end">✓ through</text>
+          <text x="40" y="144" class="pw-pb-t">photos.news-site</text><text x="320" y="144" class="pw-pb-ok" text-anchor="end">✓ through</text>
+          <text x="40" y="184" class="pw-pb-t pw-pb-x">ads.tracker-co.net</text><text x="320" y="184" class="pw-pb-no" text-anchor="end">✕ blocked</text>
+          <line x1="36" y1="180" x2="196" y2="180" class="pw-pb-strike"/>
+          <text x="40" y="224" class="pw-pb-t pw-pb-x">spy-pixel.ad-co.com</text><text x="320" y="224" class="pw-pb-no" text-anchor="end">✕ blocked</text>
+          <line x1="36" y1="220" x2="206" y2="220" class="pw-pb-strike"/>
+          <text x="40" y="254" class="pw-pb-s">Made-up names, real idea</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <p><a class="btn btn-teal" href="posts/pi-hole.html">Set up Pi-hole step by step</a></p>
+</section>
+
+<!-- Swap Google -->
+<section class="wrap pw-sec" aria-labelledby="googleHead">
+  <div class="sec-head"><div><h2 id="googleHead">Keep your own stuff at home, not with Google</h2></div></div>
+  <p class="pw-lead">Your photos, music and files usually live on a big company's computers (that's all "the cloud" is). A Pi lets you keep them on your own little computer at home instead. It's free after you buy the Pi, nobody scans your photos, and nobody can put the price up.</p>
+  <div class="pw-swap" role="table" aria-label="Swap a company service for your own Pi">
+    <div class="pw-swap-row pw-swap-head" role="row"><span role="columnheader">Instead of</span><span role="columnheader">Run this on your Pi</span><span role="columnheader">On a Pi 3?</span></div>
+    <div class="pw-swap-row" role="row"><span role="cell"><b>Google Photos</b> for the phone's photos</span><span role="cell"><b>Syncthing</b>: the phone copies new photos to the Pi by itself whenever it's home. Or <b>Immich</b> for a full Google Photos look-alike.</span><span role="cell">Syncthing yes. Immich needs a Pi 5</span></div>
+    <div class="pw-swap-row" role="row"><span role="cell"><b>Google Drive</b> for files</span><span role="cell"><b>A shared folder</b> (Samba) on a USB drive, open from every computer in the house.</span><span role="cell">Yes</span></div>
+    <div class="pw-swap-row" role="row"><span role="cell"><b>YouTube Music or Spotify</b></span><span role="cell"><b>Navidrome</b>: your own songs, played from any phone or speaker. No ads, no fee.</span><span role="cell">Yes</span></div>
+    <div class="pw-swap-row" role="row"><span role="cell"><b>Ads and tracking</b> on every site</span><span role="cell"><b>Pi-hole</b>: blocks them for the whole house.</span><span role="cell">Yes</span></div>
+    <div class="pw-swap-row" role="row"><span role="cell"><b>Netflix-style</b> apps for your own films</span><span role="cell"><b>Jellyfin</b>: your films and shows on every TV, with posters.</span><span role="cell">Needs a Pi 4 or 5</span></div>
+  </div>
+  <p class="pw-note">One honest catch: if the only copy is on the Pi and its drive dies, it's gone. Keep a second copy on another drive. <a href="posts/home-backups.html">How to back up at home</a>.</p>
+</section>
+
+<!-- 4. Projects -->
+<section class="wrap pw-sec" aria-labelledby="projHead">
+  <div class="sec-head"><div><h2 id="projHead">What you can do with one</h2></div></div>
+  <p class="pw-lead">Twelve real jobs people give a Pi. Each one says how well it runs on an older Pi 3 like the one in the drawing. The newer Pi 4 and Pi 5 can do all of them.</p>
+  <div class="pw-filter" id="pwFilter" role="group" aria-label="Show">
+    <button type="button" data-show="all" aria-pressed="true">Show all 12</button>
+    <button type="button" data-show="pi3" aria-pressed="false">Good on a Pi 3</button>
+    <button type="button" data-show="big" aria-pressed="false">Needs a newer Pi</button>
+  </div>
+  <div class="pw-grid" id="pwGrid">
+    <article class="pw-proj" data-fit="great">
+      <h3><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 L24 7 V14 C24 20 19 24 14 25 C9 24 4 20 4 14 V7 Z"/><path d="M9.5 9.5 L18.5 18.5"/></svg>Block ads in the whole house</h3>
+      <span class="pw-fit great">Great on a Pi 3</span>
+      <p>Stops most ads and trackers on every phone, laptop and smart TV at once. Nothing to install on them.</p>
+      <p class="pw-eg">App: Pi-hole. The best first job for a Pi.</p>
+      <a href="posts/pi-hole.html">Set up Pi-hole</a>
+    </article>
+    <article class="pw-proj" data-fit="great">
+      <h3><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 8 H11 L13 10 H25 V22 H3 Z"/><path d="M8 16 H20"/></svg>A shared folder for the family</h3>
+      <span class="pw-fit great">Great on a Pi 3</span>
+      <p>One folder everyone at home can open. Drop photos in from your phone and look at them on the laptop or TV.</p>
+      <p class="pw-eg">Add a USB drive for lots of room. App: Samba (built into most Pi setups).</p>
+      <a href="posts/home-server-basics.html">What a home server is</a>
+    </article>
+    <article class="pw-proj" data-fit="great">
+      <h3><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="5" width="22" height="16" rx="2"/><path d="M5 19 L11 13 L15 17 L18 14 L23 19"/><circle cx="19" cy="9.5" r="1.6"/><path d="M10 25 H18"/></svg>A digital photo frame</h3>
+      <span class="pw-fit great">Great on a Pi 3</span>
+      <p>Plug it into an old screen or TV and it shows the family photos, changing every minute.</p>
+      <p class="pw-eg">Pairs well with the shared folder above.</p>
+    </article>
+    <article class="pw-proj" data-fit="ok">
+      <h3><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 10 H22 A4 4 0 0 1 26 14 V16 A4 4 0 0 1 22 20 H6 A4 4 0 0 1 2 16 V14 A4 4 0 0 1 6 10 Z"/><path d="M8 13 V17 M6 15 H10"/><circle cx="19" cy="14" r="1"/><circle cx="21.5" cy="16.5" r="1"/></svg>Old-school video games</h3>
+      <span class="pw-fit ok">Good on a Pi 3</span>
+      <p>Plug in a controller and play the consoles you grew up with on the TV.</p>
+      <p class="pw-eg">A Pi 3 handles the older ones (8-bit, 16-bit and the first PlayStation). Newer consoles need a Pi 5.</p>
+      <a href="retro-batocera.html">Retro games on a Pi</a>
+    </article>
+    <article class="pw-proj" data-fit="ok">
+      <h3><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M10 20 V6 L23 3 V17"/><circle cx="7" cy="20" r="3"/><circle cx="20" cy="17" r="3"/></svg>Your own music service</h3>
+      <span class="pw-fit ok">Good on a Pi 3</span>
+      <p>Put your songs on the Pi and play them on any phone or speaker, at home or away. No monthly fee.</p>
+      <p class="pw-eg">App: Navidrome. Light enough for a Pi 3.</p>
+      <a href="posts/navidrome.html">Set up Navidrome</a>
+    </article>
+    <article class="pw-proj" data-fit="great">
+      <h3><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="22" height="16" rx="2"/><path d="M7 11 L10 14 L7 17 M12 17 H17"/></svg>Learn Linux and coding</h3>
+      <span class="pw-fit great">Great on a Pi 3</span>
+      <p>Plug in a keyboard, mouse and screen and it's a little desktop computer. Mess it up as much as you like: it's a $10 memory card to start again.</p>
+      <p class="pw-eg">Comes with Python and Scratch for learning to code.</p>
+      <a href="pi-beginners.html">Your first hour with a Pi</a>
+    </article>
+    <article class="pw-proj" data-fit="great">
+      <h3><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4 V16"/><circle cx="14" cy="20" r="4"/><path d="M10 6 H12 M10 10 H12 M16 8 H18 M16 12 H18"/></svg>Sensors and gadgets</h3>
+      <span class="pw-fit great">Great on a Pi 3</span>
+      <p>Use the pins on the board to wire up a thermometer, a motion sensor or a light. Build a weather station or a garden-watering timer.</p>
+      <p class="pw-eg">Start with a cheap sensor kit. No soldering needed.</p>
+    </article>
+    <article class="pw-proj" data-fit="great">
+      <h3><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 13 L14 4 L24 13"/><path d="M7 11 V24 H21 V11"/><rect x="11" y="16" width="6" height="8"/></svg>Reach home from anywhere</h3>
+      <span class="pw-fit great">Great on a Pi 3</span>
+      <p>A private tunnel from your phone back home, so you can open your files or the ad blocker while you're out.</p>
+      <p class="pw-eg">This is a <a href="glossary.html#vpn">VPN</a>. App: WireGuard (PiVPN sets it up for you).</p>
+    </article>
+    <article class="pw-proj" data-fit="ok">
+      <h3><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="5" width="22" height="15" rx="2"/><path d="M11 9 L17 12.5 L11 16 Z"/><path d="M9 24 H19"/></svg>Turn any TV into a smart TV</h3>
+      <span class="pw-fit ok">Good on a Pi 3</span>
+      <p>Plays your own films and shows on the TV, with a menu you drive with the TV remote.</p>
+      <p class="pw-eg">App: Kodi. A Pi 3 is fine for HD but not 4K.</p>
+    </article>
+    <article class="pw-proj" data-fit="ok">
+      <h3><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M12 3 L12 9 M16 3 L16 9"/><rect x="8" y="9" width="12" height="7" rx="2"/><path d="M14 16 V20 A4 4 0 0 1 10 24"/></svg>Run the smart home</h3>
+      <span class="pw-fit ok">Slow on a Pi 3</span>
+      <p>One app for every smart plug, light and sensor, whatever brand. It keeps working when the internet's down.</p>
+      <p class="pw-eg">App: Home Assistant. It runs on a Pi 3, but a Pi 4 or 5 is much happier.</p>
+      <a href="posts/home-assistant.html">About Home Assistant</a>
+    </article>
+    <article class="pw-proj" data-fit="big">
+      <h3><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="7" width="22" height="14" rx="2"/><path d="M3 11 H25 M8 7 V21 M20 7 V21"/></svg>Netflix of your own</h3>
+      <span class="pw-fit big">Needs a Pi 4 or 5</span>
+      <p>All your films and shows on every TV and phone in the house, with posters, like Netflix.</p>
+      <p class="pw-eg">App: Jellyfin. Too heavy for a Pi 3.</p>
+      <a href="posts/jellyfin.html">Set up Jellyfin</a>
+    </article>
+    <article class="pw-proj" data-fit="big">
+      <h3><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10"/><path d="M14 4 V14 L21 19"/><path d="M9 18 L14 14"/></svg>Back up the phone's photos</h3>
+      <span class="pw-fit big">Needs a Pi 5</span>
+      <p>Every photo on your phone copies itself home each night, like Google Photos but kept in your house.</p>
+      <p class="pw-eg">App: Immich. It needs more memory than a Pi 3 has.</p>
+      <a href="posts/immich.html">Set up Immich</a>
+    </article>
+  </div>
+</section>
+
+<section class="wrap pw-sec" aria-labelledby="startHead">
+  <div class="sec-head"><div><h2 id="startHead">Where to start</h2></div></div>
+  <p class="pw-lead">Pick one job, not five. The ad blocker is the best first one: it takes about an hour, and you'll see the difference that same day.</p>
+  <div class="pw-next">
+    <a class="btn btn-teal" href="posts/pi-hole.html">Start with the ad blocker</a>
+    <a class="btn btn-ghost" href="pi-beginners.html">New to Pi? Start here</a>
+    <a class="btn btn-ghost" href="pi-gear.html">What to buy</a>
+  </div>
+</section>
+
+<script>
+(function () {
+  /* ---------- 1. Board parts ---------- */
+  var PARTS = [
+    ['brain', 'The brain', 'The chip that does all the thinking. Every app, every game, every file copy runs through here.', 'Like the engine in a car.', 'Pi 3B: 4 cores at 1.2 GHz'],
+    ['ram', 'Memory', 'Short-term memory: holds what the Pi is working on right now. It empties when you turn the power off. On a Pi 3 it\'s on the back of the board, right behind the brain.', 'Like a desk: the bigger it is, the more jobs you can spread out at once.', 'Pi 3B: 1 GB. A Pi 5 comes with up to 16 GB'],
+    ['card', 'Memory card', 'Long-term storage. The whole system, your apps and your settings live on this little card, slotted in underneath. Swap the card and you swap the whole computer.', 'Like the hard drive in a normal computer, but you can pull it out.', 'microSD card, 32 GB is plenty to start'],
+    ['power', 'Power socket', 'Where the power comes in. Use a proper Pi power supply: a weak phone charger causes odd crashes.', 'Uses about as much power as a phone charger, so it can run all day for a few cents.', 'Pi 3B: micro-USB, 5 V, 2.5 A'],
+    ['usb', 'USB sockets (4)', 'Plug in a keyboard, a mouse, a game controller or a USB drive full of photos and films.', 'The same plugs as on any laptop.', 'Pi 3B: 4 × USB 2.0'],
+    ['lan', 'Network socket', 'A cable from here to your internet box (the router). For a Pi that runs all day, a cable is faster and steadier than Wi-Fi.', 'Like plugging a phone into the wall instead of using mobile data.', 'Ethernet, 100 Mbit/s on a Pi 3B'],
+    ['hdmi', 'HDMI socket', 'Plugs into a TV or computer screen with a normal HDMI cable. You only need a screen while you set it up, or for games and films.', 'The same plug as a game console or a set-top box.', 'Full-size HDMI, up to 1080p'],
+    ['wifi', 'Wi-Fi and Bluetooth', 'Built in, so it can join your home Wi-Fi with no cable, and talk to wireless keyboards, controllers and speakers.', 'The same as the Wi-Fi in your phone.', 'Wi-Fi (2.4 GHz) and Bluetooth 4.1'],
+    ['pins', 'The pins (GPIO)', 'Forty little metal pins for wiring up your own gadgets: lights, buttons, sensors, motors. This is what makes a Pi more than just a small computer.', 'Like LEGO studs: things click onto them.', '40 pins. Add-on boards that sit on them are called HATs'],
+    ['camera', 'Camera connector', 'A flat ribbon cable from a Pi camera plugs in here. Use it for a doorbell, a bird box or a time-lapse.', 'A webcam port, built into the board.', 'CSI camera port'],
+    ['screen', 'Small screen connector', 'For the official Pi touchscreen, if you want a little screen joined straight onto the board.', 'Handy for a kitchen display or a control panel on the wall.', 'DSI display port'],
+    ['audio', 'Headphone socket', 'Plug in headphones or old speakers. Turn an old stereo into a music player for the house.', 'The same socket as on an old phone.', '3.5 mm audio (and old-style TV video)']
+  ];
+  var byId = {}, btnWrap = document.getElementById('pwParts');
+  PARTS.forEach(function (p, i) {
+    byId[p[0]] = i;
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = (i + 1) + '. ' + p[1]; b.dataset.part = p[0];
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', function () { pick(p[0]); });
+    btnWrap.appendChild(b);
+  });
+  function pick(id) {
+    var i = byId[id], p = PARTS[i];
+    document.getElementById('pwNum').textContent = 'Part ' + (i + 1) + ' of ' + PARTS.length;
+    document.getElementById('pwName').textContent = p[1];
+    document.getElementById('pwWhat').textContent = p[2];
+    document.getElementById('pwLike').textContent = p[3];
+    document.getElementById('pwSpec').textContent = p[4];
+    document.querySelectorAll('.pw-part').forEach(function (g) { g.classList.toggle('on', g.dataset.part === id); });
+    btnWrap.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.part === id ? 'true' : 'false'); });
+  }
+  document.querySelectorAll('.pw-part').forEach(function (g) {
+    g.addEventListener('click', function () { pick(g.dataset.part); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(g.dataset.part); } });
+  });
+
+  /* ---------- 3. The house ---------- */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var N = {
+    net:    { x: 100, y: 90,  label: 'The internet' },
+    router: { x: 330, y: 90,  label: 'Internet box' },
+    pi:     { x: 330, y: 320, label: 'Raspberry Pi' },
+    phone:  { x: 610, y: 70,  label: 'Phone' },
+    laptop: { x: 610, y: 205, label: 'Laptop' },
+    tv:     { x: 610, y: 340, label: 'TV' }
+  };
+  var ICON = {
+    net: 'M-16 6 a9 9 0 0 1 2 -17 a12 12 0 0 1 22 2 a8 8 0 0 1 8 15 z',
+    router: 'M-20 -2 h40 v14 h-40 z M-12 -2 l-6 -14 M12 -2 l6 -14 M-12 5 h2 M-5 5 h2',
+    pi: 'M-20 -14 h40 v28 h-40 z M-6 -6 h12 v12 h-12 z M-16 -14 v-4 M-10 -14 v-4 M-4 -14 v-4 M2 -14 v-4 M8 -14 v-4 M14 -14 v-4',
+    phone: 'M-9 -17 h18 v34 h-18 z M-3 12 h6',
+    laptop: 'M-16 -13 h32 v20 h-32 z M-22 7 h44 l-4 6 h-36 z',
+    tv: 'M-20 -14 h40 v24 h-40 z M-8 16 h16 M0 10 v6'
+  };
+  var WIRES = [['net', 'router', 'cable'], ['router', 'pi', 'cable'], ['router', 'phone', 'wifi'], ['router', 'laptop', 'wifi'], ['router', 'tv', 'wifi']];
+  var wireEls = {}, nodeEls = {};
+  var gW = document.getElementById('pwWires'), gN = document.getElementById('pwNodes'), gD = document.getElementById('pwDots');
+  function el(tag, attrs, parent) { var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  WIRES.forEach(function (w) {
+    var a = N[w[0]], b = N[w[1]];
+    wireEls[w[0] + '-' + w[1]] = el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, 'class': 'pw-wire' + (w[2] === 'wifi' ? ' wifi' : '') }, gW);
+  });
+  el('text', { x: 342, y: 210, 'class': 'pw-wlabel' }, gW).textContent = 'cable';
+  el('text', { x: 200, y: 78, 'class': 'pw-wlabel', 'text-anchor': 'middle' }, gW).textContent = 'cable';
+  el('text', { x: 476, y: 120, 'class': 'pw-wlabel' }, gW).textContent = 'Wi-Fi';
+  Object.keys(N).forEach(function (k) {
+    var n = N[k], g = el('g', { 'class': 'pw-node' + (k === 'pi' ? ' pi' : ''), transform: 'translate(' + n.x + ' ' + n.y + ')' }, gN);
+    el('rect', { x: -38, y: -32, width: 76, height: 64, rx: 12, 'class': 'pw-box' }, g);
+    el('path', { d: ICON[k], 'class': 'pw-ico' }, g);
+    el('text', { x: 0, y: 54 }, g).textContent = n.label;
+    nodeEls[k] = g;
+  });
+
+  /* Each job: steps. A step is a route (a list of places) and the words for it. A route of one place just shows a note there. */
+  var JOBS = [
+    { id: 'photos', name: 'Share photos', why: 'The photos go from your phone to the Pi and back out to the TV, all inside your house. No cloud, no monthly fee, nothing sent to a company.',
+      steps: [
+        { route: ['phone', 'router', 'pi'], text: 'You take a photo. Your phone copies it to the Pi over the home Wi-Fi.' },
+        { route: ['pi'], note: 'Saved', text: 'The Pi keeps it in the family folder, on its card or a USB drive.' },
+        { route: ['pi', 'router', 'tv'], text: 'Open the folder on the TV and it\'s there, ready to show everyone.' },
+        { route: ['pi', 'router', 'laptop'], text: 'Same on the laptop. Every device sees the same folder.' }
+      ] },
+    { id: 'ads', name: 'Block ads', why: 'One Pi protects every device in the house at once, even the smart TV, without installing anything on them.',
+      steps: [
+        { route: ['laptop', 'router', 'pi'], text: 'You open a website. Before anything loads, the laptop asks the Pi where to find each part of the page.' },
+        { route: ['pi'], note: 'Ad? Blocked', text: 'The Pi checks each address against a list of known ad and tracker sites, and says no to those.' },
+        { route: ['pi', 'router', 'net'], text: 'The real parts of the page get the OK, and come in from the internet.' },
+        { route: ['net', 'router', 'laptop'], text: 'The page arrives, minus most of the ads. It often loads faster too.' }
+      ] },
+    { id: 'music', name: 'Play music', why: 'Your songs stay yours, on the Pi. It\'s like having your own Spotify, with no ads and no monthly fee.',
+      steps: [
+        { route: ['pi'], note: 'Your songs', text: 'All your music lives on the Pi, on a USB drive.' },
+        { route: ['pi', 'router', 'phone'], text: 'Open the music app on your phone and press play. The song comes from the Pi.' },
+        { route: ['pi', 'router', 'tv'], text: 'Someone else plays something different on the TV at the same time.' }
+      ] },
+    { id: 'backup', name: 'Back up files', why: 'If the laptop dies or the phone goes in the pool, your files are still safe on the Pi.',
+      steps: [
+        { route: ['laptop', 'router', 'pi'], text: 'Every night, the laptop quietly copies any new or changed files to the Pi.' },
+        { route: ['phone', 'router', 'pi'], text: 'The phone does the same with its photos when it\'s on charge.' },
+        { route: ['pi'], note: 'Copy kept', text: 'The Pi keeps the copies. Lose a file? Get it back from here.' }
+      ] }
+  ];
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tabs = document.getElementById('pwTabs'), stepsEl = document.getElementById('pwSteps'), whyEl = document.getElementById('pwWhy');
+  var badge = document.getElementById('pwBadge'), timer = null, raf = null, runId = 0, current = 0;
+
+  JOBS.forEach(function (j, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = j.name;
+    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', function () { play(i); });
+    tabs.appendChild(b);
+  });
+  document.getElementById('pwReplay').addEventListener('click', function () { play(current); });
+
+  function wireFor(a, b) { return wireEls[a + '-' + b] || wireEls[b + '-' + a]; }
+  function clearLit() {
+    Object.keys(wireEls).forEach(function (k) { wireEls[k].classList.remove('lit'); });
+    Object.keys(nodeEls).forEach(function (k) { nodeEls[k].classList.remove('lit'); });
+    while (gD.firstChild) gD.removeChild(gD.firstChild);
+    badge.style.display = 'none';
+  }
+  function showBadge(at, txt) {
+    var n = N[at], t = badge.querySelector('text'), r = badge.querySelector('rect');
+    t.textContent = txt;
+    var w = txt.length * 9.4 + 26;
+    r.setAttribute('width', w); r.setAttribute('x', -w / 2);
+    badge.setAttribute('transform', 'translate(' + (n.x - 130) + ' ' + (n.y - 13) + ')');
+    badge.style.display = '';
+  }
+  function lightRoute(route) {
+    route.forEach(function (k, i) { nodeEls[k].classList.add('lit'); if (i) { var w = wireFor(route[i - 1], k); if (w) w.classList.add('lit'); } });
+  }
+  function moveDot(route, done, id) {
+    var pts = route.map(function (k) { return N[k]; }), segs = [], total = 0;
+    for (var i = 1; i < pts.length; i++) { var d = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); segs.push(d); total += d; }
+    var dot = el('circle', { r: 8, 'class': 'pw-dot', cx: pts[0].x, cy: pts[0].y }, gD);
+    var dur = total / 0.28, start = null;
+    function frame(ts) {
+      if (id !== runId) return;
+      if (start === null) start = ts;
+      var dist = Math.min(1, (ts - start) / dur) * total, j = 0;
+      while (j < segs.length - 1 && dist > segs[j]) { dist -= segs[j]; j++; }
+      var f = segs[j] ? Math.min(1, dist / segs[j]) : 1;
+      dot.setAttribute('cx', pts[j].x + (pts[j + 1].x - pts[j].x) * f);
+      dot.setAttribute('cy', pts[j].y + (pts[j + 1].y - pts[j].y) * f);
+      if ((ts - start) < dur) raf = requestAnimationFrame(frame);
+      else { dot.remove(); done(); }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function play(i) {
+    current = i; started = true; runId++; var id = runId;
+    clearTimeout(timer); cancelAnimationFrame(raf); clearLit();
+    tabs.querySelectorAll('button').forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+    var job = JOBS[i];
+    stepsEl.innerHTML = '';
+    job.steps.forEach(function (s) { var li = document.createElement('li'); li.textContent = s.text; stepsEl.appendChild(li); });
+    whyEl.textContent = job.why;
+    var lis = stepsEl.querySelectorAll('li');
+    if (reduce) {
+      lis.forEach(function (li) { li.classList.add('now'); });
+      job.steps.forEach(function (s) { lightRoute(s.route); if (s.note) showBadge(s.route[0], s.note); });
+      return;
+    }
+    function step(n) {
+      if (id !== runId) return;
+      lis.forEach(function (li, k) { li.classList.toggle('now', k === n); });
+      if (n >= job.steps.length) { lis.forEach(function (li) { li.classList.add('now'); }); return; }
+      var s = job.steps[n];
+      lightRoute(s.route);
+      if (s.route.length === 1) { showBadge(s.route[0], s.note); timer = setTimeout(function () { step(n + 1); }, 1700); }
+      else moveDot(s.route, function () { timer = setTimeout(function () { step(n + 1); }, 450); }, id);
+    }
+    step(0);
+  }
+
+  /* start the first job when the picture scrolls into view */
+  var started = false, net = document.getElementById('pwNet');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting && !started) { started = true; play(0); o.disconnect(); } }, { threshold: 0.4 }).observe(net);
+  } else play(0);
+
+  /* ---------- 4. Project filter ---------- */
+  var fWrap = document.getElementById('pwFilter');
+  fWrap.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var show = b.dataset.show;
+      fWrap.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('.pw-proj').forEach(function (c) {
+        var fit = c.dataset.fit;
+        c.hidden = !(show === 'all' || (show === 'pi3' && fit !== 'big') || (show === 'big' && fit === 'big'));
+      });
+    });
+  });
+})();
+</script>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="search.html">Search</a><a href="privacy.html">Privacy</a><a href="feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="assets/site.js?v=202612201723"></script>
+<script src="assets/words.js?v=202612201723" defer></script>
+</body>
+</html>

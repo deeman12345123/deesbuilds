@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navidrome: your own music server — Dee's Builds</title>
+<meta name="description" content="Put the music you own on your home server and play it on your phone, laptop or TV with Navidrome, using one copy-and-paste file.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="../feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="../assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/posts/navidrome.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="Navidrome: your own music server">
+<meta property="og:description" content="Put the music you own on your home server and play it on your phone, laptop or TV with Navidrome, using one copy-and-paste file.">
+<meta property="og:url" content="https://deesbuilds.com/posts/navidrome.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Navidrome: your own music server", "description": "Put the music you own on your home server and play it on your phone, laptop or TV with Navidrome, using one copy-and-paste file.", "image": ["https://deesbuilds.com/assets/share.jpg"], "datePublished": "2026-10-26T09:00:00+10:00", "dateModified": "2026-10-26T09:00:00+10:00", "author": {"@type": "Person", "name": "Dee", "url": "https://deesbuilds.com/about.html"}, "publisher": {"@type": "Organization", "name": "Dee's Builds", "url": "https://deesbuilds.com/"}, "mainEntityOfPage": "https://deesbuilds.com/posts/navidrome.html"}</script>
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../index.html">Projects</a>
+      <a href="../guides.html" aria-current="page">How I did it</a>
+      <a href="../about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<article class="wrap"><div class="post-full">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../guides.html">Guides</a><span aria-hidden="true">›</span><a href="../guides/pi.html">Raspberry Pi &amp; home servers</a></nav>
+  <div class="guide-top">
+    <h1>Navidrome: your own music server</h1>
+    <p class="updated">Published 26 Oct 2026</p>
+    <div class="site-pic page-pic" data-art="navidrome" role="img" aria-label="Line drawing of two music notes joined by a beam, with the words your music"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="84" r="9"/><circle cx="116" cy="76" r="9"/><path d="M79 84 V36 M125 76 V28"/><path d="M79 36 L125 28 V40 L79 48 Z"/><text x="100" y="118" text-anchor="middle" class="lbl">your music</text></g></svg></div>
+  </div>
+  <p class="guide-facts">5-minute read · You need: your home server from the setup guide, and a folder of music you own · Tested on: Raspberry Pi 5, 8GB; OpenMediaVault + Docker (checked Oct 2026)</p>
+    <!-- series:start -->
+    <details class="series-line">
+      <summary><span class="series-h">Your own server: step 4 of 8</span><span class="series-more">See all 8 steps</span></summary>
+      <ol><li><a href="home-server-basics.html">What a home server is</a></li><li><a href="home-server-setup.html">Set up your home server</a></li><li><a href="pi-hole.html">Pi-hole: block ads for the whole house</a></li><li><span aria-current="page">Navidrome: your own music server</span> <span class="series-here">you are here</span></li><li><a href="jellyfin.html">Jellyfin: your own movies and shows</a></li><li><a href="immich.html">Immich: your own photo backup</a></li><li><a href="home-assistant.html">Home Assistant: a smart home without the cloud</a></li><li><a href="home-backups.html">Back up your home server</a></li></ol>
+    </details>
+    <!-- series:end -->
+  <div class="post-body">
+    <div class="short">
+      <h2>The short version</h2>
+      <ol>
+        <li>Copy your music into a Music folder on the server.</li>
+        <li>Add Navidrome to your server with one setup file.</li>
+        <li>Open its page and make your login.</li>
+        <li>Put a Subsonic app on your phone and play.</li>
+      </ol>
+      <p>It plays the music you own. It doesn't come with any.</p>
+    </div>
+    <p>By the end of this guide you'll have your own music player at home. It plays the music you already own, on your phone, laptop or TV, with no monthly bill.</p>
+    <p>It takes about 20 minutes, plus however long it takes you to copy your music over.</p>
+    <h2>What Navidrome does</h2>
+    <p><strong>Navidrome</strong> is an <a href="../glossary.html#open-source">open source</a> music server. It looks at a folder of music on your drive, sorts it into artists and albums, and plays it to any device on your network.</p>
+    <p>It works with lots of phone apps. Navidrome says it's compatible with all the Subsonic apps, and Subsonic is a standard that many music apps follow. It also has its own web player, so you can use it in a browser without installing anything.</p>
+    <p>I run Navidrome myself. It's my own Spotify for the music I already own.</p>
+    <p>Navidrome plays your music. It doesn't come with any. If you want a catalogue of millions of songs, that's still a streaming service's job.</p>
+    <h2>What you need</h2>
+    <ul><li>Your home server from <a href="home-server-setup.html">Set up your home server</a>, with Compose ready.</li><li>Music you own, as files (like MP3 or FLAC).</li><li>A phone on your home Wi-Fi, for the last part.</li></ul>
+    <h2 class="parts-head">Step by step</h2>
+    <details class="part" id="part-1"><summary><b>1. Put your music on the server</b><span>One folder per artist works best.</span></summary><div class="part-in">
+    <ol><li>Open the <code>Files</code> share from your computer. In the setup guide you shared it over your network. On Windows, look under <strong>Network</strong> in File Explorer.</li><li>Make a folder called <code>Music</code> inside it.</li><li>Copy your music in. The tidiest way is one folder per artist, with one folder per album inside.</li></ol>
+    <pre tabindex="0"><code>Music
+  Artist name
+    Album name
+      01 Song name.mp3
+      02 Another song.mp3</code></pre>
+    <p>Navidrome sorts your music by the tags inside the files, not by the folder names. A tag is the title, artist and album that's stored inside a song. If the tags are wrong, the music shows up wrong. Music files you buy online usually have them already.</p></div></details>
+    <details class="part" id="part-2"><summary><b>2. Add Navidrome to your server</b><span>Paste one setup file into OMV and press Up.</span></summary><div class="part-in">
+    <p>Here's the setup file. It's from Navidrome's own Docker guide, set up the way I run mine.</p>
+    <p>Before you paste it, change these two things:</p>
+    <ul><li><strong>The drive location.</strong> Swap <code>/srv/dev-disk-by-uuid-YOUR-DISK</code> for your own. You can see it in OMV under <strong>Storage &gt; Shared Folders</strong>, in the <strong>Absolute path</strong> column.</li><li><strong>Your user number.</strong> The <code>user:</code> line tells Navidrome who it runs as. <code>1000:1000</code> is right for most people. To check yours, type <code>id</code> in a terminal on the Pi.</li></ul>
+    <pre tabindex="0"><code>services:
+  navidrome:
+    image: navidrome/navidrome:latest
+    user: 1000:1000
+    ports:
+      - "4533:4533"
+    restart: unless-stopped
+    volumes:
+      - /srv/dev-disk-by-uuid-YOUR-DISK/Data/navidrome:/data
+      - /srv/dev-disk-by-uuid-YOUR-DISK/Files/Music:/music:ro</code></pre>
+    <p>The first folder is where Navidrome keeps its own settings and database. It needs to be able to save there. The second is your music. The <code>:ro</code> on the end means "read only", so Navidrome can play your music but never change it.</p>
+    <p>Now add it in OMV:</p>
+    <ol><li>Go to <strong>Services &gt; Compose &gt; Files</strong> and click <strong>+</strong>.</li><li>Name it <code>navidrome</code>, paste the file in, and click <strong>Save</strong>.</li><li>Select it and click <strong>Check</strong>. Fix anything it complains about.</li><li>Click <strong>Up</strong>.</li></ol></div></details>
+    <details class="part" id="part-3"><summary><b>3. Make your login</b><span>The first account you make is the boss account.</span></summary><div class="part-in">
+    <ol><li>Open <code>http://YOUR-PI-IP:4533</code> in your browser.</li><li>Navidrome asks you to make the first account. Type a username and a password, type the password again, and click <strong>Create Admin</strong>.</li><li>Navidrome starts scanning your music. Its guide says that's under a minute for fewer than 1,000 songs, and up to 15 minutes or more for bigger libraries. You can start playing before it finishes.</li><li>Click <strong>Albums</strong>, pick one, and press play.</li></ol>
+    <p>That's it. You have your own music server.</p></div></details>
+    <details class="part" id="part-4"><summary><b>4. Play it on your phone</b><span>Any app that speaks Subsonic will do.</span></summary><div class="part-in">
+    <p>You need an app that speaks "Subsonic", because that's what Navidrome speaks. Navidrome has a list of apps on its <a href="https://www.navidrome.org/apps/">apps page</a>, sorted by phone, computer and web. Some are free, some are paid, and the page marks which.</p>
+    <p>A few to start with, all marked open source on that page:</p>
+    <ul><li><strong>Substreamer</strong>, for Android and iPhone.</li><li><strong>Amperfy</strong>, for iPhone.</li><li><strong>Feishin</strong>, for the web.</li></ul>
+    <p>To connect any of them, you type three things:</p>
+    <ol><li>The server address: <code>http://YOUR-PI-IP:4533</code></li><li>Your username.</li><li>Your password.</li></ol>
+    <p>Your phone has to be on your home Wi-Fi, because the server isn't on the internet.</p>
+    <p>Want to use a friendly name instead of numbers? See Part 5 of the <a href="pi-hole.html">Pi-hole guide</a>.</p>
+    <h2>Keep your music safe</h2>
+    <p>Your music lives on one drive. If that drive stops working, the music goes with it. The <a href="home-backups.html">backups guide</a> shows you how to keep a second copy.</p></div></details>
+    <aside class="trouble" aria-labelledby="troubleHead"><h2 id="troubleHead">Didn't work? Try this</h2><ul class="trouble-list"><li><span class="tr-p">My music library is empty</span><span class="tr-f">Check the music is inside the <code>Music</code> folder you named in the file. Then check the user number is allowed to read it. If it can't, Navidrome starts but shows nothing. Songs also need proper tags (title, artist, album) to show up properly.</span></li><li><span class="tr-p">Navidrome stops as soon as it starts</span><span class="tr-f">The user number in the file has to be allowed to save files in the data folder. Type <code>id</code> in a terminal on the Pi and swap <code>1000:1000</code> for yours.</span></li><li><span class="tr-p">The page won't open</span><span class="tr-f">Type the Pi's address, a colon, then 4533, like <code>http://YOUR-PI-IP:4533</code>. Check you selected the file and clicked <strong>Up</strong>.</span></li><li><span class="tr-p">My phone app can't connect</span><span class="tr-f">Your phone has to be on your home Wi-Fi. Type the whole address, starting with <code>http://</code> and ending in <code>:4533</code>. Then your username and password.</span></li><li><span class="tr-p">Some songs are missing</span><span class="tr-f">Navidrome scans in the background. A big library takes a while, and you can play while it finishes. Check again in a few minutes.</span></li></ul></aside>
+    <h2>Where to next</h2>
+    <p>Got videos too? Try <a href="jellyfin.html">Jellyfin: your own movies and shows</a>.</p>
+    <h2>The official guides</h2>
+    <ul><li><a href="https://www.navidrome.org/docs/installation/docker/">Navidrome: installing with Docker</a></li><li><a href="https://www.navidrome.org/docs/getting-started/">Navidrome: getting started</a></li><li><a href="https://www.navidrome.org/apps/">Navidrome: apps that work with it</a></li></ul>
+    <p>Checked 26 Oct 2026.</p>
+    <!-- next:start -->
+    <p class="guide-next"><a href="../posts/jellyfin.html">Next step: <span>Jellyfin: your own movies and shows</span></a></p>
+    <!-- next:end -->
+  </div>
+</div></article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="../search.html">Search</a><a href="../privacy.html">Privacy</a><a href="../feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/site.js?v=202612201723"></script>
+<script src="../assets/words.js?v=202612201723" defer></script>
+</body>
+</html>

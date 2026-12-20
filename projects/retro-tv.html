@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro TV — Dee's Builds</title>
+<meta name="description" content="Old-school TV channels that play around the clock, like it&#x27;s 1989.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="../feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="../assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/projects/retro-tv.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="Retro TV">
+<meta property="og:description" content="Old-school TV channels that play around the clock, like it&#x27;s 1989.">
+<meta property="og:url" content="https://deesbuilds.com/projects/retro-tv.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../index.html" aria-current="page">Projects</a>
+      <a href="../guides.html">How I did it</a>
+      <a href="../about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<div class="wrap">
+  <a class="pj-back" href="../index.html">All projects</a>
+  <h1 class="pj-h1">Retro TV</h1>
+  <p class="pj-sum">Old-school TV channels that play around the clock, like it's 1989.</p>
+  <figure class="pj-hero pj-pic"><img src="../assets/img/projects/retro-tv.jpg" width="1190" height="505" alt="A TV guide with ten channels down the side and the afternoon&#x27;s shows across the page" class="pj-top"><figcaption>The guide for one afternoon, as it shows in Jellyfin.</figcaption></figure>
+
+  <div class="pj-cols">
+    <div class="pj-body">
+      <h2>What it is</h2>
+      <p>My own TV channels. They play all day and night on a schedule, like telly used to. You don't pick an episode. You turn it on and watch what's on.</p>
+      <p>The first two channels, Prime Time and Cartoons, went on air on 26 November 2026. There are ten now, with channels for movies, music videos, concerts and stand-up as well.</p>
+      <h2>How it works</h2>
+      <p>It all runs on my Pi home server, from my own collection. ErsatzTV builds the channels and the schedule. Jellyfin shows them as live TV, and I watch on the bedroom telly.</p>
+      <ul><li><b>Prime Time</b> started as a 12-hour block of old series that repeats from midday, with ad breaks between shows. Knight Rider, The A-Team, Miami Vice, Doctor Who and Mother and Son are all in there.</li><li><b>Cartoons</b> has the old toy ads in it too.</li></ul>
+      <figure class="pj-pic"><img src="../assets/img/projects/retro-tv-channels.jpg" width="1025" height="859" alt="A list of nine of the channels: Cartoons, Prime Time, Retro Movies, Series, Movies, Stand Up, MTV 80s, Yo MTV Raps and Rage" loading="lazy"><figcaption>The channel list in ErsatzTV, where the channels are made.</figcaption></figure>
+      <p>Every video is saved in one plain format first (640 by 480, the shape of an old telly). That way the little Pi only has to pass the video along. It never has to convert anything while I'm watching.</p>
+      <h2>What went wrong</h2>
+      <ul><li><b>The Pi cooked itself overnight.</b> After a late test, two channels kept converting video until morning. The Pi hit 75 degrees with its fan flat out. Restarting Jellyfin and switching off one setting ("Allow stream sharing") stopped it.</li><li><b>Some files came out bigger than the ones I started with.</b> I made them again with a better setting and one pair of shows went from 28.5 GB to 17.7 GB.</li><li><b>Subtitles I didn't want.</b> One show had them on 171 episodes. They all came off.</li><li><b>A small Pi has limits.</b> It can play about two channels at once, which is plenty for one house.</li></ul>
+      <h2>What's next</h2>
+      <p>I want every show on the server in the mix, so the same time slot has something different on each night. That part is half built.</p>
+    </div>
+    <aside>
+      <div class="pj-facts">
+        <div><span>Status</span><b>On air since November 2026</b></div>
+        <div><span>Runs on</span><b>ErsatzTV and Jellyfin, on the Pi home server</b></div>
+        <div><span>Channels</span><b>Ten: prime time, cartoons, movies, music videos, concerts, stand-up</b></div>
+        <div><span>Watched on</span><b>The bedroom TV</b></div>
+      </div>
+      <div class="pj-how">
+        <h2>How I did it</h2>
+        <a href="../projects/pi-home-server.html">The Pi home server it runs on</a>
+        <a href="../posts/pi5-homelab.html">My Pi5 homelab (ErsatzTV is in there)</a>
+        <a href="../posts/jellyfin.html">Jellyfin: your own movies and shows</a>
+        <a href="../compose.html">Setup files for home apps (Docker Compose)</a>
+      </div>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="../search.html">Search</a><a href="../privacy.html">Privacy</a><a href="../feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+</body>
+</html>

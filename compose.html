@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker Compose library: setup files for home apps — Dee's Builds</title>
+<meta name="description" content="Ready-made setup files for free home apps like Navidrome, Jellyfin, Immich and Pi-hole, for a Raspberry Pi home server. Not needed to get started.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="/feed.xml">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/compose.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="Docker Compose library: setup files for home apps">
+<meta property="og:description" content="Ready-made setup files for free home apps like Navidrome, Jellyfin, Immich and Pi-hole, for a Raspberry Pi home server. Not needed to get started.">
+<meta property="og:url" content="https://deesbuilds.com/compose.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="index.html">Projects</a>
+      <a href="guides.html" aria-current="page">How I did it</a>
+      <a href="about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<section class="wrap page-head">
+  <div class="guide-top">
+    <h1>Docker Compose <span class="grad">library</span></h1>
+    <p class="updated">Updated 26 Oct 2026</p>
+    <div class="site-pic page-pic hw" data-art="compose" role="img" aria-label="Line drawing of three boxes stacked"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="48" y="62" width="48" height="40" rx="3"/><path d="M48 72 H96" class="thin"/><text x="72" y="91" text-anchor="middle" class="lbl">db</text><rect x="104" y="62" width="48" height="40" rx="3"/><path d="M104 72 H152" class="thin"/><text x="128" y="91" text-anchor="middle" class="lbl">app</text><rect x="76" y="18" width="48" height="40" rx="3"/><path d="M76 28 H124" class="thin"/><text x="100" y="47" text-anchor="middle" class="lbl">web</text></g></svg></div>
+  </div>
+  <p class="guide-facts"><span class="tag tag-next">Next level</span> · 4-minute read · You need: a Raspberry Pi home server with OpenMediaVault already set up <span class="gf-start">New to this? Start with <a href="pi-beginners.html">Raspberry Pi for beginners</a> first.</span></p>
+  <p><strong>This page is for later.</strong> You don't need it to get started. It's for when you already have a Raspberry Pi home <a href="glossary.html#server">server</a> running and want to add free apps, like your own music player or photo <a href="glossary.html#backup">backup</a>. Not there yet? Beginners can skip this page and start with <a href="pi-beginners.html">Raspberry Pi for beginners</a>.</p>
+  <p><strong>What is Docker Compose?</strong> It's a small text file that tells your Pi which app to set up and how, a bit like a recipe card. (<a href="glossary.html#docker-compose">Docker Compose</a> works with <a href="glossary.html#docker">Docker</a>, which runs each app in its own sealed box.) Copy a file, paste it into your Pi, and the app appears. Each one starts from the app's official example, set up the way I run mine.</p>
+  <nav class="chip-row" aria-label="Jump to an app"><a class="chip" href="#navidrome">Navidrome</a> <a class="chip" href="#jellyfin">Jellyfin</a> <a class="chip" href="#immich">Immich</a> <a class="chip" href="#ersatztv">ErsatzTV</a> <a class="chip" href="#pihole">Pi-hole</a> <a class="chip" href="#uptime-kuma">Uptime Kuma</a> <a class="chip" href="#homepage">Homepage</a></nav>
+</section>
+
+<section class="wrap">
+  <div class="cmp-how">
+    <div>
+      <p class="eyebrow">Before you paste</p>
+      <h2>Change these three things</h2>
+      <ol>
+        <li><strong>The drive location.</strong> This tells the app where your drive is. Swap <code>/srv/dev-disk-by-uuid-YOUR-DISK</code> for your own. In OpenMediaVault (OMV, the program that looks after the drives on my Pi) it's under <b>Storage &gt; Shared Folders</b>.</li>
+        <li><strong>Your user number.</strong> This tells the app which user it runs as. Swap <code>1000:1000</code> for yours. To see it, type <code>id</code> in a <a href="glossary.html#terminal">terminal</a> on the Pi.</li>
+        <li><strong>Passwords</strong> marked <code>CHANGE-THIS</code>. Pick your own.</li>
+      </ol>
+    </div>
+    <div>
+      <p class="eyebrow">Adding it in OMV</p>
+      <h2>How to add it in OMV</h2>
+      <ol>
+        <li>Go to <b>Services &gt; Compose &gt; Files &gt; +</b>, paste the file in, then click <b>Save</b>.</li>
+        <li>Select it and click <b>Up</b> to start the app.</li>
+        <li>Open the app in your browser. Type your Pi's address, a colon, then the app's number, like <code>http://YOUR-PI-IP:4533</code>.</li>
+      </ol>
+      <p class="note">New to Docker? The <a href="glossary.html#container">glossary</a> explains containers and <a href="glossary.html#port">ports</a>. My whole setup is in <a href="lab.html">The Lab</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec cmp-list">
+  <article class="cmp" id="navidrome">
+    <div class="cmp-head">
+      <span class="el" aria-hidden="true"><span class="n">:4533</span><span class="sym">Nd</span></span>
+      <div><h2>Navidrome <span class="st">I run this</span></h2><p>Your own Spotify, for the music you own.</p></div>
+    </div>
+    <p class="cmp-what"><b>What this does:</b> Sets up Navidrome, a music player you run yourself. It reads the music folder on your drive and plays it to your phone, laptop or TV.</p>
+    <pre tabindex="0"><code>services:
+  navidrome:
+    image: deluan/navidrome:latest
+    user: 1000:1000          # your user ID - see "change these" above
+    ports:
+      - "4533:4533"
+    restart: unless-stopped
+    volumes:
+      - /srv/dev-disk-by-uuid-YOUR-DISK/Data/navidrome:/data
+      - /srv/dev-disk-by-uuid-YOUR-DISK/Files/Music:/music:ro</code></pre>
+    <ul class="cmp-notes"><li>The user on the <code>user:</code> line must be allowed to save files in the data folder and read your music.</li><li>Open it at <code>http://YOUR-PI-IP:4533</code> and make your admin account (your own login).</li></ul>
+    <a class="read-more" href="posts/navidrome.html">Step-by-step guide</a> <span aria-hidden="true">&nbsp;·&nbsp;</span> <a class="read-more" href="https://www.navidrome.org/docs/installation/docker/" rel="noopener">Official docs</a>
+  </article>
+<article class="cmp" id="jellyfin">
+    <div class="cmp-head">
+      <span class="el" aria-hidden="true"><span class="n">:8096</span><span class="sym">Jf</span></span>
+      <div><h2>Jellyfin <span class="st">I run this</span></h2><p>Movies and shows from your own collection, on any screen.</p></div>
+    </div>
+    <p class="cmp-what"><b>What this does:</b> Sets up Jellyfin, which plays the movies and shows on your drive on any screen in the house.</p>
+    <pre tabindex="0"><code>services:
+  jellyfin:
+    image: jellyfin/jellyfin
+    container_name: jellyfin
+    user: 1000:1000
+    ports:
+      - 8096:8096/tcp
+      - 7359:7359/udp        # lets apps on your network find it automatically
+    volumes:
+      - /srv/dev-disk-by-uuid-YOUR-DISK/Data/jellyfin/config:/config
+      - /srv/dev-disk-by-uuid-YOUR-DISK/Data/jellyfin/cache:/cache
+      - /srv/dev-disk-by-uuid-YOUR-DISK/Files/Videos:/media:ro
+    restart: unless-stopped</code></pre>
+    <ul class="cmp-notes"><li>The Pi 5 can't easily convert video on the fly, so keep your files in a format your TV or phone can play as they are.</li></ul>
+    <a class="read-more" href="posts/jellyfin.html">Step-by-step guide</a> <span aria-hidden="true">&nbsp;·&nbsp;</span> <a class="read-more" href="https://jellyfin.org/docs/general/installation/container" rel="noopener">Official docs</a>
+  </article>
+<article class="cmp" id="immich">
+    <div class="cmp-head">
+      <span class="el" aria-hidden="true"><span class="n">:2283</span><span class="sym">Im</span></span>
+      <div><h2>Immich <span class="st">I run this</span></h2><p>Your own Google Photos: phone photo backup with search and albums.</p></div>
+    </div>
+    <p class="cmp-what"><b>What this does:</b> Immich changes often, so instead of a file to copy, these lines download its latest official files. Run them in a new folder on the Pi, then edit the second file with your own folder and password.</p>
+    <pre tabindex="0"><code># Immich changes often, so use their official files, not a copy.
+# In a new folder on the Pi, run:
+wget -O docker-compose.yml https://github.com/immich-app/immich/releases/latest/download/docker-compose.yml
+wget -O .env https://github.com/immich-app/immich/releases/latest/download/example.env
+# Then edit .env (upload folder + database password) and paste
+# docker-compose.yml into OMV like the others.</code></pre>
+    <ul class="cmp-notes"><li>If it fails with <code>manifest unknown</code>, a name in the file points to something that doesn't exist. That bit me: see <a href="posts/pi5-homelab.html">what broke</a>.</li><li>It runs four parts (the main app, the smart search, a database and a cache), so it's the heaviest app here.</li></ul>
+    <a class="read-more" href="posts/immich.html">Step-by-step guide</a> <span aria-hidden="true">&nbsp;·&nbsp;</span> <a class="read-more" href="https://docs.immich.app/install/docker-compose/" rel="noopener">Official docs</a>
+  </article>
+<article class="cmp" id="ersatztv">
+    <div class="cmp-head">
+      <span class="el" aria-hidden="true"><span class="n">:8409</span><span class="sym">Et</span></span>
+      <div><h2>ErsatzTV <span class="st">I run this</span></h2><p>Old-school TV channels built from your own shows and music videos.</p></div>
+    </div>
+    <p class="cmp-what"><b>What this does:</b> Sets up ErsatzTV, which turns your shows and music videos into TV channels that play on a schedule, like old cable.</p>
+    <pre tabindex="0"><code>services:
+  ersatztv:
+    image: ghcr.io/ersatztv/legacy
+    container_name: ersatztv
+    environment:
+      - TZ=Australia/Melbourne
+    ports:
+      - "8409:8409"
+    volumes:
+      - /srv/dev-disk-by-uuid-YOUR-DISK/Data/ersatztv:/config
+      - /srv/dev-disk-by-uuid-YOUR-DISK/Files/Videos:/media:ro
+    tmpfs:
+      - /transcode
+    restart: unless-stopped</code></pre>
+    <ul class="cmp-notes"><li>To use your Jellyfin library, the two apps need to be able to see each other. See the build log for how I joined them.</li></ul>
+    <a class="read-more" href="https://ersatztv.org/docs/installation/docker" rel="noopener">Official docs</a>
+  </article>
+<article class="cmp" id="pihole">
+    <div class="cmp-head">
+      <span class="el" aria-hidden="true"><span class="n">:8080</span><span class="sym">Ph</span></span>
+      <div><h2>Pi-hole <span class="st">I run this</span></h2><p>Blocks ads for every device in the house, and gives your apps easy names.</p></div>
+    </div>
+    <p class="cmp-what"><b>What this does:</b> Sets up Pi-hole, which blocks ads for every device on your home network and lets you give your apps easy names.</p>
+    <pre tabindex="0"><code>services:
+  pihole:
+    container_name: pihole
+    image: pihole/pihole:latest
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "8080:80/tcp"        # OMV already uses port 80, so Pi-hole's page moves to 8080
+    environment:
+      TZ: 'Australia/Melbourne'
+      FTLCONF_webserver_api_password: 'CHANGE-THIS-PASSWORD'
+      FTLCONF_dns_listeningMode: 'ALL'
+    volumes:
+      - /srv/dev-disk-by-uuid-YOUR-DISK/Data/pihole:/etc/pihole
+    cap_add:
+      - NET_ADMIN
+      - SYS_TIME
+      - SYS_NICE
+    restart: unless-stopped</code></pre>
+    <ul class="cmp-notes"><li>Pi-hole's admin page is at <code>http://YOUR-PI-IP:8080/admin</code>.</li><li>If it says port 53 is already in use, something else on the Pi is already doing the same job. Turn that off first.</li><li>To make it work for the whole house, open your router's settings and set its DNS (the setting that looks up website names) to the Pi's address.</li></ul>
+    <a class="read-more" href="posts/pi-hole.html">Step-by-step guide</a> <span aria-hidden="true">&nbsp;·&nbsp;</span> <a class="read-more" href="https://github.com/pi-hole/docker-pi-hole" rel="noopener">Official docs</a>
+  </article>
+<article class="cmp" id="uptime-kuma">
+    <div class="cmp-head">
+      <span class="el" aria-hidden="true"><span class="n">:3001</span><span class="sym">Uk</span></span>
+      <div><h2>Uptime Kuma <span class="st idle">On my wishlist</span></h2><p>A status page that tells you when an app goes down.</p></div>
+    </div>
+    <p class="cmp-what"><b>What this does:</b> Sets up Uptime Kuma, a page that shows a green or red light for each of your apps.</p>
+    <pre tabindex="0"><code>services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    ports:
+      - "3001:3001"
+    volumes:
+      - /srv/dev-disk-by-uuid-YOUR-DISK/Data/uptime-kuma:/app/data
+    restart: unless-stopped</code></pre>
+    <ul class="cmp-notes"><li>Add a "monitor" for each app (for example <code>http://YOUR-PI-IP:4533</code>) and it will show green when the app is up and red when it's down.</li></ul>
+    <a class="read-more" href="https://github.com/louislam/uptime-kuma/wiki/%F0%9F%94%A7-How-to-Install" rel="noopener">Official docs</a>
+  </article>
+<article class="cmp" id="homepage">
+    <div class="cmp-head">
+      <span class="el" aria-hidden="true"><span class="n">:3000</span><span class="sym">Hp</span></span>
+      <div><h2>Homepage <span class="st idle">On my wishlist</span></h2><p>One dashboard page with a link to every app.</p></div>
+    </div>
+    <p class="cmp-what"><b>What this does:</b> Sets up Homepage, one page with a link to every app you run.</p>
+    <pre tabindex="0"><code>services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    ports:
+      - 3000:3000
+    volumes:
+      - /srv/dev-disk-by-uuid-YOUR-DISK/Data/homepage:/app/config
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: YOUR-PI-IP:3000   # the address you'll type in
+      PUID: 1000
+      PGID: 1000
+    restart: unless-stopped</code></pre>
+    <ul class="cmp-notes"><li>Your links live in text files in the app's settings folder. Edit <code>services.yaml</code> to add your apps.</li><li>I typed the user numbers straight in instead of using <code>$PUID</code>, because stray <code>$</code> signs can break things in OMV's Compose.</li></ul>
+    <a class="read-more" href="https://gethomepage.dev/installation/docker/" rel="noopener">Official docs</a>
+  </article>
+</section>
+<section class="wrap sec" aria-label="Troubleshooting">
+  <aside class="trouble" aria-labelledby="troubleHead"><h2 id="troubleHead">Didn't work? Try this</h2><ul class="trouble-list"><li><span class="tr-p">The app's page won't open.</span><span class="tr-f">Type the Pi's address, a colon, then the app's number, like <code>http://YOUR-PI-IP:4533</code>. Check you selected the file and clicked <strong>Up</strong>.</span></li><li><span class="tr-p">Immich says <code>manifest unknown</code>.</span><span class="tr-f">A name in the file points to something that doesn't exist. Download Immich's latest official files again instead of using an old copy.</span></li><li><span class="tr-p">An app says permission denied, or can't save its files.</span><span class="tr-f">The user number has to be one that is allowed to use your data folder. Type <code>id</code> in a terminal on the Pi and swap <code>1000:1000</code> for yours.</span></li><li><span class="tr-p">Pi-hole says port 53 is already in use.</span><span class="tr-f">Something else on the Pi is already doing the same job. Turn that off first.</span></li><li><span class="tr-p">Pi-hole's page doesn't open.</span><span class="tr-f">OMV already uses port 80, so Pi-hole's page is at <code>http://YOUR-PI-IP:8080/admin</code>.</span></li></ul></aside>
+</section>
+<section class="wrap" aria-label="Next step">
+    <!-- next:start -->
+    <p class="guide-next"><a href="posts/pi5-homelab.html">Next step: <span>My Pi5 homelab: the apps I actually run (and what broke)</span></a></p>
+    <!-- next:end -->
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="search.html">Search</a><a href="privacy.html">Privacy</a><a href="feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="assets/site.js?v=202612201723"></script>
+<script src="assets/words.js?v=202612201723" defer></script>
+</body>
+</html>

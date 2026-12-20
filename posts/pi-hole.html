@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pi-hole: block ads for the whole house — Dee's Builds</title>
+<meta name="description" content="Set up Pi-hole on your home server so every phone, TV and computer in the house skips most ads and trackers, using one copy-and-paste file.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="../feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="../assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/posts/pi-hole.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="Pi-hole: block ads for the whole house">
+<meta property="og:description" content="Set up Pi-hole on your home server so every phone, TV and computer in the house skips most ads and trackers, using one copy-and-paste file.">
+<meta property="og:url" content="https://deesbuilds.com/posts/pi-hole.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Pi-hole: block ads for the whole house", "description": "Set up Pi-hole on your home server so every phone, TV and computer in the house skips most ads and trackers, using one copy-and-paste file.", "image": ["https://deesbuilds.com/assets/share.jpg"], "datePublished": "2026-10-26T09:00:00+10:00", "dateModified": "2026-10-26T09:00:00+10:00", "author": {"@type": "Person", "name": "Dee", "url": "https://deesbuilds.com/about.html"}, "publisher": {"@type": "Organization", "name": "Dee's Builds", "url": "https://deesbuilds.com/"}, "mainEntityOfPage": "https://deesbuilds.com/posts/pi-hole.html"}</script>
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../index.html">Projects</a>
+      <a href="../guides.html" aria-current="page">How I did it</a>
+      <a href="../about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<article class="wrap"><div class="post-full">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../guides.html">Guides</a><span aria-hidden="true">›</span><a href="../guides/pi.html">Raspberry Pi &amp; home servers</a></nav>
+  <div class="guide-top">
+    <h1>Pi-hole: block ads for the whole house</h1>
+    <p class="updated">Published 26 Oct 2026</p>
+    <div class="site-pic page-pic" data-art="pi-hole" role="img" aria-label="Line drawing of a shield with a crossed-out ad box inside it"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M100 18 L152 36 V64 C152 84 130 100 100 108 C70 100 48 84 48 64 V36 Z"/><rect x="76" y="50" width="48" height="28" rx="4"/><text x="100" y="69" text-anchor="middle" class="lbl big">ad</text><path d="M70 86 L130 42"/></g></svg></div>
+  </div>
+  <p class="guide-facts">5-minute read · You need: your home server from the setup guide, and a login for your router · Tested on: Raspberry Pi 5, 8GB; OpenMediaVault + Docker (checked Oct 2026)</p>
+    <!-- series:start -->
+    <details class="series-line">
+      <summary><span class="series-h">Your own server: step 3 of 8</span><span class="series-more">See all 8 steps</span></summary>
+      <ol><li><a href="home-server-basics.html">What a home server is</a></li><li><a href="home-server-setup.html">Set up your home server</a></li><li><span aria-current="page">Pi-hole: block ads for the whole house</span> <span class="series-here">you are here</span></li><li><a href="navidrome.html">Navidrome: your own music server</a></li><li><a href="jellyfin.html">Jellyfin: your own movies and shows</a></li><li><a href="immich.html">Immich: your own photo backup</a></li><li><a href="home-assistant.html">Home Assistant: a smart home without the cloud</a></li><li><a href="home-backups.html">Back up your home server</a></li></ol>
+    </details>
+    <!-- series:end -->
+  <div class="post-body">
+    <div class="short">
+      <h2>The short version</h2>
+      <ol>
+        <li>Add Pi-hole to your home server with one setup file.</li>
+        <li>Give the Pi an address that never changes.</li>
+        <li>Tell your router to send every device's website lookups (DNS) to the Pi.</li>
+        <li>Open a few websites and watch Pi-hole count what it blocked.</li>
+      </ol>
+      <p><strong>If the internet stops working:</strong> set your router's DNS back to automatic. Everything goes back to how it was.</p>
+    </div>
+    <p>By the end of this guide, every phone, TV and computer in your house will skip most ads and trackers. You'll also have a page that shows what Pi-hole has blocked.</p>
+    <p>It takes about 20 minutes once your <a href="home-server-setup.html">home server</a> is ready.</p>
+    <h2>What Pi-hole does</h2>
+    <p>Every time a device opens a website or an app, it first asks a question: "Where is this address?" Something has to answer. Normally that's your internet company.</p>
+    <p>Pi-hole answers instead. When the address belongs to an ad company, Pi-hole says "never heard of it", and the ad doesn't load. That's all it does, and it does it for every device on your network at once. That includes smart TVs and apps, where a browser add-on can't reach.</p>
+    <p>It blocks many ads, but not every one. Some ads come from the same place as the page itself, and Pi-hole can't split those apart.</p>
+    <p>I run Pi-hole at home. It also gives my apps friendly names, like <code>music.home</code>. You'll see how at the end.</p>
+    <h2>What you need</h2>
+    <ul><li>Your home server from <a href="home-server-setup.html">Set up your home server</a>, with Compose ready.</li><li>Your router's login. It's often printed on a sticker on the router.</li><li>About 20 minutes.</li></ul>
+    <p>Pi-hole's docs say it needs very little: 512MB of memory and about 2GB of free space. A Raspberry Pi is plenty.</p>
+    <h2 class="parts-head">Step by step</h2>
+    <details class="part" id="part-1"><summary><b>1. Add Pi-hole to your server</b><span>Paste one setup file into OMV and press Up.</span></summary><div class="part-in">
+    <p>Here's the setup file. It's from Pi-hole's own Docker guide, set up the way I run mine. It starts Pi-hole, saves its settings in your <code>Data</code> folder, and moves its web page to port 8080, because OMV already uses port 80.</p>
+    <p>Before you paste it, change these three things:</p>
+    <ul><li><strong>The drive location.</strong> Swap <code>/srv/dev-disk-by-uuid-YOUR-DISK</code> for your own. You can see it in OMV under <strong>Storage &gt; Shared Folders</strong>, in the <strong>Absolute path</strong> column.</li><li><strong>The password.</strong> Swap <code>CHANGE-THIS-PASSWORD</code> for one you make up. This is the password for Pi-hole's web page.</li><li><strong>The time zone.</strong> Swap <code>Australia/Melbourne</code> for yours if it's different.</li></ul>
+    <pre tabindex="0"><code>services:
+  pihole:
+    container_name: pihole
+    image: pihole/pihole:latest
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "8080:80/tcp"        # OMV already uses port 80, so Pi-hole's page moves to 8080
+    environment:
+      TZ: 'Australia/Melbourne'
+      FTLCONF_webserver_api_password: 'CHANGE-THIS-PASSWORD'
+      FTLCONF_dns_listeningMode: 'ALL'
+    volumes:
+      - /srv/dev-disk-by-uuid-YOUR-DISK/Data/pihole:/etc/pihole
+    cap_add:
+      - NET_ADMIN
+      - SYS_TIME
+      - SYS_NICE
+    restart: unless-stopped</code></pre>
+    <p>Now add it in OMV:</p>
+    <ol><li>Go to <strong>Services &gt; Compose &gt; Files</strong> and click <strong>+</strong>.</li><li>Name it <code>pihole</code>, paste the file in, and click <strong>Save</strong>.</li><li>Select it and click <strong>Check</strong>. Fix anything it complains about.</li><li>Click <strong>Up</strong>.</li><li>Open Pi-hole's page in your browser: <code>http://YOUR-PI-IP:8080/admin</code></li><li>Sign in with the password you chose.</li></ol>
+    <p>If you can see the Pi-hole dashboard, the hard part is done.</p></div></details>
+    <details class="part" id="part-2"><summary><b>2. Give the Pi a fixed address</b><span>So the router always finds it.</span></summary><div class="part-in">
+    <p>Pi-hole's docs say it needs an address that doesn't change. A "reservation" in your router is fine. If you didn't do this in the setup guide, do it now. Find the Pi in your router's list of connected devices and look for "reserve this address" or "DHCP reservation".</p></div></details>
+    <details class="part" id="part-3"><summary><b>3. Point your router at Pi-hole</b><span>The step that covers the whole house. Read the undo first.</span></summary><div class="part-in">
+    <p>This is the step that makes it work for the whole house. Pi-hole's docs say to set your router so that it tells every device to use Pi-hole. Then every device that joins your network gets it.</p>
+    <blockquote class="callout"><p><strong>Before you change anything: how to undo it.</strong> If the internet stops working after this step, it's almost always this setting, and it takes a minute to fix. Open the router's page again, set DNS back to <strong>automatic</strong> (or delete the Pi's address), and save. Everything goes back to how it was. Write the old setting down before you change it.</p><p><strong>Go slow:</strong> try Pi-hole on your own phone first for a few days (set its DNS by hand, as in "Can't change DNS on your router?" below). Then switch the whole house, and tell everyone at home, so they know who to ask if a site won't open.</p></blockquote>
+    <p>Why can this stop the internet? Once the router points at the Pi, every device asks the Pi where websites are. If the Pi is off or unplugged, nobody can answer, so websites won't load even though the internet itself is fine. Keep the Pi plugged in, and see <a href="../stuck.html#dns">I'm stuck</a> if it happens.</p>
+    <p>Every router looks a little different, so here's the idea:</p>
+    <ol><li>Open your router's page and sign in.</li><li>Look for the setting called <strong>DNS</strong>. It's usually under the network, LAN or DHCP settings. DNS is the setting that looks up website names.</li><li>Type the Pi's address (<code>YOUR-PI-IP</code>) as the DNS server.</li><li>Save.</li><li>Devices pick up the change when they next join the network. To speed it up, turn Wi-Fi off and on again on your phone.</li></ol>
+    <p>Pi-hole has pages for a few routers (ASUS, Fritz!Box, TP-Link and more) in its <a href="https://docs.pi-hole.net/routers/fritzbox/">router guides</a>. Try your router's name on the router's support page too.</p>
+    <p><strong>Can't change DNS on your router?</strong> Some routers don't let you change it. Pi-hole's docs list one last option: set the DNS on each device by hand. On your phone or computer, look in the network or Wi-Fi settings for "DNS" and type in the Pi's address. Start with one device and see how it goes.</p></div></details>
+    <details class="part" id="part-4"><summary><b>4. Check that it works</b><span>Watch the numbers go up.</span></summary><div class="part-in">
+    <ol><li>On a device that uses Pi-hole, open a few websites.</li><li>Go back to <code>http://YOUR-PI-IP:8080/admin</code>. The numbers on the dashboard should be going up, and the <strong>Query Log</strong> in the menu should show the lookups.</li><li>Some of those will say "blocked". That's Pi-hole working.</li></ol></div></details>
+    <details class="part" id="part-5"><summary><b>5. Friendly names (optional)</b><span>Optional: music.home instead of numbers.</span></summary><div class="part-in">
+    <p>You can give your apps names you can remember, so you don't have to type numbers. This is what I do. Navidrome is at <code>music.home</code> instead of a string of numbers.</p>
+    <ol><li>In Pi-hole's page, open the Local DNS Records page, which is under Settings. (Its address ends in <code>/admin/settings/dnsrecords</code>.)</li><li>Add a record. Type the name you want, like <code>music.home</code>, and the Pi's address.</li><li>Save.</li><li>Now <code>music.home</code> takes you to the Pi.</li></ol>
+    <p>A name only replaces the address part. You still add the port number: <code>http://music.home:4533</code>.</p>
+    <p>Pi-hole's forum says not to end names in <code>.local</code>, because that is used for something else. I use <code>.home</code>.</p>
+    <p>When you're on a <a href="../glossary.html#vpn">VPN</a>, the names can stop working. My VPN takes over the job of looking up names, so it never asks Pi-hole. I use the Pi's address while the VPN is on, and the friendly name when it's off.</p></div></details>
+    <aside class="trouble" aria-labelledby="troubleHead"><h2 id="troubleHead">Didn't work? Try this</h2><ul class="trouble-list"><li><span class="tr-p">It says port 53 is already in use</span><span class="tr-f">Something else on the Pi is already doing the same job. It can be a built-in name-lookup service called systemd-resolved. Pi-hole's own tips page shows how to switch off the part that clashes: <a href="https://docs.pi-hole.net/docker/tips-and-tricks/">docs.pi-hole.net/docker/tips-and-tricks</a>.</span></li><li><span class="tr-p">Pi-hole's page won't open</span><span class="tr-f">OMV already uses port 80, so Pi-hole's page is at <code>http://YOUR-PI-IP:8080/admin</code>. Check that you selected the file and clicked <strong>Up</strong>.</span></li><li><span class="tr-p">Ads still show up on one device</span><span class="tr-f">Pi-hole blocks many ads, not all of them. Also check that device is really using it. Turn its Wi-Fi off and on so it picks up the new setting.</span></li><li><span class="tr-p">The whole house can't open websites</span><span class="tr-f">Devices that use Pi-hole can't look up websites while the Pi is off. Turn it back on, or put your router's DNS setting back to what it was.</span></li><li><span class="tr-p"><code>music.home</code> stops working when my VPN is on</span><span class="tr-f">My VPN takes over the job of looking up names, so it never asks Pi-hole. Use the Pi's address instead while the VPN is on.</span></li></ul></aside>
+    <h2>Where to next</h2>
+    <p>Next, add some music: <a href="navidrome.html">Navidrome: your own music server</a>.</p>
+    <h2>The official guides</h2>
+    <ul><li><a href="https://docs.pi-hole.net/docker/">Pi-hole: Docker guide</a></li><li><a href="https://docs.pi-hole.net/main/prerequisites/">Pi-hole: what it needs</a></li><li><a href="https://docs.pi-hole.net/main/post-install/">Pi-hole: after you install</a></li><li><a href="https://github.com/pi-hole/docker-pi-hole">Pi-hole on GitHub: the Docker setup file</a></li></ul>
+    <p>Checked 26 Oct 2026.</p>
+    <!-- next:start -->
+    <p class="guide-next"><a href="../posts/navidrome.html">Next step: <span>Navidrome: your own music server</span></a></p>
+    <!-- next:end -->
+  </div>
+</div></article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="../search.html">Search</a><a href="../privacy.html">Privacy</a><a href="../feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/site.js?v=202612201723"></script>
+<script src="../assets/words.js?v=202612201723" defer></script>
+</body>
+</html>

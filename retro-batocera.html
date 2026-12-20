@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro games on a Raspberry Pi with Batocera — Dee's Builds</title>
+<meta name="description" content="Turn a Raspberry Pi, a mini PC or your own computer into a retro games console for the TV with Batocera. What you need, how to put it on, controllers and adding games, in plain English.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="/feed.xml">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/retro-batocera.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="Retro games on a Raspberry Pi with Batocera">
+<meta property="og:description" content="Turn a Raspberry Pi, a mini PC or your own computer into a retro games console for the TV with Batocera. What you need, how to put it on, controllers and adding games, in plain English.">
+<meta property="og:url" content="https://deesbuilds.com/retro-batocera.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="index.html">Projects</a>
+      <a href="guides.html" aria-current="page">How I did it</a>
+      <a href="about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<article class="wrap"><div class="post-full">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="guides.html">Guides</a><span aria-hidden="true">›</span><a href="guides/retro.html">Retro games</a></nav>
+  <div class="guide-top">
+    <h1>Retro games on a Raspberry Pi with Batocera</h1>
+    <p class="updated">Updated 26 Oct 2026</p>
+    <div class="site-pic page-pic hw" data-art="batocera" role="img" aria-label="Line drawing of a TV showing a simple bat-and-ball game, with a game controller in front of it"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="22" width="108" height="66" rx="7"/><rect x="26" y="30" width="92" height="50" rx="3" class="thin"/><path d="M38 44 V64 M106 50 V70"/><circle cx="72" cy="57" r="2.6"/><path d="M72 30 V36 M72 74 V80" class="thin"/><path d="M50 88 V98 M94 88 V98"/><path d="M38 98 H106"/><rect x="122" y="62" width="62" height="34" rx="15"/><path d="M141 71 H145 V75 H149 V79 H145 V83 H141 V79 H137 V75 H141 Z"/><circle cx="165" cy="77" r="3.8"/><circle cx="174" cy="70" r="3.8"/><rect x="150" y="86" width="10" height="4" rx="2" class="s"/></g></svg></div>
+  </div>
+  <p class="guide-facts">6-minute read · You need: a Raspberry Pi (or a mini PC), a memory card, a TV and a controller · Tested on: Raspberry Pi 3B+, a mini PC and my own PC</p>
+  <div class="post-body">
+    <blockquote class="callout">I've run Batocera on a Pi 3B+, a mini PC and my own PC, and it just works. On the mini PC it plays everything I've thrown at it. I've honestly got nothing bad to say about it.</blockquote>
+    <p>Remember the games you grew up on? You can play them on your TV again, with a controller in your hands, from a small, cheap computer. Batocera does the hard part. You put it on a memory card, plug it in, and the computer turns into a games console.</p>
+
+    <h2 id="what-is-it">What is Batocera?</h2>
+    <p><strong>Batocera</strong> is a retro games system, and it's free. You put it on a memory card or a USB stick and boot from it, so it doesn't touch anything else on the computer. Start it up and you get a games menu for the TV, with a row of old consoles and arcade machines to pick from.</p>
+    <p>Behind the scenes it uses <a href="glossary.html#emulator">emulators</a>, programs that pretend to be an old console. You don't need to know how they work. Batocera's own site says it covers more than 250 systems.</p>
+    <p>It runs on more than the Raspberry Pi. There are versions for ordinary PCs and mini PCs too, so you can use whatever you've got.</p>
+
+    <h2 id="what-you-need">What you need</h2>
+    <ul>
+      <li><strong>A Raspberry Pi.</strong> Batocera has versions for the <a href="glossary.html#raspberry-pi">Raspberry Pi</a> 5, 4 and 3 (and the Zero 2 W and some older ones). A Pi 3 is happy with older consoles. A Pi 4 or 5 can do more. Not sure what yours can play? Try <a href="tools/retro-fit.html">Which retro consoles can my Pi play?</a></li>
+      <li><strong>A memory card.</strong> Batocera says 16 GB is the minimum and 32 GB is better. With only 16 GB it can't download updates on its own.</li>
+      <li><strong>A good power supply and an HDMI cable.</strong> Batocera's wiki says to use the official Pi power supply, or you can run into problems. Pi 4 and Pi 5 use the small micro-HDMI sockets, so check your cable.</li>
+      <li><strong>A TV</strong> and <strong>a controller.</strong> More on controllers below.</li>
+      <li><strong>A computer with a card reader</strong>, to put Batocera on the card.</li>
+    </ul>
+
+    <h2 id="install">Putting it on the card</h2>
+    <p>Batocera's own guide uses a free tool called <strong>Raspberry Pi Imager</strong> (it also names USBImager). It copies Batocera onto the card. Here's the short version.</p>
+    <ol>
+      <li>Install Raspberry Pi Imager from <a href="https://www.raspberrypi.com/software/">raspberrypi.com/software</a>.</li>
+      <li>Download Batocera for your Pi from <a href="https://batocera.org/download">batocera.org/download</a>. The files are named after the Pi's chip: <strong>bcm2712</strong> is the Pi 5, <strong>bcm2711</strong> is the Pi 4 and <strong>bcm2837</strong> is the Pi 3 (and Zero 2 W). The file ends in <code>.img.gz</code>. Leave it as it is. If your browser unzips it by itself, or the download fails, try a different browser.</li>
+      <li>Put the memory card in your computer.</li>
+      <li>Open Imager, click <strong>CHOOSE OS</strong>, scroll down and pick <strong>Use custom</strong>, then choose the Batocera file.</li>
+      <li>Click <strong>CHOOSE STORAGE</strong> and pick your memory card. Check it twice, because everything on that card gets wiped.</li>
+      <li>Click <strong>NEXT</strong>. When it asks about customisation, click <strong>NO</strong>. Then confirm with <strong>YES</strong>.</li>
+      <li>Wait for it to finish. If Windows offers to format the card, say <strong>Cancel</strong>, or Batocera gets wiped.</li>
+    </ol>
+    <p>Put the card in the Pi, then plug in the TV, the controller and the power. The first start takes a bit longer: Batocera sets up the card and then restarts by itself. <strong>Don't switch the power off while it does that.</strong> Then you're at the games menu.</p>
+    <p>Imager gets updated now and then, so its buttons may look a little different to these. The steps are the same. Batocera's <a href="https://wiki.batocera.org/install_batocera">install guide</a> has pictures.</p>
+    <p><strong>On a mini PC or your own PC:</strong> same idea, but download the <strong>x86_64</strong> version and write it to a USB stick. Plug the stick in, start the computer and pick the stick from its boot menu (usually the F10, F11 or F12 key). Your normal Windows or Linux stays exactly as it was.</p>
+    <p>Batocera comes with a few free games already on it, so you can try it straight away.</p>
+
+    <h2 id="controllers">Controllers</h2>
+    <p><strong>8BitDo is my favourite.</strong> They're made for retro games, they feel great in the hands, and Batocera supports them well. Easiest way: plug one in with its USB cable. To use it wirelessly, turn it on by holding <strong>Start + X</strong>, hold the sync button, then in Batocera open <strong>CONTROLLER &amp; BLUETOOTH SETTINGS</strong> and choose <strong>PAIR A BLUETOOTH DEVICE</strong>.</p>
+    <p>You don't need to spend much, though. I've also used cheap gamepads with a wireless USB dongle, and wired USB gamepads, and they all worked with no problems. Batocera says any ordinary USB controller should work. If it doesn't know your controller, it shows a screen so you can set up the buttons yourself.</p>
+    <p>One small tip: when you plug a controller in, leave the sticks and buttons alone until it's connected. Batocera reads the resting position when it first sees the controller.</p>
+
+    <h2 id="games">Adding games</h2>
+    <p>The games on the menu at the start are free ones that are fine to share, and Batocera also has a Content Downloader for more free games. When you want your own, <strong>play games you own</strong>. Copying games you don't own breaks copyright law in Australia.</p>
+    <p>Easiest way to add them: with Batocera running, open your other computer's file explorer, go to the network, and open <strong>BATOCERA</strong> then <strong>share</strong>. (On Windows you can type <code>\\BATOCERA\share</code> in the address bar.) Open the <strong>roms</strong> folder, find the folder for the console, and drop your game files in.</p>
+    <p>Then press <strong>START</strong> on the controller, go to <strong>GAME SETTINGS</strong> and choose <strong>UPDATE GAMELISTS</strong>. A console only shows up on the menu once it has games. A few consoles also need a BIOS file to run, and Batocera's <a href="https://wiki.batocera.org/add_games_bios">wiki page on adding games</a> lists which ones.</p>
+
+    <aside class="trouble" aria-labelledby="troubleHead"><h2 id="troubleHead">Didn't work? Try this</h2><ul class="trouble-list"><li><span class="tr-p">A blue screen says "verification failed" (on a PC or mini PC).</span><span class="tr-f">Secure Boot is switched on. Press Enter and follow the steps on screen, or turn Secure Boot off in the computer's BIOS settings. If it still won't start, also turn off Fast Boot in the same settings.</span></li><li><span class="tr-p">Windows says the memory card needs formatting.</span><span class="tr-f">Say Cancel. If you format it, Batocera is wiped and you'll have to put it on again. If the flash fails, close any antivirus program and try once more.</span></li><li><span class="tr-p">I added games, but they don't show up.</span><span class="tr-f">Press START, go to GAME SETTINGS and choose UPDATE GAMELISTS. Also check each game is in the folder for its own console.</span></li></ul></aside>
+
+    <h2>Have a go</h2>
+    <p>This is one of the easiest ways to start with a Raspberry Pi, and one of the most fun. New to Pis? Start with <a href="pi-beginners.html">Raspberry Pi for beginners</a>.</p>
+    <p>Sources: <a href="https://batocera.org/">batocera.org</a> (what it is), <a href="https://batocera.org/download">Batocera download page</a> (versions for each Pi), <a href="https://wiki.batocera.org/install_batocera">Batocera install guide</a> (steps, memory card size, first start), <a href="https://wiki.batocera.org/add_games_bios">adding games</a>, <a href="https://wiki.batocera.org/supported_controllers">supported controllers</a> and <a href="https://wiki.batocera.org/choose_a_single_board_computer">choosing a single board computer</a> (power supply), all checked 26 Oct 2026. Copyright: <a href="https://legalvision.com.au/video-game-copyright-laws/">LegalVision, video game copyright laws</a>.</p>
+    <!-- next:start -->
+    <p class="guide-next"><a href="tools/retro-fit.html">Next step: <span>Which retro consoles can my Pi play?</span></a></p>
+    <!-- next:end -->
+  </div>
+</div></article>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="search.html">Search</a><a href="privacy.html">Privacy</a><a href="feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="assets/site.js?v=202612201723"></script>
+<script src="assets/words.js?v=202612201723" defer></script>
+</body>
+</html>

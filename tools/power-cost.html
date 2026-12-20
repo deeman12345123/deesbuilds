@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home server running cost calculator (AUD) — Dee's Builds</title>
+<meta name="description" content="Work out what a Raspberry Pi or other small home computer costs to run each year, in Australian dollars.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="/feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="../assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/tools/power-cost.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="Home server running cost calculator (AUD)">
+<meta property="og:description" content="Work out what a Raspberry Pi or other small home computer costs to run each year, in Australian dollars.">
+<meta property="og:url" content="https://deesbuilds.com/tools/power-cost.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../index.html">Projects</a>
+      <a href="../guides.html" aria-current="page">How I did it</a>
+      <a href="../about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<section class="wrap"><div class="tool">
+  <a class="back-link" href="../tools.html">← all tools</a>
+  <h1>What does a home server cost to run?</h1>
+  <p class="intro">A home server is a small computer you leave on all day, for things like your own music or photos. Add the devices you leave running, type in the usage rate from your power bill, and see the cost per year in Aussie dollars.</p>
+  <div class="settings">
+    <div class="field"><label for="rate">Your usage rate (cents per kWh, see the note below)</label><input class="inp" id="rate" type="number" min="0" step="0.1" inputmode="decimal"></div>
+  </div>
+  <div id="rows"></div>
+  <div class="settings" style="align-items:end">
+    <div class="field"><label for="preset">Add a device</label><select class="inp" id="preset"><option value="">Custom device…</option></select></div>
+    <div><button class="btn btn-ghost" id="add" type="button">+ Add</button></div>
+  </div>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><div class="v" id="o-watts">–</div><div class="k">Power used (watts)</div></div>
+    <div class="stat"><div class="v" id="o-kwh">–</div><div class="k">Electricity per year</div></div>
+    <div class="stat hi"><div class="v" id="o-year">–</div><div class="k">Cost per year</div></div>
+    <div class="stat"><div class="v" id="o-month">–</div><div class="k">Per month</div></div>
+    <div class="stat"><div class="v" id="o-day">–</div><div class="k">Per day</div></div>
+  </div>
+  <p class="note"><strong>30c is just a starting number.</strong> Your power bill shows your usage rate in cents per kWh. A kWh (kilowatt-hour) is one "unit" of electricity. Peak and off-peak plans have more than one rate. Daily supply charges aren't included, because you pay those whether the server is on or not.</p>
+  <p class="note"><strong>The device numbers are rough guesses.</strong> Watts is how much power a device uses. The real number depends on the drives and how hard the device is working. A cheap plug-in power meter tells you the real figure, and then you can type it in.</p>
+  <p class="note">Your devices are remembered in this browser only, so you don't have to retype them. <button class="feed-clear" id="reset" type="button">Clear and start again</button></p>
+  <div class="site-pic page-pic tool-pic" data-art="power-cost" role="img" aria-label="Line drawing of a plug next to a small meter showing a dollar sign"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="46" width="40" height="38" rx="9"/><path d="M62 56 H76 M62 74 H76"/><path d="M22 65 H10"/><path d="M40 52 l-3 7 h6 l-3 7" class="thin"/><rect x="92" y="30" width="76" height="68" rx="7"/><rect x="100" y="38" width="60" height="22" rx="3" class="thin"/><text x="130" y="55" text-anchor="middle" class="lbl big">$</text><circle cx="112" cy="78" r="5" class="thin"/><circle cx="130" cy="78" r="5" class="thin"/><circle cx="148" cy="78" r="5" class="thin"/><path d="M130 78 L134 73" class="thin"/></g></svg></div>
+</div></section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="../search.html">Search</a><a href="../privacy.html">Privacy</a><a href="../feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/site.js?v=202612201723"></script>
+<script src="../assets/tools/power-cost.js?v=202612201723"></script>
+</body>
+</html>

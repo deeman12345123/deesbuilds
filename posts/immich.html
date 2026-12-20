@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immich: your own photo backup — Dee's Builds</title>
+<meta name="description" content="Back up the photos on your phone to your own home server with Immich, and browse them in an app or on the web, using Immich&#x27;s official files.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="../feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="../assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/posts/immich.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="Immich: your own photo backup">
+<meta property="og:description" content="Back up the photos on your phone to your own home server with Immich, and browse them in an app or on the web, using Immich&#x27;s official files.">
+<meta property="og:url" content="https://deesbuilds.com/posts/immich.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Immich: your own photo backup", "description": "Back up the photos on your phone to your own home server with Immich, and browse them in an app or on the web, using Immich's official files.", "image": ["https://deesbuilds.com/assets/share.jpg"], "datePublished": "2026-10-26T09:00:00+10:00", "dateModified": "2026-10-26T09:00:00+10:00", "author": {"@type": "Person", "name": "Dee", "url": "https://deesbuilds.com/about.html"}, "publisher": {"@type": "Organization", "name": "Dee's Builds", "url": "https://deesbuilds.com/"}, "mainEntityOfPage": "https://deesbuilds.com/posts/immich.html"}</script>
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../index.html">Projects</a>
+      <a href="../guides.html" aria-current="page">How I did it</a>
+      <a href="../about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<article class="wrap"><div class="post-full">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../guides.html">Guides</a><span aria-hidden="true">›</span><a href="../guides/pi.html">Raspberry Pi &amp; home servers</a></nav>
+  <div class="guide-top">
+    <h1>Immich: your own photo backup</h1>
+    <p class="updated">Published 26 Oct 2026</p>
+    <div class="site-pic page-pic" data-art="immich" role="img" aria-label="Line drawing of a photo of a sun and hills, with an arrow pointing to a small home server"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="34" width="96" height="64" rx="5"/><circle cx="86" cy="52" r="6"/><path d="M22 90 L50 62 L70 82 L84 70 L106 90"/><path d="M120 66 H138"/><path d="M132 60 L138 66 L132 72"/><rect x="146" y="36" width="38" height="56" rx="4"/><path d="M153 48 H177 M153 58 H177" class="thin"/><circle cx="165" cy="78" r="3"/><path d="M140 98 H190"/></g></svg></div>
+  </div>
+  <p class="guide-facts"><span class="tag tag-next">Next level</span> · 5-minute read · You need: your home server from the setup guide, with at least 6GB of memory (8GB is better), and plenty of free space on your drive · Tested on: Raspberry Pi 5, 8GB; OpenMediaVault + Docker (checked Oct 2026) <span class="gf-start">New to this? Start with <a href="../pi-beginners.html">Raspberry Pi for beginners</a> first.</span></p>
+    <!-- series:start -->
+    <details class="series-line">
+      <summary><span class="series-h">Your own server: step 6 of 8</span><span class="series-more">See all 8 steps</span></summary>
+      <ol><li><a href="home-server-basics.html">What a home server is</a></li><li><a href="home-server-setup.html">Set up your home server</a></li><li><a href="pi-hole.html">Pi-hole: block ads for the whole house</a></li><li><a href="navidrome.html">Navidrome: your own music server</a></li><li><a href="jellyfin.html">Jellyfin: your own movies and shows</a></li><li><span aria-current="page">Immich: your own photo backup</span> <span class="series-here">you are here</span></li><li><a href="home-assistant.html">Home Assistant: a smart home without the cloud</a></li><li><a href="home-backups.html">Back up your home server</a></li></ol>
+    </details>
+    <!-- series:end -->
+  <div class="post-body">
+    <div class="short">
+      <h2>The short version</h2>
+      <ol>
+        <li>Download Immich's own two setup files for the current version.</li>
+        <li>Change four lines in one of them.</li>
+        <li>Add Immich to your server, make your login and install the phone app.</li>
+        <li>Back up the photo files and the database copies.</li>
+      </ol>
+      <p><strong>Immich is not a backup by itself.</strong> Set up a second copy with the <a href="home-backups.html">backups guide</a>.</p>
+    </div>
+    <p>By the end of this guide you'll have your own place for your phone photos. Your phone copies them to your server, and you browse them in an app or on the web, with albums and search. The photos stay in your house.</p>
+    <p>This one is a step up from the others. It needs more memory and has more parts, so it takes about an hour. If you're new, try <a href="pi-hole.html">Pi-hole</a> first.</p>
+    <h2>What Immich does</h2>
+    <p><strong>Immich</strong> backs up the photos and videos on your phone to your own computer. Then you can look through them in an app or in your web browser. It has albums and search, a bit like Google Photos. It's <a href="../glossary.html#open-source">open source</a>.</p>
+    <p>I run Immich at home. I don't use automatic backup. I upload my photos by hand every couple of weeks, because that's all I need.</p>
+    <h2>Immich is not a backup by itself</h2>
+    <p>Read this part first. Immich keeps your photos on your server. That's one copy, on one drive. If the drive fails, the photos go with it.</p>
+    <p>Immich's own guide says the same. It says you have to arrange your own backups of the photo files, and it recommends the 3-2-1 rule: three copies, on two kinds of storage, with one away from home. The <a href="home-backups.html">backups guide</a> shows you how.</p>
+    <h2>What you need</h2>
+    <ul><li>Your home server from <a href="home-server-setup.html">Set up your home server</a>, with Compose ready.</li><li><strong>Enough memory.</strong> Immich's docs say 6GB is the least and 8GB is better. My Pi has 8GB. They also say a computer with only 4GB can run it with the smart features (the machine learning part) turned off.</li><li>A 64-bit system. The system in the setup guide is.</li><li><strong>Plenty of free space.</strong> The docs say the thumbnails and converted videos add 10 to 20 per cent to your library's size.</li><li>A phone, on your home Wi-Fi.</li></ul>
+    <h2 class="parts-head">Step by step</h2>
+    <details class="part" id="part-1"><summary><b>1. Get Immich's official files</b><span>So they match the version you install.</span></summary><div class="part-in">
+    <p>Immich changes often. So instead of a file to copy from me, you download its own files for the current version. That way they match.</p>
+    <ol><li>On your computer, download these two files. Click each link, or right-click and save:</li></ol>
+    <ul><li><a href="https://github.com/immich-app/immich/releases/latest/download/docker-compose.yml">docker-compose.yml</a></li><li><a href="https://github.com/immich-app/immich/releases/latest/download/example.env">example.env</a></li></ul>
+    <ol><li>Open both in a plain text editor, like Notepad. Don't change <code>docker-compose.yml</code>. Immich's own file tells you not to edit its volume lines. You change the second file instead.</li></ol></div></details>
+    <details class="part" id="part-2"><summary><b>2. Change four things in the example.env file</b><span>Where your photos and database are kept.</span></summary><div class="part-in">
+    <p>Change these lines. Leave the rest alone.</p>
+    <ul><li><strong><code>UPLOAD_LOCATION</code></strong>: where your photos are stored. Swap the line for:</li></ul>
+    <pre tabindex="0"><code>UPLOAD_LOCATION=/srv/dev-disk-by-uuid-YOUR-DISK/Files/Immich</code></pre>
+    <ul><li><strong><code>DB_DATA_LOCATION</code></strong>: where Immich's database is kept. Immich's docs say this must never be on a network share. A folder on a drive plugged into your Pi is fine.</li></ul>
+    <pre tabindex="0"><code>DB_DATA_LOCATION=/srv/dev-disk-by-uuid-YOUR-DISK/Data/immich/postgres</code></pre>
+    <ul><li><strong><code>TZ</code></strong>: take off the <code>#</code> at the start of the line and set your time zone.</li></ul>
+    <pre tabindex="0"><code>TZ=Australia/Melbourne</code></pre>
+    <ul><li><strong><code>DB_PASSWORD</code></strong>: change <code>postgres</code> to a password you make up, using only letters and numbers.</li></ul>
+    <p>Swap <code>/srv/dev-disk-by-uuid-YOUR-DISK</code> for your own. You can see it in OMV under <strong>Storage &gt; Shared Folders</strong>, in the <strong>Absolute path</strong> column.</p></div></details>
+    <details class="part" id="part-3"><summary><b>3. Add Immich to your server</b><span>Paste both files into OMV and press Up.</span></summary><div class="part-in">
+    <ol><li>Go to <strong>Services &gt; Compose &gt; Files</strong> and click <strong>+</strong>.</li><li>Name it <code>immich</code>.</li><li>Paste the whole <code>docker-compose.yml</code> into the big box called <strong>File</strong>.</li><li>Paste the whole edited <code>example.env</code> into the box called <strong>Environment</strong>.</li><li>Click <strong>Save</strong>.</li><li>Select it and click <strong>Check</strong>. Fix anything it complains about.</li><li>Click <strong>Up</strong>. Be patient. Immich has several parts to download.</li></ol>
+    <p>Its file has <code>${...}</code> bits in it, with dollar signs. That's right for Immich, because it reads those values from the Environment box.</p></div></details>
+    <details class="part" id="part-4"><summary><b>4. Make your login</b><span>The first person to sign up is the admin.</span></summary><div class="part-in">
+    <ol><li>Open <code>http://YOUR-PI-IP:2283</code> in your browser.</li><li>Click <strong>Getting Started</strong>. The first person to sign up becomes the admin, so that's you. Follow the steps.</li></ol></div></details>
+    <details class="part" id="part-5"><summary><b>5. Put the app on your phone</b><span>Your phone needs to be on your home Wi-Fi.</span></summary><div class="part-in">
+    <ol><li>Install the Immich app. Immich's guide lists the Apple App Store, Google Play, GitHub Releases, Obtainium and F-Droid.</li><li>Open it and type your server address: <code>http://YOUR-PI-IP:2283</code></li><li>Sign in with the account you made. Your phone has to be on your home Wi-Fi.</li><li>Tap the cloud icon in the top-right corner. That's the backup screen.</li><li>Choose the albums you want to back up.</li><li>Tap <strong>Enable Backup</strong> at the bottom to start.</li></ol>
+    <p>You choose how much to back up and when. As I said, I leave the automatic backup off and upload by hand every couple of weeks.</p></div></details>
+    <details class="part" id="part-6"><summary><b>6. Look after the database copies</b><span>Immich makes these every night. Copy them too.</span></summary><div class="part-in">
+    <p>By default, Immich saves a copy of its database every day at 2am, and keeps the last 14. They go in a folder called <code>backups</code>, inside your <code>Immich</code> folder. Those copies only hold the lists and details, not the photos. You still need to copy the photo files. The <a href="home-backups.html">backups guide</a> covers it.</p></div></details>
+    <aside class="trouble" aria-labelledby="troubleHead"><h2 id="troubleHead">Didn't work? Try this</h2><ul class="trouble-list"><li><span class="tr-p">Immich says <code>manifest unknown</code></span><span class="tr-f">A name in the file points to something that doesn't exist. That bit me on my first try. Download Immich's latest official files again instead of using an old copy.</span></li><li><span class="tr-p">Everything is slow, or the Pi freezes</span><span class="tr-f">Immich needs a lot of memory. Its docs say at least 6GB, and 8GB is better. A Pi with only 4GB can run it with the smart features (the machine learning part) switched off.</span></li><li><span class="tr-p">Immich won't start, and I put symbols in the database password</span><span class="tr-f">The password can only use letters and numbers (A to Z, a to z, 0 to 9). Other characters can confuse Docker.</span></li><li><span class="tr-p">The page won't open right after I click Up</span><span class="tr-f">Give it a few minutes. It starts several parts, and the first start takes a while. Then open <code>http://YOUR-PI-IP:2283</code>. If it still won't, select the file and click <strong>Check</strong>.</span></li><li><span class="tr-p">My phone app can't connect</span><span class="tr-f">Your phone has to be on your home Wi-Fi. Type the whole address, starting with <code>http://</code> and ending in <code>:2283</code>.</span></li></ul></aside>
+    <h2>Where to next</h2>
+    <p>Next, the smart home: <a href="home-assistant.html">Home Assistant: a smart home without the cloud</a>. Or go straight to <a href="home-backups.html">Back up your home server</a>.</p>
+    <h2>The official guides</h2>
+    <ul><li><a href="https://docs.immich.app/install/docker-compose/">Immich: install with Docker Compose</a></li><li><a href="https://docs.immich.app/install/requirements/">Immich: what it needs</a></li><li><a href="https://docs.immich.app/install/post-install/">Immich: after you install</a></li><li><a href="https://docs.immich.app/features/mobile-app/">Immich: mobile app</a></li><li><a href="https://docs.immich.app/administration/backup-and-restore/">Immich: backup and restore</a></li></ul>
+    <p>Checked 26 Oct 2026.</p>
+    <!-- next:start -->
+    <p class="guide-next"><a href="../posts/home-assistant.html">Next step: <span>Home Assistant: a smart home without the cloud</span></a></p>
+    <!-- next:end -->
+  </div>
+</div></article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="../search.html">Search</a><a href="../privacy.html">Privacy</a><a href="../feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/site.js?v=202612201723"></script>
+<script src="../assets/words.js?v=202612201723" defer></script>
+</body>
+</html>

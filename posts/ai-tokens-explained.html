@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI tokens explained, and prompts that save them — Dee's Builds</title>
+<meta name="description" content="What AI tokens are, why long chats use up your limit, and 10 prompt habits that save tokens in Claude, ChatGPT and Gemini.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="../feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="../assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/posts/ai-tokens-explained.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="AI tokens explained, and prompts that save them">
+<meta property="og:description" content="What AI tokens are, why long chats use up your limit, and 10 prompt habits that save tokens in Claude, ChatGPT and Gemini.">
+<meta property="og:url" content="https://deesbuilds.com/posts/ai-tokens-explained.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI tokens explained, and prompts that save them", "description": "What AI tokens are, why long chats use up your limit, and 10 prompt habits that save tokens in Claude, ChatGPT and Gemini.", "image": ["https://deesbuilds.com/assets/share.jpg"], "datePublished": "2026-10-07T09:00:00+10:00", "dateModified": "2026-10-07T09:00:00+10:00", "author": {"@type": "Person", "name": "Dee", "url": "https://deesbuilds.com/about.html"}, "publisher": {"@type": "Organization", "name": "Dee's Builds", "url": "https://deesbuilds.com/"}, "mainEntityOfPage": "https://deesbuilds.com/posts/ai-tokens-explained.html"}</script>
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../index.html">Projects</a>
+      <a href="../guides.html" aria-current="page">How I did it</a>
+      <a href="../about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<article class="wrap"><div class="post-full">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../guides.html">Guides</a><span aria-hidden="true">›</span><a href="../guides/ai.html">AI made simple</a></nav>
+  <div class="guide-top">
+    <h1>AI tokens explained, and 10 prompt habits that save them</h1>
+    <p class="updated">Published 7 Oct 2026</p>
+    <div class="site-pic page-pic" data-art="tokens" role="img" aria-label="Line drawing of a short word cut into three small pieces"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="42" width="40" height="28" rx="4"/><text x="42" y="60" text-anchor="middle" class="lbl mid">to</text><rect x="68" y="42" width="62" height="28" rx="4"/><text x="99" y="60" text-anchor="middle" class="lbl mid">ken</text><rect x="136" y="42" width="42" height="28" rx="4"/><text x="157" y="60" text-anchor="middle" class="lbl mid">s</text><path d="M22 88 H178" class="thin"/><path d="M22 82 V94 M62 82 V94 M68 82 V94 M130 82 V94 M136 82 V94 M178 82 V94" class="thin"/><text x="100" y="112" text-anchor="middle" class="lbl">AI reads pieces</text></g></svg></div>
+  </div>
+  <p class="guide-facts">3-minute read · You need: nothing, just this page. To try the habits, any AI chat tool</p>
+  <div class="post-body">
+    <p>Every AI chat tool (Claude, ChatGPT, Gemini, the lot) runs on <strong><a href="../glossary.html#token">tokens</a></strong>. They're what your usage limit counts, what the paid plans measure, and why a long chat suddenly hits a wall. Once you get how they work, you can do a lot more before you run out.</p>
+
+    <h2>What's a token?</h2>
+    <p>A token is a small chunk of text the AI reads and writes in. Not quite a word, not quite a letter. Short common words are usually one token; longer or rarer words get split into a few. As a rough rule for English, a token is about three-quarters of a word, so 1,000 words is somewhere around 1,300 tokens. Computer code, numbers and other languages usually take more.</p>
+    <p>Two kinds count against you:</p>
+    <ul>
+      <li><strong>Input tokens:</strong> everything the AI reads. Your message, files or screenshots you attach, <em>and the whole conversation so far</em>.</li>
+      <li><strong>Output tokens:</strong> everything it writes back. If you pay for AI by how much you use (the way developers do), these usually cost several times more than input.</li>
+    </ul>
+
+    <h2>The part that caught me out</h2>
+    <p>The AI doesn't remember your chat. Every time you send a message, the <strong>entire conversation gets sent again</strong> so it can read the lot. Message 1 is cheap. Message 40 carries messages 1 to 39 with it. That's why a long chat burns through your limit faster and faster, and why it can get vaguer as it goes: the stuff you said at the start is buried under everything since.</p>
+    <p>The amount it can hold in mind at once is called the <strong><a href="../glossary.html#context-window">context window</a></strong>. Fill it up and the oldest bits get squeezed out or summarised.</p>
+
+    <h2>10 habits that save tokens</h2>
+    <ol>
+      <li><strong>New job, new chat.</strong> Finished one task? Start fresh. Don't drag 50 messages of old history into an unrelated question.</li>
+      <li><strong>Say it all in the first message.</strong> What you want, what it's for, what it should look like. One clear ask beats five rounds of “no, not like that”.</li>
+      <li><strong>Set the length.</strong> “Answer in 5 bullet points” or “one paragraph”. Left alone, AI loves to write essays.</li>
+      <li><strong>Paste the bit that matters.</strong> The 20 lines around the error, not the whole 2,000-line log. The one function, not the whole project.</li>
+      <li><strong>Ask for changes only.</strong> “Show me just the lines that change” instead of “rewrite the whole file”. Big saver for code and long docs.</li>
+      <li><strong>Batch your questions.</strong> Three questions in one message costs less than three messages, because each new message resends the history.</li>
+      <li><strong>Crop your screenshots.</strong> Images and PDFs eat lots of tokens. Crop to the part that matters, or paste the text instead.</li>
+      <li><strong>Use the smaller model for small jobs.</strong> Most tools have a smaller, quicker model. Use it for spelling fixes and quick lookups.</li>
+      <li><strong>Keep saved instructions short.</strong> Custom instructions and project notes get loaded into every chat, so keep them to what actually matters.</li>
+      <li><strong>When a chat goes long, ask for a summary.</strong> “Summarise what we decided in 10 lines”, then paste that into a new chat and carry on fresh.</li>
+    </ol>
+
+    <h2>Before and after</h2>
+    <p>Here's the same request asked two ways. You can copy the style, not the words.</p>
+    <p><strong>Costly:</strong></p>
+    <pre tabindex="0"><code>can you help with my website</code></pre>
+    <p>That starts a long back-and-forth while it works out what you mean.</p>
+    <p><strong>Better:</strong></p>
+    <pre tabindex="0"><code>My static site's footer links break on pages inside /posts/.
+Here's the footer HTML (below). Show only the lines to change,
+then one sentence on why it broke.</code></pre>
+    <p>One message, the right context, a short answer.</p>
+
+    <h2>The rule</h2>
+    <p>Clear ask, only the context it needs, short answers, fresh chat for a new job. Shorter chats also give better answers, not just cheaper ones.</p>
+    <p>Stuck on a word like <a href="../glossary.html#agent">agent</a> or <a href="../glossary.html#api">API</a>? The <a href="../glossary.html">glossary</a> explains them.</p>
+    <!-- next:start -->
+    <p class="guide-next"><a href="../why-linux.html">Next step: <span>Why I use Linux</span></a></p>
+    <!-- next:end -->
+  </div>
+</div></article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="../search.html">Search</a><a href="../privacy.html">Privacy</a><a href="../feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/site.js?v=202612201723"></script>
+<script src="../assets/words.js?v=202612201723" defer></script>
+</body>
+</html>

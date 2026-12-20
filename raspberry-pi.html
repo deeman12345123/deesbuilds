@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Raspberry Pi? Every model, add-ons and cameras — Dee's Builds</title>
+<meta name="description" content="Every current Raspberry Pi and what each one is good for, in plain English, plus the power plugs, cables, add-ons and cameras you'll need.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="/feed.xml">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/raspberry-pi.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="Which Raspberry Pi? Every model, add-ons and cameras">
+<meta property="og:description" content="Every current Raspberry Pi and what each one is good for, in plain English, plus the power plugs, cables, add-ons and cameras you&#x27;ll need.">
+<meta property="og:url" content="https://deesbuilds.com/raspberry-pi.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="index.html">Projects</a>
+      <a href="guides.html" aria-current="page">How I did it</a>
+      <a href="about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<section class="wrap page-head">
+  <div class="guide-top">
+    <h1>Which Raspberry Pi<br>do you <span class="grad">actually need?</span></h1>
+    <p class="updated">Updated 26 Oct 2026</p>
+    <div class="site-pic page-pic hw" data-art="which-pi" role="img" aria-label="Line drawing of two Raspberry Pi boards side by side, a big one and a small one"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="34" width="84" height="56" rx="5"/><circle cx="26" cy="40" r="2"/><circle cx="98" cy="40" r="2"/><circle cx="26" cy="84" r="2"/><circle cx="98" cy="84" r="2"/><rect x="32" y="38" width="52" height="8" rx="1.5" class="s"/><rect x="42" y="54" width="20" height="20" rx="2"/><rect x="47" y="59" width="10" height="10" rx="1.5" class="thin"/><rect x="72" y="56" width="22" height="14" rx="2" class="s"/><text x="62" y="104" text-anchor="middle" class="lbl">Pi 5</text><rect x="118" y="50" width="62" height="28" rx="4"/><circle cx="123" cy="55" r="1.8"/><circle cx="175" cy="55" r="1.8"/><circle cx="123" cy="73" r="1.8"/><circle cx="175" cy="73" r="1.8"/><rect x="131" y="53" width="38" height="6" rx="1" class="s"/><rect x="139" y="62" width="14" height="11" rx="1.5" class="thin"/><text x="149" y="98" text-anchor="middle" class="lbl">Zero</text></g></svg></div>
+  </div>
+  <p class="guide-facts">13-minute read · You need: nothing, just this page</p>
+  <p>Every Pi you can buy, in plain English: what each one's good for, when to skip it, and the plugs, cables and add-ons you'll need. Don't worry about the numbers yet. Each card says who it's for.</p>
+  <p class="newbie" style="margin:-20px 0 30px">Brand new to this? <a href="pi-beginners.html">Start with the beginner's page</a></p>
+</section>
+
+<section class="wrap" aria-labelledby="quickHead">
+  <div class="sec-head"><div><p class="eyebrow">Quick pick</p><h2 id="quickHead">If you want to…</h2></div></div>
+  <div class="table-wrap"><table class="pick-table"><thead><tr><th>You want</th><th>Get this</th></tr></thead><tbody>
+<tr><td>A home server for music, movies and photos</td><td>Raspberry Pi 5 (4GB or 8GB) + an <a href="glossary.html#ssd">SSD</a></td></tr>
+<tr><td>Just an ad blocker for the house (Pi-hole)</td><td>Pi Zero 2 W (or any old Pi)</td></tr>
+<tr><td>A smart home hub (Home Assistant)</td><td>Pi 5 (4GB) or Pi 4 (4GB)</td></tr>
+<tr><td>An everyday computer</td><td>Pi 500+ or Pi 5 (8GB)</td></tr>
+<tr><td>To play old console games</td><td>Pi 5 (4GB or more) with a fan</td></tr>
+<tr><td>To run your 3D printer</td><td>Any Pi 3B+ or newer you have lying around</td></tr>
+<tr><td>Lights, buttons and sensors</td><td>Pico 2 W</td></tr>
+<tr><td>A little camera project</td><td>Pi 5 or Zero 2 W + Camera Module 3</td></tr>
+  </tbody></table></div>
+  <p class="note" style="margin-top:14px">Sizes like 4GB and 8GB are how much memory (<a href="glossary.html#ram">RAM</a>) the Pi has. RAM is its short-term workspace: more lets it do more at once. An SSD is a fast kind of storage drive.</p>
+</section>
+
+<section class="wrap sec" aria-labelledby="modelsHead">
+  <div class="sec-head">
+    <div><p class="eyebrow">The models</p><h2 id="modelsHead">Every Pi, what it's good for</h2></div>
+    <div class="legend"><span><i></i>Current</span><span><i class="hw"></i>Older / budget</span><span><i class="side"></i>Specialist</span></div>
+  </div>
+  <div class="pi-grid">
+    <article class="pi-card">
+      <span class="el " aria-hidden="true"><span class="n">5</span><span class="sym">Pi5</span></span>
+      <div>
+        <h3>Raspberry Pi 5</h3>
+        <p class="pi-line">The all-rounder, and the fastest Pi. It comes with 1GB to 16GB of memory and can use an SSD, a fast kind of storage drive.</p>
+        <p class="pi-label">Good for</p>
+        <ul class="pi-good"><li>A home server for your music, movies and photos</li><li>An everyday computer</li><li>Playing old console games</li><li>Bigger projects that need speed</li></ul>
+        <p class="pi-skip"><b>Skip it if:</b> You just want an ad blocker. It also needs the official power plug and a little fan.</p>
+      </div>
+    </article>
+    <article class="pi-card">
+      <span class="el " aria-hidden="true"><span class="n">5+</span><span class="sym">500+</span></span>
+      <div>
+        <h3>Raspberry Pi 500+</h3>
+        <p class="pi-line">A Pi 5 hidden inside a nice keyboard, with loads of memory and storage built in.</p>
+        <p class="pi-label">Good for</p>
+        <ul class="pi-good"><li>A full computer: plug in a screen and go</li><li>Learning <a href="glossary.html#linux">Linux</a> and coding</li><li>A tidy desk with no fiddly bits</li></ul>
+        <p class="pi-skip"><b>Skip it if:</b> You want something cheap, or a box to hide in a cupboard.</p>
+      </div>
+    </article>
+    <article class="pi-card">
+      <span class="el " aria-hidden="true"><span class="n">50</span><span class="sym">500</span></span>
+      <div>
+        <h3>Raspberry Pi 500</h3>
+        <p class="pi-line">A Pi 5 inside a keyboard. The cheaper version of the 500+.</p>
+        <p class="pi-label">Good for</p>
+        <ul class="pi-good"><li>A computer for the kids</li><li>Learning to code</li><li>A spare computer</li></ul>
+        <p class="pi-skip"><b>Skip it if:</b> You want it fast. It stores everything on a memory card, which is slower.</p>
+      </div>
+    </article>
+    <article class="pi-card">
+      <span class="el hw" aria-hidden="true"><span class="n">4</span><span class="sym">Pi4</span></span>
+      <div>
+        <h3>Raspberry Pi 4</h3>
+        <p class="pi-line">The older model. Still good, and there’s heaps of help online for it.</p>
+        <p class="pi-label">Good for</p>
+        <ul class="pi-good"><li>Home Assistant</li><li>Ad blocker plus a couple of home apps</li><li>Running your 3D printer</li><li>Watching your own movies on the TV</li></ul>
+        <p class="pi-skip"><b>Skip it if:</b> A Pi 5 costs about the same. Then get the Pi 5.</p>
+      </div>
+    </article>
+    <article class="pi-card">
+      <span class="el hw" aria-hidden="true"><span class="n">0</span><span class="sym">Z2W</span></span>
+      <div>
+        <h3>Raspberry Pi Zero 2 W</h3>
+        <p class="pi-line">Tiny, cheap and barely uses any power. Has Wi-Fi but no network cable socket.</p>
+        <p class="pi-label">Good for</p>
+        <ul class="pi-good"><li>Blocking ads for the whole house (Pi-hole)</li><li>A little Wi-Fi camera</li><li>Small gadgets that stay on all the time</li><li>Building a handheld game console</li></ul>
+        <p class="pi-skip"><b>Skip it if:</b> You want a computer to use. It’s far too slow for that.</p>
+      </div>
+    </article>
+    <article class="pi-card">
+      <span class="el side" aria-hidden="true"><span class="n">P</span><span class="sym">Pc2</span></span>
+      <div>
+        <h3>Raspberry Pi Pico 2 / 2 W</h3>
+        <p class="pi-line">Not really a computer. It’s a tiny chip that runs one simple program the second you plug it in.</p>
+        <p class="pi-label">Good for</p>
+        <ul class="pi-good"><li>Lights, buttons, sensors and motors</li><li>Gadgets that run on batteries</li><li>Making your own keyboard or game controller</li></ul>
+        <p class="pi-skip"><b>Skip it if:</b> You want a screen, apps or Linux. It can’t do any of that.</p>
+      </div>
+    </article>
+    <article class="pi-card">
+      <span class="el side" aria-hidden="true"><span class="n">C5</span><span class="sym">CM5</span></span>
+      <div>
+        <h3>Compute Module 5</h3>
+        <p class="pi-line">A Pi 5 squashed onto a small card, made for plugging into other gear.</p>
+        <p class="pi-label">Good for</p>
+        <ul class="pi-good"><li>Building your own gadget or product</li><li>Plugging into special boards (storage boxes, routers)</li><li>Things like shop displays</li></ul>
+        <p class="pi-skip"><b>Skip it if:</b> It’s your first Pi. It won’t work on its own.</p>
+      </div>
+    </article>
+    <article class="pi-card">
+      <span class="el hw" aria-hidden="true"><span class="n">3</span><span class="sym">Pi3</span></span>
+      <div>
+        <h3>Pi 3B+ and Pi 400 (older)</h3>
+        <p class="pi-line">Older models, still around and often cheap second-hand.</p>
+        <p class="pi-label">Good for</p>
+        <ul class="pi-good"><li>Ad blocker or 3D printer helper (Pi 3B+)</li><li>A basic keyboard computer (Pi 400)</li></ul>
+        <p class="pi-skip"><b>Skip it if:</b> You’re paying full price. Only worth it cheap or free.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="accHead">
+  <div class="sec-head"><div><p class="eyebrow">The extras</p><h2 id="accHead">Power, adaptors, HATs and cameras</h2></div></div>
+  <figure class="how-fig hw" data-diagram="pi-ports"><div class="how-pic" role="img" aria-label="Diagram of the Raspberry Pi 5 board seen from above, with its ports labelled. The row of pins (GPIO) runs along the top edge. On the right edge are four USB ports and the network (Ethernet) port. Along the bottom edge are the power port (USB-C) and two micro-HDMI ports for screens. The memory card slot is on the underside at the left end."><svg class="how-art" viewBox="0 0 360 175" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="110" y="40" width="140" height="92" rx="8"/><circle cx="116" cy="46" r="2.6"/><circle cx="244" cy="46" r="2.6"/><circle cx="116" cy="126" r="2.6"/><circle cx="244" cy="126" r="2.6"/><rect x="123" y="44" width="86" height="12" rx="2" class="s"/><path d="M126 47.5 H205" class="dots" stroke-dasharray="0.01 4.2"/><path d="M126 52.5 H205" class="dots" stroke-dasharray="0.01 4.2"/><rect x="145" y="74" width="26" height="26" rx="3"/><rect x="150" y="79" width="16" height="16" rx="1.5" class="thin"/><rect x="182" y="80" width="20" height="14" rx="2" class="s"/><rect x="232" y="44" width="24" height="24" rx="2" class="s"/><rect x="232" y="70" width="24" height="24" rx="2" class="s"/><path d="M232 56 H256 M232 82 H256" class="thin"/><rect x="228" y="98" width="28" height="30" rx="2"/><rect x="234" y="104" width="16" height="14" rx="1.5" class="thin"/><rect x="124" y="126" width="16" height="10" rx="2" class="s"/><rect x="150" y="126" width="13" height="10" rx="2" class="s"/><rect x="170" y="126" width="13" height="10" rx="2" class="s"/><rect x="98" y="64" width="20" height="26" rx="2" class="thin" stroke-dasharray="3 3"/><text x="166" y="22" text-anchor="middle" class="lbl">row of pins (GPIO)</text><path d="M166 27 V44" class="thin"/><path d="M98 77 H92" class="thin"/><text x="88" y="72" text-anchor="end" class="lbl">memory card</text><text x="88" y="84" text-anchor="end" class="lbl">slot</text><text x="88" y="96" text-anchor="end" class="lbl">(underneath)</text><path d="M260 46 H264 V92 H260 M264 69 H270" class="thin"/><text x="274" y="66" class="lbl">4 USB</text><text x="274" y="78" class="lbl">ports</text><path d="M256 113 H266" class="thin"/><text x="270" y="110" class="lbl">network</text><text x="270" y="122" class="lbl">(Ethernet)</text><path d="M132 136 V150" class="thin"/><text x="136" y="164" text-anchor="end" class="lbl">power (USB-C)</text><path d="M156 136 V142 H176 V136 M166 142 V150" class="thin"/><text x="150" y="164" class="lbl">2 micro-HDMI (screens)</text></g></svg></div><figcaption>The Pi 5 from above: where everything plugs in.</figcaption></figure>
+  <div class="acc-grid">
+    <article class="acc"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M128-32c17.7 0 32 14.3 32 32l0 96 128 0 0-96c0-17.7 14.3-32 32-32s32 14.3 32 32l0 96 64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l0 64c0 95.1-69.2 174.1-160 189.3l0 66.7c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-66.7C101.2 398.1 32 319.1 32 224l0-64c-17.7 0-32-14.3-32-32S14.3 96 32 96l64 0 0-96c0-17.7 14.3-32 32-32z"/></svg><h3>Power</h3><ul><li><b>Pi 5 needs a strong plug</b>: the official 27W one (W is watts, a measure of power). A phone charger usually isn’t strong enough, and you’ll get low-power warnings.</li><li>Pi 4 uses a smaller 15W USB-C plug.</li><li><b>PoE+ HAT</b>: lets the Pi get its power through the network cable (that’s what PoE means), so you only need one cable. Needs a special network box that sends power.</li></ul></article>
+    <article class="acc"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M64 32C28.7 32 0 60.7 0 96L0 352c0 35.3 28.7 64 64 64l144 0-16 48-72 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l272 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-72 0-16-48 144 0c35.3 0 64-28.7 64-64l0-256c0-35.3-28.7-64-64-64L64 32zM96 96l320 0c17.7 0 32 14.3 32 32l0 160c0 17.7-14.3 32-32 32L96 320c-17.7 0-32-14.3-32-32l0-160c0-17.7 14.3-32 32-32z"/></svg><h3>Screens and adaptors</h3><ul><li><b>Pi 4, Pi 5 and Pi 500</b> have tiny <b>micro-HDMI</b> sockets. Your normal TV cable won’t fit, so you need a micro-HDMI to HDMI cable.</li><li><b>Pi Zero</b> uses <b>mini-HDMI</b>, a different size again, so it needs its own adaptor.</li><li><b>Touch Display 2</b>: a touchscreen that plugs straight in. Great as a smart home control panel.</li></ul></article>
+    <article class="acc"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M64 32C28.7 32 0 60.7 0 96L0 260.1C18.1 247.4 40.2 240 64 240l320 0c23.8 0 45.9 7.4 64 20.1L448 96c0-35.3-28.7-64-64-64L64 32zM448 352c0-35.3-28.7-64-64-64L64 288c-35.3 0-64 28.7-64 64l0 64c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-64zM224 384a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm128-32a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg><h3>Storage</h3><ul><li><b>Memory card (microSD):</b> where the Pi keeps everything. Buy a good brand; cheap ones die early.</li><li><b>SSD drive (Pi 5):</b> a fast kind of storage drive with no moving parts. Add the <b>M.2 HAT+</b> board and a small SSD. Much faster and tougher than a memory card. Best upgrade you can make.</li><li><b>USB SSD:</b> just plug it into a USB port. Works on any Pi.</li></ul></article>
+    <article class="acc"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M160 144c0-79.5 64.5-144 144-144 8.8 0 16 7.2 16 16l0 152.2c15-5.3 31.2-8.2 48-8.2 79.5 0 144 64.5 144 144 0 8.8-7.2 16-16 16l-152.2 0c5.3 15 8.2 31.2 8.2 48 0 79.5-64.5 144-144 144-8.8 0-16-7.2-16-16l0-152.2c-15 5.3-31.2 8.2-48 8.2-79.5 0-144-64.5-144-144 0-8.8 7.2-16 16-16l152.2 0c-5.3-15-8.2-31.2-8.2-48zm96 144a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></svg><h3>Cooling and cases</h3><ul><li><b>Pi 5 gets hot.</b> Get the little <b>Active Cooler</b> fan or a case with a fan, or it slows itself down.</li><li>If you add boards on top (<a href="glossary.html#hat">HATs</a>), get a taller case so they fit.</li><li>Pi 5 has a built-in clock. Add the tiny <b>clock battery</b> if you want it to keep the time while it’s unplugged.</li></ul></article>
+    <article class="acc"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M232.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L13.9 149.8C5.4 145.8 0 137.3 0 128s5.4-17.9 13.9-21.8L232.5 5.2zM48.1 218.4l164.3 75.9c27.7 12.8 59.6 12.8 87.3 0l164.3-75.9 34.1 15.8c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L13.9 277.8C5.4 273.8 0 265.3 0 256s5.4-17.9 13.9-21.8l34.1-15.8zM13.9 362.2l34.1-15.8 164.3 75.9c27.7 12.8 59.6 12.8 87.3 0l164.3-75.9 34.1 15.8c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L13.9 405.8C5.4 401.8 0 393.3 0 384s5.4-17.9 13.9-21.8z"/></svg><h3>HATs (add-on boards)</h3><ul><li>A <a href="glossary.html#hat"><b>HAT</b></a> is an add-on board that sits on top of the Pi, on the row of pins, and gives it a new skill.</li><li><b>M.2 HAT+</b>: adds an SSD drive. <b>AI HAT+ 2</b>: lets the Pi run AI itself, no internet needed. <b>PoE+ HAT</b>: power through the network cable.</li><li><b>Sense HAT</b>: temperature sensors and a grid of lights. <b>DAC Pro</b>: much better sound. <b>Build HAT</b>: drive LEGO motors.</li></ul></article>
+    <article class="acc"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M149.1 64.8L138.7 96 64 96C28.7 96 0 124.7 0 160L0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-256c0-35.3-28.7-64-64-64l-74.7 0-10.4-31.2C356.4 45.2 338.1 32 317.4 32L194.6 32c-20.7 0-39 13.2-45.5 32.8zM256 192a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"/></svg><h3>Cameras</h3><ul><li><b>Camera Module 3:</b> the everyday camera. Focuses itself. There are wide-angle and night-vision versions too.</li><li><b>HQ Camera:</b> swap lenses like a proper camera. <b>Global Shutter:</b> for filming fast-moving things. <b>AI Camera:</b> can spot people and objects by itself.</li><li><b>Watch out:</b> Pi 5 and the Zero have a <b>smaller camera socket</b>, so check you get the right ribbon cable for your Pi.</li></ul></article>
+  </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="shopHead">
+  <div class="sec-head"><div><p class="eyebrow">Shopping list</p><h2 id="shopHead">The best Pi gear, and what it’s for</h2></div></div>
+  <p class="shop-note">My picks from <a href="https://core-electronics.com.au/raspberry-pi.html">Core Electronics</a>, an Aussie shop in Newcastle. Prices are in Aussie dollars and were checked on 7 Oct 2026. They change a lot, so check before you buy. Not sponsored, no kickbacks.</p>
+  <div class="shop-group shop-must">
+    <h3>Must-haves <span>Get these with your Pi, or it won’t run well.</span></h3>
+    <div class="shop-grid">
+      <article class="shop">
+        <div class="shop-pic" data-art="kit" role="img" aria-label="Line drawing of the Raspberry Pi 5 board"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(6 -1)"><rect x="26" y="22" width="120" height="79" rx="6"/><circle cx="33" cy="29" r="2.4"/><circle cx="115" cy="29" r="2.4"/><circle cx="33" cy="94" r="2.4"/><circle cx="115" cy="94" r="2.4"/><rect x="38" y="25" width="72" height="11" rx="1.5" class="s"/><path d="M43 28.5 H105" class="dots" stroke-dasharray="0.01 5"/><path d="M43 33 H105" class="dots" stroke-dasharray="0.01 5"/><rect x="62" y="48" width="28" height="28" rx="2"/><rect x="68" y="54" width="16" height="16" rx="1.5" class="thin"/><rect x="102" y="54" width="20" height="16" rx="2" class="s"/><rect x="136" y="28" width="26" height="19" rx="2" class="s"/><rect x="136" y="51" width="26" height="19" rx="2" class="s"/><rect x="136" y="74" width="26" height="21" rx="2" class="s"/><rect x="38" y="96" width="16" height="9" rx="2" class="s"/><rect x="62" y="96" width="16" height="9" rx="2" class="s"/><rect x="84" y="96" width="16" height="9" rx="2" class="s"/><text x="100" y="90" class="lbl">Pi 5</text></g></g></svg></div>
+        <div class="shop-top"><span class="shop-tag">Easiest option</span><span class="shop-price">$389</span></div>
+        <h4>Raspberry Pi 5 8GB Starter Kit</h4>
+        <p><b>What it is:</b> The Pi 5 plus everything in one box: case, plug, two screen cables, a 64GB memory card with the system already on it, and little heatsinks (small metal pieces that keep it cool).</p>
+        <p><b>What you’d use it for:</b> Opening the box, plugging into a TV, and you’re going. No guessing which bits you need.</p>
+        <p class="shop-tip"><b>Do you need it?</b> Yes, if you want the easiest start. For a home server, the cheaper 4GB kit on the <a href="pi-gear.html#shop-kit">shopping list</a> does the job.</p>
+        <a class="shop-go" href="https://core-electronics.com.au/raspberry-pi-5-8gb-starter-bundle.html">See it at Core Electronics</a>
+      </article>
+      <article class="shop">
+        <div class="shop-pic" data-art="psu" role="img" aria-label="Line drawing of a power supply plug with a USB-C cable"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-6 5.5)"><rect x="30" y="34" width="46" height="58" rx="10"/><path d="M44 34 V22 M62 34 V22"/><path d="M76 63 C106 63 106 37 136 37 H154"/><rect x="154" y="31" width="20" height="12" rx="4"/><path d="M174 37 H182"/><path d="M55 56 l-4 10 h8 l-4 10" class="thin"/></g></g></svg></div>
+        <div class="shop-top"><span class="shop-price">$21</span></div>
+        <h4>Raspberry Pi 5 Power Supply (27W)</h4>
+        <p><b>What it is:</b> The official power plug for the Pi 5. It’s stronger than a phone charger.</p>
+        <p><b>What you’d use it for:</b> Stopping random crashes and “low power” warnings, especially with USB drives plugged in.</p>
+        <p class="shop-tip"><b>Do you need it?</b> Yes, if you bought the board on its own. The starter kit has one.</p>
+        <a class="shop-go" href="https://core-electronics.com.au/raspberry-pi-5-power-supply-usb-c-pd-27w-white.html">See it at Core Electronics</a>
+      </article>
+      <article class="shop">
+        <div class="shop-pic" data-art="cooler" role="img" aria-label="Line drawing of the Pi 5 Active Cooler, a heatsink with a small fan"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-8 -0.5)"><rect x="40" y="26" width="98" height="74" rx="7"/><circle cx="89" cy="63" r="27"/><circle cx="89" cy="63" r="3"/><path d="M89 59 C98 57 104.0 50.5 92 40" class="thin" transform="rotate(0 89 63)"/><path d="M89 59 C98 57 104.0 50.5 92 40" class="thin" transform="rotate(72 89 63)"/><path d="M89 59 C98 57 104.0 50.5 92 40" class="thin" transform="rotate(144 89 63)"/><path d="M89 59 C98 57 104.0 50.5 92 40" class="thin" transform="rotate(216 89 63)"/><path d="M89 59 C98 57 104.0 50.5 92 40" class="thin" transform="rotate(288 89 63)"/><circle cx="50" cy="36" r="3.5" class="s"/><circle cx="50" cy="90" r="3.5" class="s"/><path d="M138 63 C154 63 150 76 160 76"/><rect x="160" y="70" width="16" height="12" rx="2" class="s"/></g></g></svg></div>
+        <div class="shop-top"><span class="shop-price">$9</span></div>
+        <h4>Raspberry Pi 5 Active Cooler</h4>
+        <p><b>What it is:</b> A small fan and metal heatsink that clips onto the Pi 5.</p>
+        <p><b>What you’d use it for:</b> Keeping it running at full speed. Without cooling, a hot Pi 5 slows itself down.</p>
+        <p class="shop-tip"><b>Do you need it?</b> Yes. It’s only $9.</p>
+        <a class="shop-go" href="https://core-electronics.com.au/raspberry-pi-5-active-cooler.html">See it at Core Electronics</a>
+      </article>
+      <article class="shop">
+        <div class="shop-pic" data-art="case" role="img" aria-label="Line drawing of the Pi 5 case seen from above, with its fan and vents"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 -0.5)"><rect x="36" y="24" width="128" height="78" rx="14"/><rect x="44" y="32" width="112" height="62" rx="9" class="thin"/><circle cx="100" cy="63" r="21"/><circle cx="100" cy="63" r="3"/><path d="M100 59 C109 57 111.4 53.5 103 46" class="thin" transform="rotate(0 100 63)"/><path d="M100 59 C109 57 111.4 53.5 103 46" class="thin" transform="rotate(72 100 63)"/><path d="M100 59 C109 57 111.4 53.5 103 46" class="thin" transform="rotate(144 100 63)"/><path d="M100 59 C109 57 111.4 53.5 103 46" class="thin" transform="rotate(216 100 63)"/><path d="M100 59 C109 57 111.4 53.5 103 46" class="thin" transform="rotate(288 100 63)"/><path d="M56 50 V76" class="thin"/><path d="M63 50 V76" class="thin"/><path d="M70 50 V76" class="thin"/><path d="M130 50 V76" class="thin"/><path d="M137 50 V76" class="thin"/><path d="M144 50 V76" class="thin"/></g></g></svg></div>
+        <div class="shop-top"><span class="shop-price">$18</span></div>
+        <h4>Raspberry Pi 5 Case (Official)</h4>
+        <p><b>What it is:</b> A plastic case with a small fan built in.</p>
+        <p><b>What you’d use it for:</b> Protecting the board from dust and fingers. The fan is fine for light jobs.</p>
+        <p class="shop-tip"><b>Do you need it?</b> Yes, if the board came on its own. The starter kit has a case.</p>
+        <a class="shop-go" href="https://core-electronics.com.au/raspberry-pi-5-case-black-grey-official.html">See it at Core Electronics</a>
+      </article>
+      <article class="shop">
+        <div class="shop-pic" data-art="hdmi" role="img" aria-label="Line drawing of a micro-HDMI to HDMI cable"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(8.5 -13)"><path d="M20 40 H56 V66 H28 L20 58 Z"/><path d="M27 48 H49" class="thin"/><rect x="56" y="46" width="10" height="14" rx="2" class="s"/><path d="M66 53 C96 53 84 84 116 84 H124"/><rect x="124" y="78" width="8" height="12" rx="2" class="s"/><path d="M132 76 H154 L160 82 V86 L154 92 H132 Z"/><path d="M138 84 H152" class="thin"/><text x="24" y="82" class="lbl">HDMI</text><text x="132" y="108" class="lbl">micro</text></g></g></svg></div>
+        <div class="shop-top"><span class="shop-price">$7</span></div>
+        <h4>Micro-HDMI to HDMI Cable</h4>
+        <p><b>What it is:</b> The Pi 4 and 5 have tiny screen sockets. This cable has the tiny plug on one end and a normal one on the other.</p>
+        <p><b>What you’d use it for:</b> Plugging your Pi into any TV or monitor.</p>
+        <p class="shop-tip"><b>Do you need it?</b> Yes, if you want a screen and your Pi came without cables. The starter kits include two.</p>
+        <a class="shop-go" href="https://core-electronics.com.au/raspberry-pi-micro-hdmi-to-standard-hdmi-1m-cable.html">See it at Core Electronics</a>
+      </article>
+      <article class="shop">
+        <div class="shop-pic" data-art="sd" role="img" aria-label="Line drawing of a microSD card"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 -0.5)"><path d="M74 22 H116 L130 36 V100 a4 4 0 0 1 -4 4 H74 a4 4 0 0 1 -4 -4 V26 a4 4 0 0 1 4 -4 Z"/><rect x="76" y="28" width="5" height="15" rx="1" class="s"/><rect x="84" y="28" width="5" height="15" rx="1" class="s"/><rect x="92" y="28" width="5" height="15" rx="1" class="s"/><rect x="100" y="28" width="5" height="15" rx="1" class="s"/><rect x="108" y="28" width="5" height="15" rx="1" class="s"/><text x="100" y="78" text-anchor="middle" class="lbl big">A2</text><text x="100" y="94" text-anchor="middle" class="lbl">32GB</text></g></g></svg></div>
+        <div class="shop-top"><span class="shop-price">$32</span></div>
+        <h4>Official 32GB microSD Card (A2)</h4>
+        <p><b>What it is:</b> The memory card the Pi starts from and keeps everything on.</p>
+        <p><b>What you’d use it for:</b> A quick, reliable start. Want it ready to go? The 64GB card with the system already loaded is about $52.</p>
+        <p class="shop-tip"><b>Do you need it?</b> Yes, unless your kit already has a card.</p>
+        <a class="shop-go" href="https://core-electronics.com.au/raspberry-pi-a2-class-sd-card-32gb.html">See it at Core Electronics</a>
+      </article>
+    </div>
+  </div>
+  <div class="shop-group shop-up">
+    <h3>Best upgrades <span>Once it’s running, these make it faster, tidier and tougher.</span></h3>
+    <div class="shop-grid">
+      <article class="shop">
+        <div class="shop-pic" data-art="m2" role="img" aria-label="Line drawing of the M.2 HAT+ board with its empty SSD slot"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(14 1)"><rect x="26" y="22" width="120" height="79" rx="6"/><circle cx="33" cy="29" r="2.4"/><circle cx="115" cy="29" r="2.4"/><circle cx="33" cy="94" r="2.4"/><circle cx="115" cy="94" r="2.4"/><rect x="38" y="25" width="72" height="11" rx="1.5" class="s"/><path d="M43 28.5 H105" class="dots" stroke-dasharray="0.01 5"/><path d="M43 33 H105" class="dots" stroke-dasharray="0.01 5"/><rect x="33" y="50" width="12" height="28" rx="2" class="s"/><rect x="98" y="85" width="26" height="8" rx="1.5" class="s"/><path d="M104 93 v7 M118 93 v7" class="thin"/><rect x="48" y="52" width="76" height="24" rx="3" class="thin" stroke-dasharray="4 4"/><circle cx="128" cy="64" r="3.5"/><text x="52" y="47" class="lbl">M.2</text></g></g></svg></div>
+        <div class="shop-top"><span class="shop-tag">Best upgrade</span><span class="shop-price">$21</span></div>
+        <h4>Raspberry Pi 5 M.2 HAT+</h4>
+        <p><b>What it is:</b> A <a href="glossary.html#hat">HAT</a> (an add-on board) that sits on the Pi 5 and holds a small SSD, a fast kind of storage drive. It takes sizes 2230 or 2242.</p>
+        <p><b>What you’d use it for:</b> Running the Pi from an SSD instead of a memory card. It’s much faster, and it won’t wear out like cards do. The SSD is extra: the official 256GB one is about $95 (it was out of stock when I checked).</p>
+        <p class="shop-tip"><b>Do you need it?</b> Not on day one, but it’s the best upgrade you can make.</p>
+        <a class="shop-go" href="https://core-electronics.com.au/raspberry-pi-m2-hat.html">See it at Core Electronics</a>
+      </article>
+      <article class="shop">
+        <div class="shop-pic" data-art="argon" role="img" aria-label="Line drawing of the Argon ONE V3 case seen from above, with its slotted lid and power button"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 -1.5)"><rect x="30" y="28" width="140" height="72" rx="9"/><path d="M44 40 H112" class="thin"/><path d="M44 48 H112" class="thin"/><path d="M44 56 H112" class="thin"/><path d="M44 64 H112" class="thin"/><path d="M44 72 H112" class="thin"/><path d="M44 80 H112" class="thin"/><circle cx="142" cy="44" r="8"/><circle cx="142" cy="44" r="2.5"/><rect x="44" y="88" width="18" height="6" rx="2" class="s"/><rect x="68" y="88" width="18" height="6" rx="2" class="s"/><rect x="92" y="88" width="18" height="6" rx="2" class="s"/><text x="136" y="82" class="lbl">V3</text></g></g></svg></div>
+        <div class="shop-top"><span class="shop-price">$50</span></div>
+        <h4>Argon ONE V3 Case</h4>
+        <p><b>What it is:</b> A metal case with a quiet fan, a power button and two full-size HDMI sockets.</p>
+        <p><b>What you’d use it for:</b> Turning the Pi into a tidy little computer that uses normal HDMI cables. There’s an add-on base for an SSD too.</p>
+        <p class="shop-tip"><b>Do you need it?</b> No. It’s a nicer case, not a must-have.</p>
+        <a class="shop-go" href="https://core-electronics.com.au/argon-one-v3-case-for-raspberry-pi-5.html">See it at Core Electronics</a>
+      </article>
+      <article class="shop">
+        <div class="shop-pic" data-art="rtc" role="img" aria-label="Line drawing of a small clock battery with a two-wire plug"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-2 -0.5)"><circle cx="70" cy="63" r="32"/><circle cx="70" cy="63" r="24" class="thin"/><path d="M70 55 V71 M62 63 H78" class="thin"/><rect x="100" y="58" width="6" height="10" rx="1" class="s"/><path d="M106 60 C126 60 122 53 144 53"/><path d="M106 66 C126 66 122 73 144 73"/><rect x="144" y="46" width="22" height="34" rx="3"/><circle cx="155" cy="56" r="2"/><circle cx="155" cy="70" r="2"/></g></g></svg></div>
+        <div class="shop-top"><span class="shop-price">$9</span></div>
+        <h4>Raspberry Pi 5 RTC Battery</h4>
+        <p><b>What it is:</b> A tiny battery that keeps the Pi 5’s built-in clock ticking while it’s unplugged.</p>
+        <p><b>What you’d use it for:</b> Making sure it always knows the right time, even with no internet. It can also wake itself up on a schedule.</p>
+        <p class="shop-tip"><b>Do you need it?</b> Not for most beginners.</p>
+        <a class="shop-go" href="https://core-electronics.com.au/raspberry-pi-5-rtc-battery.html">See it at Core Electronics</a>
+      </article>
+      <article class="shop">
+        <div class="shop-pic" data-art="hub" role="img" aria-label="Line drawing of a four-port USB hub with its cable"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(5 -5)"><rect x="58" y="38" width="114" height="38" rx="10"/><rect x="70" y="51" width="17" height="12" rx="2" class="s"/><path d="M72 57 H83" class="thin"/><rect x="94" y="51" width="17" height="12" rx="2" class="s"/><path d="M96 57 H107" class="thin"/><rect x="118" y="51" width="17" height="12" rx="2" class="s"/><path d="M120 57 H131" class="thin"/><rect x="142" y="51" width="17" height="12" rx="2" class="s"/><path d="M144 57 H155" class="thin"/><path d="M58 57 C46 57 48 80 36 80"/><rect x="18" y="74" width="18" height="12" rx="2"/><path d="M23 80 H31" class="thin"/><text x="115" y="94" text-anchor="middle" class="lbl">USB 3.0</text></g></g></svg></div>
+        <div class="shop-top"><span class="shop-price">$21</span></div>
+        <h4>Raspberry Pi USB 3.0 Hub</h4>
+        <p><b>What it is:</b> Turns one USB port into four.</p>
+        <p><b>What you’d use it for:</b> Plugging in more drives, a keyboard and mouse, or a game controller.</p>
+        <p class="shop-tip"><b>Do you need it?</b> Only if you run out of USB ports.</p>
+        <a class="shop-go" href="https://core-electronics.com.au/raspberry-pi-usb-3-0-hub.html">See it at Core Electronics</a>
+      </article>
+      <article class="shop">
+        <div class="shop-pic" data-art="poe" role="img" aria-label="Line drawing of a PoE HAT board with a small fan"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(14 1)"><rect x="26" y="22" width="120" height="79" rx="6"/><circle cx="33" cy="29" r="2.4"/><circle cx="115" cy="29" r="2.4"/><circle cx="33" cy="94" r="2.4"/><circle cx="115" cy="94" r="2.4"/><rect x="38" y="25" width="72" height="11" rx="1.5" class="s"/><path d="M43 28.5 H105" class="dots" stroke-dasharray="0.01 5"/><path d="M43 33 H105" class="dots" stroke-dasharray="0.01 5"/><rect x="52" y="48" width="42" height="32" rx="3"/><path d="M58 55 H88" class="thin"/><path d="M58 62 H88" class="thin"/><path d="M58 69 H88" class="thin"/><circle cx="122" cy="64" r="17"/><circle cx="122" cy="64" r="3"/><path d="M122 60 C131 58 131.0 56.5 125 51" class="thin" transform="rotate(0 122 64)"/><path d="M122 60 C131 58 131.0 56.5 125 51" class="thin" transform="rotate(72 122 64)"/><path d="M122 60 C131 58 131.0 56.5 125 51" class="thin" transform="rotate(144 122 64)"/><path d="M122 60 C131 58 131.0 56.5 125 51" class="thin" transform="rotate(216 122 64)"/><path d="M122 60 C131 58 131.0 56.5 125 51" class="thin" transform="rotate(288 122 64)"/><rect x="100" y="85" width="22" height="8" rx="1.5" class="s"/><text x="40" y="92" class="lbl">PoE</text></g></g></svg></div>
+        <div class="shop-top"><span class="shop-price">$26</span></div>
+        <h4>PoE HAT (G) for Raspberry Pi 5</h4>
+        <p><b>What it is:</b> Lets the Pi get its power through the network cable, so you only need one cable. (PoE means “power over Ethernet”.)</p>
+        <p><b>What you’d use it for:</b> Putting the Pi somewhere with no power point nearby. You need a network box (switch) that sends power.</p>
+        <p class="shop-tip"><b>Do you need it?</b> Not for most beginners. <b>Watch out:</b> the official PoE+ HAT only fits the Pi 3B+ and Pi 4, not the Pi 5.</p>
+        <a class="shop-go" href="https://core-electronics.com.au/power-over-ethernet-hat-g-raspberry-pi-5-5v-5a.html">See it at Core Electronics</a>
+      </article>
+    </div>
+  </div>
+  <div class="shop-group shop-fun">
+    <h3>Fun projects <span>Cameras, screens and AI.</span></h3>
+    <div class="shop-grid">
+      <article class="shop">
+        <div class="shop-pic" data-art="cam" role="img" aria-label="Line drawing of the Camera Module 3 board with its ribbon cable"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1 -0.5)"><rect x="30" y="30" width="66" height="66" rx="6"/><circle cx="63" cy="63" r="22"/><circle cx="63" cy="63" r="14" class="thin"/><circle cx="63" cy="63" r="6"/><circle cx="38" cy="38" r="2.4"/><circle cx="88" cy="38" r="2.4"/><circle cx="38" cy="88" r="2.4"/><circle cx="88" cy="88" r="2.4"/><rect x="96" y="55" width="8" height="16" rx="1.5" class="s"/><rect x="104" y="51" width="64" height="24" rx="2"/><path d="M158 56 V70" class="thin"/><path d="M161 56 V70" class="thin"/><path d="M164 56 V70" class="thin"/></g></g></svg></div>
+        <div class="shop-top"><span class="shop-price">$49</span></div>
+        <h4>Camera Module 3</h4>
+        <p><b>What it is:</b> The official 12MP camera (12 megapixels, so a sharp picture). It focuses itself, like a phone camera.</p>
+        <p><b>What you’d use it for:</b> A bird-feeder cam, a time-lapse of plants growing, or a home security camera. A Pi 5 needs the smaller camera cable.</p>
+        <p class="shop-tip"><b>Do you need it?</b> Only if you want a camera project.</p>
+        <a class="shop-go" href="https://core-electronics.com.au/raspberry-pi-camera-3.html">See it at Core Electronics</a>
+      </article>
+      <article class="shop">
+        <div class="shop-pic" data-art="aicam" role="img" aria-label="Line drawing of the AI Camera board with its ribbon cable"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1 -4)"><rect x="30" y="30" width="66" height="66" rx="6"/><rect x="42" y="42" width="42" height="42" rx="8"/><circle cx="63" cy="63" r="15"/><circle cx="63" cy="63" r="6" class="thin"/><rect x="96" y="55" width="8" height="16" rx="1.5" class="s"/><rect x="104" y="51" width="64" height="24" rx="2"/><path d="M158 56 V70" class="thin"/><path d="M161 56 V70" class="thin"/><path d="M164 56 V70" class="thin"/><text x="136" y="98" text-anchor="middle" class="lbl big">AI</text></g></g></svg></div>
+        <div class="shop-top"><span class="shop-price">$124</span></div>
+        <h4>Raspberry Pi AI Camera</h4>
+        <p><b>What it is:</b> A camera with its own little brain. It can spot people, pets and objects all by itself.</p>
+        <p><b>What you’d use it for:</b> Getting a ping when someone’s at the gate, counting cars going past, or catching the dog on the couch. Works on any Pi with a camera socket.</p>
+        <p class="shop-tip"><b>Do you need it?</b> Not as a first buy. It’s for camera projects with smart tricks.</p>
+        <a class="shop-go" href="https://core-electronics.com.au/raspberry-pi-ai-camera-12mp-sony-imx500.html">See it at Core Electronics</a>
+      </article>
+      <article class="shop">
+        <div class="shop-pic" data-art="aihat" role="img" aria-label="Line drawing of the AI HAT+ board with its AI chip"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(14 1)"><rect x="26" y="22" width="120" height="79" rx="6"/><circle cx="33" cy="29" r="2.4"/><circle cx="115" cy="29" r="2.4"/><circle cx="33" cy="94" r="2.4"/><circle cx="115" cy="94" r="2.4"/><rect x="38" y="25" width="72" height="11" rx="1.5" class="s"/><path d="M43 28.5 H105" class="dots" stroke-dasharray="0.01 5"/><path d="M43 33 H105" class="dots" stroke-dasharray="0.01 5"/><rect x="66" y="44" width="38" height="36" rx="3"/><path d="M73 49 V75" class="thin"/><path d="M80 49 V75" class="thin"/><path d="M87 49 V75" class="thin"/><path d="M94 49 V75" class="thin"/><path d="M101 49 V75" class="thin"/><rect x="114" y="52" width="14" height="12" rx="2" class="s"/><rect x="100" y="90" width="26" height="8" rx="1.5" class="s"/><text x="40" y="92" class="lbl">AI HAT+</text></g></g></svg></div>
+        <div class="shop-top"><span class="shop-price">$289</span></div>
+        <h4>Raspberry Pi AI HAT+ 2</h4>
+        <p><b>What it is:</b> An add-on board for the Pi 5 that runs AI on the Pi itself, with no internet.</p>
+        <p><b>What you’d use it for:</b> Running a small private chatbot, or smart camera tricks, entirely at home. These small AIs aren’t as clever as ChatGPT or Claude. Limit one per customer.</p>
+        <p class="shop-tip"><b>Do you need it?</b> No, not as a beginner. Skip it until the basics work.</p>
+        <a class="shop-go" href="https://core-electronics.com.au/raspberry-pi-ai-hat-plus-2.html">See it at Core Electronics</a>
+      </article>
+      <article class="shop">
+        <div class="shop-pic" data-art="screen" role="img" aria-label="Line drawing of the Touch Display 2 screen"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 -1.5)"><rect x="34" y="22" width="132" height="84" rx="8"/><rect x="44" y="32" width="112" height="64" rx="3" class="thin"/><rect x="54" y="42" width="34" height="16" rx="3" class="s"/><rect x="94" y="42" width="34" height="16" rx="3" class="s"/><rect x="54" y="66" width="34" height="16" rx="3" class="s"/><circle cx="122" cy="74" r="10" class="thin"/><circle cx="122" cy="74" r="3"/></g></g></svg></div>
+        <div class="shop-top"><span class="shop-price">$106</span></div>
+        <h4>Touch Display 2 (7")</h4>
+        <p><b>What it is:</b> An official touchscreen that plugs straight into the Pi. Also comes in 5" (about $79) and 10.1" (about $138).</p>
+        <p><b>What you’d use it for:</b> A smart home control panel on the wall, a kitchen dashboard, or a digital photo frame.</p>
+        <p class="shop-tip"><b>Do you need it?</b> Only if you want a wall panel or dashboard.</p>
+        <a class="shop-go" href="https://core-electronics.com.au/raspberry-pi-touch-display-2.html">See it at Core Electronics</a>
+      </article>
+      <article class="shop">
+        <div class="shop-pic" data-art="pico" role="img" aria-label="Line drawing of the Raspberry Pi Pico 2 W board"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(4 -1.5)"><rect x="25" y="34" width="150" height="60" rx="5"/><rect x="17" y="53" width="15" height="22" rx="2" class="s"/><rect x="38" y="56" width="9" height="9" rx="2" class="s"/><rect x="88" y="51" width="24" height="24" rx="3"/><rect x="94" y="57" width="12" height="12" rx="1.5" class="thin"/><rect x="121" y="56" width="11" height="14" rx="2" class="s"/><rect x="138" y="50" width="17" height="24" rx="2" class="s"/><path d="M159 52 h7 v7 h-7 v7 h7 v7" class="thin"/><circle cx="92" cy="82" r="1.6"/><circle cx="100" cy="82" r="1.6"/><circle cx="108" cy="82" r="1.6"/><path d="M33 39 H168" class="dots" stroke-dasharray="0.01 7.1"/><path d="M33 89 H168" class="dots" stroke-dasharray="0.01 7.1"/></g></g></svg></div>
+        <div class="shop-top"><span class="shop-price">$12</span></div>
+        <h4>Raspberry Pi Pico 2 W</h4>
+        <p><b>What it is:</b> A tiny, cheap chip board with Wi-Fi. It isn’t a full computer: it runs one simple program and uses almost no power.</p>
+        <p><b>What you’d use it for:</b> A room temperature sensor, a “water the plants” alert, or blinking lights.</p>
+        <p class="shop-tip"><b>Do you need it?</b> Only if you want to learn coding with real parts. It’s the cheapest way to start.</p>
+        <a class="shop-go" href="https://core-electronics.com.au/raspberry-pi-pico-2-w-wireless.html">See it at Core Electronics</a>
+      </article>
+    </div>
+  </div>
+<p class="shop-credit">The pictures are simple drawings made for this site, not photos of the exact products. Raspberry Pi doesn't endorse this site.</p>
+</section>
+
+<section class="wrap sec" aria-labelledby="buyHead">
+  <div class="sec-head"><div><p class="eyebrow">Before you buy</p><h2 id="buyHead">Things I wish I'd known</h2></div></div>
+  <div class="post-full" style="margin:0;max-width:none;padding:30px 34px">
+    <div class="post-body">
+      <ul>
+        <li><strong>Prices went up in 2026.</strong> The more memory, the bigger the jump. Check prices at an Aussie shop like Core Electronics before you buy.</li>
+        <li><strong>Don't buy the biggest one.</strong> 4GB of memory is plenty for a home server. Only go 8GB+ if you'll use it as a computer.</li>
+        <li><strong>Budget for the extras.</strong> The plug, memory card, fan, case and cables can cost as much as the Pi itself.</li>
+        <li><strong>Old Pis still have a job.</strong> That Pi 3 in the drawer makes a great ad blocker.</li>
+        <li><strong>See what it costs to run</strong> with the <a href="tools/power-cost.html">home server running cost calculator</a>, and see what my Pi 5 runs in <a href="lab.html">The Lab</a>.</li>
+      </ul>
+      <p class="post-date">Last checked: Oct 2026 · Sources: <a href="https://www.raspberrypi.com/products/">raspberrypi.com/products</a>, <a href="https://core-electronics.com.au/raspberry-pi.html">Core Electronics</a>, <a href="https://www.raspberrypi.com/products/raspberry-pi-5/">Raspberry Pi 5 specs</a>, <a href="https://www.electronicdesign.com/technologies/embedded/product/55403971/electronic-design-5-new-raspberry-pi-hardware-releases-in-2026">Electronic Design: 2026 releases</a>, <a href="https://www.omgubuntu.co.uk/2026/10/raspberry-pi-2gb-costs-how-much-now">OMG! Ubuntu: Oct 2026 price rise</a></p>
+    </div>
+  </div>
+</section>
+<section class="wrap sec" aria-label="Next step">
+  <p class="guide-next"><a href="posts/home-server-basics.html">Next step: <span>What a home server is</span></a></p>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="search.html">Search</a><a href="privacy.html">Privacy</a><a href="feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="assets/site.js?v=202612201723"></script>
+<script src="assets/words.js?v=202612201723" defer></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a home server is — Dee's Builds</title>
+<meta name="description" content="What a home server is, what it can do for you, what you need to get started, and the plan. The first of eight step-by-step guides to running your own music, movies, photos and ad blocker at home.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="../feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="../assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/posts/home-server-basics.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="What a home server is">
+<meta property="og:description" content="What a home server is, what it can do for you, what you need to get started, and the plan. The first of eight step-by-step guides to running your own music, movies, photos and ad blocker at home.">
+<meta property="og:url" content="https://deesbuilds.com/posts/home-server-basics.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What a home server is", "description": "What a home server is, what it can do for you, what you need to get started, and the plan. The first of eight step-by-step guides to running your own music, movies, photos and ad blocker at home.", "image": ["https://deesbuilds.com/assets/share.jpg"], "datePublished": "2026-10-26T09:00:00+10:00", "dateModified": "2026-10-26T09:00:00+10:00", "author": {"@type": "Person", "name": "Dee", "url": "https://deesbuilds.com/about.html"}, "publisher": {"@type": "Organization", "name": "Dee's Builds", "url": "https://deesbuilds.com/"}, "mainEntityOfPage": "https://deesbuilds.com/posts/home-server-basics.html"}</script>
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../index.html">Projects</a>
+      <a href="../guides.html" aria-current="page">How I did it</a>
+      <a href="../about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<article class="wrap"><div class="post-full">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../guides.html">Guides</a><span aria-hidden="true">›</span><a href="../guides/pi.html">Raspberry Pi &amp; home servers</a></nav>
+  <div class="guide-top">
+    <h1>What a home server is</h1>
+    <p class="updated">Published 26 Oct 2026</p>
+    <div class="site-pic page-pic hw" data-art="home-labs" role="img" aria-label="Line drawing of a shelf holding a small server, a mini PC and a router"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 104 H176"/><path d="M32 104 V112 M168 104 V112"/><rect x="38" y="34" width="34" height="70" rx="3"/><path d="M44 46 H66 M44 54 H66 M44 62 H66" class="thin"/><circle cx="55" cy="90" r="3"/><rect x="82" y="68" width="48" height="36" rx="3"/><path d="M88 80 H124" class="thin"/><circle cx="94" cy="94" r="2.4"/><circle cx="102" cy="94" r="2.4"/><rect x="138" y="86" width="34" height="18" rx="3"/><path d="M146 86 V72 M164 86 V72"/><circle cx="146" cy="95" r="1.8"/><circle cx="154" cy="95" r="1.8"/></g></svg></div>
+  </div>
+  <p class="guide-facts">3-minute read · You need: nothing, just this page</p>
+    <!-- series:start -->
+    <details class="series-line">
+      <summary><span class="series-h">Your own server: step 1 of 8</span><span class="series-more">See all 8 steps</span></summary>
+      <ol><li><span aria-current="page">What a home server is</span> <span class="series-here">you are here</span></li><li><a href="home-server-setup.html">Set up your home server</a></li><li><a href="pi-hole.html">Pi-hole: block ads for the whole house</a></li><li><a href="navidrome.html">Navidrome: your own music server</a></li><li><a href="jellyfin.html">Jellyfin: your own movies and shows</a></li><li><a href="immich.html">Immich: your own photo backup</a></li><li><a href="home-assistant.html">Home Assistant: a smart home without the cloud</a></li><li><a href="home-backups.html">Back up your home server</a></li></ol>
+    </details>
+    <!-- series:end -->
+  <div class="post-body">
+    <p>A home server is a small computer at home that stays on and looks after your music, movies, photos and files. This page shows what that means, what you need, and the plan for getting one ready.</p>
+    <p>It takes a few minutes to read. You don't need to buy anything yet.</p>
+    <h2>How it works</h2>
+    <p>A <a href="../glossary.html#server">server</a> is a computer whose job is to serve things to other devices. At home, that means music, movies, photos and files. The devices are your phone, TV and laptop.</p>
+    <figure class="how-fig hw" data-diagram="home-server"><div class="how-pic" role="img" aria-label="Diagram of a home server. A Raspberry Pi with two drives on top is joined to a router. The router is joined to a TV, a phone and a laptop."><svg class="how-art" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><text x="53" y="14" text-anchor="middle" class="lbl">drives</text><rect x="20" y="22" width="28" height="38" rx="3"/><rect x="58" y="22" width="28" height="38" rx="3"/><circle cx="34" cy="50" r="2.4"/><circle cx="72" cy="50" r="2.4"/><path d="M26 30 H42 M64 30 H80" class="thin"/><path d="M34 60 V64 M72 60 V64" class="s"/><rect x="10" y="64" width="86" height="40" rx="4"/><rect x="22" y="72" width="22" height="22" rx="2" class="thin"/><rect x="54" y="74" width="34" height="8" rx="1.5" class="s"/><text x="53" y="122" text-anchor="middle" class="lbl">your Pi</text><path d="M96 84 H132"/><rect x="132" y="72" width="56" height="24" rx="4"/><path d="M144 72 V54 M176 72 V54"/><circle cx="146" cy="84" r="2"/><circle cx="156" cy="84" r="2"/><text x="160" y="114" text-anchor="middle" class="lbl">router</text><path d="M188 84 H198"/><path d="M198 25 V127"/><path d="M198 25 H208"/><path d="M198 82 H220"/><path d="M198 127 H208"/><rect x="208" y="10" width="46" height="30" rx="4"/><path d="M222 40 V46 M240 40 V46"/><text x="266" y="29" class="lbl">TV</text><rect x="220" y="62" width="22" height="40" rx="4"/><path d="M227 68 H235" class="thin"/><text x="266" y="86" class="lbl">phone</text><rect x="208" y="112" width="46" height="26" rx="3"/><path d="M202 142 H260"/><text x="266" y="130" class="lbl">laptop</text></g></svg></div><figcaption>Everything stays in your house.</figcaption></figure>
+    <p>The server sits by your router, with a hard drive or two plugged into it. It stays on, and everything stays in your house. Running your own apps like this is called <a href="../glossary.html#self-hosting">self-hosting</a>.</p>
+    <p>A <a href="../glossary.html#raspberry-pi">Raspberry Pi</a> is a good first server. It's small, quiet, and uses little power. That's what I use. Mine is a Raspberry Pi 5 with two USB hard drives.</p>
+    <h2>What it can do for you</h2>
+    <p>Once the base is ready, you add apps one at a time. Each app has its own guide in this series.</p>
+    <ul><li><a href="pi-hole.html">Pi-hole</a> blocks ads for every device in the house.</li><li><a href="navidrome.html">Navidrome</a> plays your own music on your phone and TV.</li><li><a href="jellyfin.html">Jellyfin</a> plays your own videos.</li><li><a href="immich.html">Immich</a> backs up your phone photos to your own drive.</li><li><a href="home-assistant.html">Home Assistant</a> runs your smart home without the cloud.</li><li><a href="home-backups.html">Backups</a> keep all of it safe.</li></ul>
+    <p>You don't have to do them all. Pick the one you want most.</p>
+    <h2>What you need</h2>
+    <ul><li><strong>A Raspberry Pi 5 or Raspberry Pi 4.</strong> OpenMediaVault's guide says it runs well on a Pi 4 and newer. It also says that if you're new to it, 4GB of memory or more is a good idea. Not sure which to get? See <a href="../raspberry-pi.html">Which Raspberry Pi?</a> <em>Got a Pi 3?</em> This full setup is too much for it, but it can still run Pi-hole and a shared folder. See <a href="../what-a-pi-can-do.html">what a Pi can do</a>.</li><li><strong>The official power supply for your Pi.</strong> For the Pi 5, that's the 27W one. Raspberry Pi's own page says a weaker plug limits what USB gadgets can use, and a hard drive is a USB gadget.</li><li><strong>A microSD card.</strong> Raspberry Pi says 8GB is the least for the Lite system. A 16GB card or bigger gives you room.</li><li><strong>A USB hard drive</strong> for your music, videos and photos.</li><li><strong>A network cable</strong> from the Pi to your router. The install needs a cable, not Wi-Fi.</li><li><strong>A computer</strong> to set it up from. You won't need a screen, keyboard or mouse on the Pi.</li><li><strong>A card reader</strong>, if your computer has no microSD slot.</li></ul>
+    <p>These facts come from the OpenMediaVault wiki and Raspberry Pi's own pages, checked on 26 Oct 2026.</p>
+    <h2>The plan</h2>
+    <ol><li>Put the system on the memory card.</li><li>Start the Pi and find its address.</li><li>Install OpenMediaVault.</li><li>Take a first look and set it up.</li><li>Add your drive.</li><li>Add Docker and Compose, so you can add apps.</li></ol>
+    <p><strong>OpenMediaVault</strong> (OMV for short) is a program that looks after your drives and shares them around the house. You use it from a web page. <strong>Docker</strong> runs each app in its own sealed box, and <strong>Compose</strong> is the part of OMV that lets you add those apps by pasting in a small text file.</p>
+    <p>Ready to start? The next guide, <a href="home-server-setup.html">Set up your home server</a>, takes you through all six parts. It takes an afternoon.</p>
+    <!-- next:start -->
+    <p class="guide-next"><a href="../posts/home-server-setup.html">Next step: <span>Set up your home server</span></a></p>
+    <!-- next:end -->
+  </div>
+</div></article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="../search.html">Search</a><a href="../privacy.html">Privacy</a><a href="../feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/site.js?v=202612201723"></script>
+<script src="../assets/words.js?v=202612201723" defer></script>
+</body>
+</html>

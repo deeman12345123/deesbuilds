@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home automation — Dee's Builds</title>
+<meta name="description" content="Lights, power points and sensors that run from a box at home, with no cloud account.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="../feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="../assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/projects/home-automation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="Home automation">
+<meta property="og:description" content="Lights, power points and sensors that run from a box at home, with no cloud account.">
+<meta property="og:url" content="https://deesbuilds.com/projects/home-automation.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../index.html" aria-current="page">Projects</a>
+      <a href="../guides.html">How I did it</a>
+      <a href="../about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<div class="wrap">
+  <a class="pj-back" href="../index.html">All projects</a>
+  <h1 class="pj-h1">Home automation</h1>
+  <p class="pj-sum">Lights, power points and sensors that run from a box at home, with no cloud account.</p>
+  <figure class="pj-hero pj-pic"><img src="../assets/img/projects/home-automation.jpg" width="968" height="633" alt="A Home Assistant page with buttons for the toilet and kitchen lights and motion sensors, and a tile for each room"><figcaption>My Home Assistant page.</figcaption></figure>
+
+  <div class="pj-cols">
+    <div class="pj-body">
+      <h2>What it is</h2>
+      <p>Home Assistant runs on my Pi home server and looks after a few lights and power points. It all works inside the house. There's no company account to sign up for, and it keeps working if the internet goes down.</p>
+      <p>The gadgets talk to it over Zigbee, a low-power radio made for this job. A small USB stick (a Sonoff one) plugged into the Pi is the radio.</p>
+      <h2>What's connected</h2>
+      <ul><li><b>Light bulbs</b> in the toilet, the spare bedroom, the bedroom, the kitchen and the lounge.</li><li><b>A four-socket power strip</b> in the lounge that runs my DJ gear.</li><li><b>Motion sensors</b> in the laundry and the kitchen.</li><li><b>A kettle</b> I can switch on from the phone.</li></ul>
+      <h2>What it does</h2>
+      <p>The first rule is for the toilet light. If I get up at 4 a.m. I want it dim, not blinding. So it's dim at night and brighter by day.</p>
+      <p>Motion works too. Walk in and the light comes on, then it goes off by itself a few minutes later.</p>
+      <h2>What went wrong</h2>
+      <ul><li><b>The toilet bulb wouldn't join.</b> It was too far from the stick, through too many walls. I put the stick on a 5 metre extension lead to get it closer, and the bulb joined.</li><li><b>It thought I lived in the Netherlands.</b> That's the default, so sunrise and sunset were wrong until I set my real location.</li><li><b>The bedroom bulb has dropped off.</b> It's in the ceiling fan light and I think the fitting is the problem. Still not fixed.</li><li><b>After a power cut, every smart light came back switched on.</b> I had to turn them off by hand.</li></ul>
+    </div>
+    <aside>
+      <div class="pj-facts">
+        <div><span>Status</span><b>Still going</b></div>
+        <div><span>Runs on</span><b>Home Assistant, on the Pi home server</b></div>
+        <div><span>Talks over</span><b>Zigbee</b></div>
+        <div><span>Cloud account needed</span><b>No</b></div>
+      </div>
+      <div class="pj-how">
+        <h2>How I did it</h2>
+        <a href="../posts/home-assistant.html">Home Assistant: a smart home without the cloud</a>
+        <a href="../projects/pi-home-server.html">The Pi home server it runs on</a>
+      </div>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="../search.html">Search</a><a href="../privacy.html">Privacy</a><a href="../feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+</body>
+</html>

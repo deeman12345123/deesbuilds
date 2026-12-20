@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which AI fits my computer? — Dee's Builds</title>
+<meta name="description" content="Pick how much memory your graphics card or computer has and see which free AI models will run on it at home. Plain English, nothing sent anywhere.">
+<meta name="theme-color" content="#1f262d">
+<link rel="alternate" type="application/rss+xml" title="Dee's Builds" href="/feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="../assets/site.css?v=202612201723" rel="stylesheet">
+<!-- share:start -->
+<link rel="canonical" href="https://deesbuilds.com/tools/ai-fit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dee&#39;s Builds">
+<meta property="og:title" content="Which AI fits my computer?">
+<meta property="og:description" content="Pick how much memory your graphics card or computer has and see which free AI models will run on it at home. Plain English, nothing sent anywhere.">
+<meta property="og:url" content="https://deesbuilds.com/tools/ai-fit.html">
+<meta property="og:image" content="https://deesbuilds.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dee&#39;s Builds: things I build at home">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html" aria-label="Dee's Builds home"><span class="brand-word">Dee's Builds</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../index.html">Projects</a>
+      <a href="../guides.html" aria-current="page">How I did it</a>
+      <a href="../about.html">About</a>
+      <a href="https://studios.deesbuilds.com/">Games</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="content">
+<section class="wrap"><div class="tool">
+  <a class="back-link" href="../tools.html">← all tools</a>
+  <h1>Which AI fits my computer?</h1>
+  <p class="intro">Pick how much memory your graphics card has. You'll see which free <a href="../glossary.html#ai-model">AI models</a> you can run at home, and what they're good for. Nothing you pick is sent anywhere.</p>
+  <h2 class="fit-q">How much memory does your graphics card have?</h2>
+  <div class="chip-row" id="cards" role="group" aria-label="Graphics card memory"></div>
+  <div class="detect">
+    <button class="btn btn-ghost" id="checkMine" type="button">I don't know, check for me</button>
+    <p class="note">This only reads your graphics card's name, which your browser already shares with websites. Nothing is downloaded, installed or sent anywhere. You always get the final say.</p>
+    <div id="detectOut" aria-live="polite"></div>
+  </div>
+  <div id="ramWrap" hidden>
+    <h2 class="fit-q">How much memory does the computer have?</h2>
+    <div class="chip-row" id="rams" role="group" aria-label="Computer memory"></div>
+  </div>
+  <p class="note">Not sure? On Windows, open Task Manager, then Performance, then GPU, and look for "Dedicated GPU memory". On Linux, the <a href="../glossary.html#terminal">terminal</a> command <code>nvidia-smi</code> shows it for Nvidia cards. Your computer's memory is the <a href="../glossary.html#ram">RAM</a>.</p>
+  <div id="fitOut" aria-live="polite"></div>
+  <p class="note"><strong>The easy way to try one:</strong> install <a href="https://lmstudio.ai/">LM Studio</a>, search for the model's name, and download it. LM Studio also marks which models suit your computer. New to all this? Start with <a href="../ai-for-beginners.html">AI for beginners</a>.</p>
+  <details class="how-works">
+    <summary>How this works</summary>
+    <blockquote class="callout"><strong>Why it has to fit.</strong> An AI model is one big file. To run fast, the whole file has to fit in your graphics card's memory, with a little room spare for your chat. It's like copying a 6 GB movie onto a 4 GB USB stick: it just won't go. If a model doesn't fit, it spills into your computer's normal memory and slows to a crawl, or won't start at all.</blockquote>
+    <figure class="how-fig" data-diagram="fit"><div class="how-pic" role="img" aria-label="Diagram of a graphics card's memory as a box marked 8 GB card. A model that is smaller than the box sits inside it with room spare, marked fits. A bigger model is wider than the box and sticks out past its edge, marked too big: it spills over and slows down."><svg class="how-art" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><text x="20" y="16" class="lbl">8 GB card</text><rect x="20" y="22" width="200" height="38" rx="5"/><rect x="26" y="28" width="120" height="26" rx="3"/><text x="86" y="45" text-anchor="middle" class="lbl">model</text><rect x="152" y="28" width="62" height="26" rx="3" class="thin" stroke-dasharray="3 3"/><text x="183" y="45" text-anchor="middle" class="lbl">spare</text><path d="M234 44 l5 5 l10 -11"/><text x="260" y="48" class="lbl">fits</text><text x="20" y="86" class="lbl">8 GB card</text><rect x="20" y="92" width="200" height="38" rx="5"/><rect x="26" y="98" width="250" height="26" rx="3"/><text x="123" y="115" text-anchor="middle" class="lbl">bigger model</text><path d="M24 142 l8 8 M32 142 l-8 8"/><text x="42" y="151" class="lbl">too big: spills over, slows down</text></g></svg></div><figcaption>The whole model has to fit in memory, with some room spare.</figcaption></figure>
+    <p class="note"><strong>Small doesn't mean bad.</strong> Many of today's small models do as well as much bigger ones from a couple of years ago. For everyday jobs like writing an email, explaining something or summing up a page, a small model that answers quickly often feels better than a big one that crawls. Pick the biggest model that fits <em>easily</em>, not the biggest one you can squeeze in.</p>
+  </details>
+  <aside class="trouble" aria-labelledby="troubleHead"><h2 id="troubleHead">Didn't work? Try this</h2><ul class="trouble-list"><li><span class="tr-p">The tool couldn't tell what graphics card I have.</span><span class="tr-f">Pick the memory yourself. On Windows, open Task Manager, then Performance, then GPU, and look for "Dedicated GPU memory".</span></li><li><span class="tr-p">A model is very slow, or won't start.</span><span class="tr-f">It probably doesn't fit. Try a smaller one, and close your other apps. A model that doesn't fit spills into the computer's normal memory and slows to a crawl.</span></li><li><span class="tr-p">I downloaded a model in LM Studio and it won't load.</span><span class="tr-f">Choose a smaller model. LM Studio also marks which models suit your computer.</span></li></ul></aside>
+  <p class="note">Sizes are the standard downloads from the <a href="https://ollama.com/library">Ollama library</a>, checked 26 Oct 2026. New models come out all the time, so this list gets updated every few months. Your choice is remembered in this browser only.</p>
+  <div class="site-pic page-pic tool-pic" data-art="ai-fit" role="img" aria-label="Line drawing of a graphics card with two fans and a memory bar underneath marked 8 GB"><svg class="shop-art" viewBox="0 0 200 125" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="22" width="148" height="54" rx="5"/><path d="M166 34 H178 V70 H166" class="s"/><circle cx="60" cy="49" r="21"/><circle cx="60" cy="49" r="3"/><path d="M60 45 C69 43 71.4 39.5 63 32" class="thin" transform="rotate(0 60 49)"/><path d="M60 45 C69 43 71.4 39.5 63 32" class="thin" transform="rotate(72 60 49)"/><path d="M60 45 C69 43 71.4 39.5 63 32" class="thin" transform="rotate(144 60 49)"/><path d="M60 45 C69 43 71.4 39.5 63 32" class="thin" transform="rotate(216 60 49)"/><path d="M60 45 C69 43 71.4 39.5 63 32" class="thin" transform="rotate(288 60 49)"/><circle cx="118" cy="49" r="21"/><circle cx="118" cy="49" r="3"/><path d="M118 45 C127 43 129.4 39.5 121 32" class="thin" transform="rotate(0 118 49)"/><path d="M118 45 C127 43 129.4 39.5 121 32" class="thin" transform="rotate(72 118 49)"/><path d="M118 45 C127 43 129.4 39.5 121 32" class="thin" transform="rotate(144 118 49)"/><path d="M118 45 C127 43 129.4 39.5 121 32" class="thin" transform="rotate(216 118 49)"/><path d="M118 45 C127 43 129.4 39.5 121 32" class="thin" transform="rotate(288 118 49)"/><path d="M30 76 V84 H70 V76 M84 76 V84 H150 V76" class="s"/><rect x="24" y="94" width="140" height="14" rx="3"/><path d="M41.5 94 V108" class="thin"/><path d="M59.0 94 V108" class="thin"/><path d="M76.5 94 V108" class="thin"/><path d="M94.0 94 V108" class="thin"/><path d="M111.5 94 V108" class="thin"/><path d="M129.0 94 V108" class="thin"/><path d="M146.5 94 V108" class="thin"/><text x="100" y="121" text-anchor="middle" class="lbl">8 GB</text></g></svg></div>
+</div></section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-base">
+    <span>Dee's Builds, Melbourne</span>
+    <span class="foot-right"><a href="../search.html">Search</a><a href="../privacy.html">Privacy</a><a href="../feed.xml">Feed</a><span>Built on Linux</span></span>
+  </div>
+</footer>
+<button id="scrollToTop" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/site.js?v=202612201723"></script>
+<script src="../assets/words.js?v=202612201723" defer></script>
+<script src="../assets/tools/gpu-detect.js?v=202612201723"></script>
+<script src="../assets/tools/ai-fit.js?v=202612201723"></script>
+</body>
+</html>
