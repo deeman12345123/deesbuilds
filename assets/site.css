@@ -1398,6 +1398,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .pj-card .pj-ph { overflow: hidden; }
 .pj-pic { aspect-ratio: auto; margin: 30px 0 0; max-width: 900px; }
 .pj-pic img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.pj-pic video { display: block; width: 100%; height: auto; border-radius: 10px; background: #182027; border: 1px solid var(--line); }
 .pj-pic figcaption { color: var(--dim); font-size: 0.9rem; margin-top: 8px; }
 .pj-cols { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; margin-top: 44px; align-items: start; }
 .pj-cols h2 { font-weight: 900; font-size: 1.45rem; margin: 34px 0 8px; }
